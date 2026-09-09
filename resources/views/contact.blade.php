@@ -77,6 +77,11 @@
                 <a href="{{ url('/membership') }}" class="btn-submit text-center">
                   Apply for Membership <i class="bi bi-arrow-right-circle-fill ms-2"></i>
                 </a>
+                @if(setting('payment_gateway_enabled', '1') === '1' && setting('payment_gateway_link'))
+                <a href="#" class="btn-submit text-center" data-bs-toggle="modal" data-bs-target="#paymentGatewayModal">
+                  Pay Online Now via {{ setting('payment_gateway_name', 'Payment Gateway') }} <i class="bi bi-credit-card-fill ms-2"></i>
+                </a>
+                @endif
               </div>
             </div>
           </div>

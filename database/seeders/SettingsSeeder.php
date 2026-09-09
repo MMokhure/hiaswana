@@ -156,6 +156,12 @@ class SettingsSeeder extends Seeder
             ['group' => 'pages',    'key' => 'membership_bank_reference_note',   'label' => 'Membership Bank Reference Note',     'value' => 'Use your Full Name + Phone Number as payment reference.',                                   'type' => 'textarea', 'sort_order' => 79],
             ['group' => 'pages',    'key' => 'membership_donation_note',         'label' => 'Membership Donation Note',           'value' => 'For donations, use the same account details and include "Donation" in your transfer reference.', 'type' => 'textarea', 'sort_order' => 80],
 
+            // ── Payment Gateway ──────────────────────────────────────────────
+            ['group' => 'payment', 'key' => 'payment_gateway_enabled',       'label' => 'Enable Online Payment Link',   'value' => '1',                                          'type' => 'checkbox', 'sort_order' => 1],
+            ['group' => 'payment', 'key' => 'payment_gateway_name',         'label' => 'Gateway Display Name',          'value' => 'PayGate PayLink',                            'type' => 'text',     'sort_order' => 2],
+            ['group' => 'payment', 'key' => 'payment_gateway_link',         'label' => 'Payment Link URL',              'value' => 'https://paylink.paygate.co.za/?p1=7Y5THIA',  'type' => 'url',      'sort_order' => 3],
+            ['group' => 'payment', 'key' => 'payment_gateway_instructions', 'label' => 'Payer Instructions',            'value' => 'You will be asked for a Reference Number (use your Full Name + Phone Number), your Email Address, and the Amount (BWP) before completing payment.', 'type' => 'textarea', 'sort_order' => 4],
+
             // Contact page
             ['group' => 'pages',    'key' => 'page_contact_intro',               'label' => 'Contact Page Intro',                 'value' => 'Get in touch with the HIASWANA team for membership, partnership, or general enquiries.',   'type' => 'textarea', 'sort_order' => 81],
             ['group' => 'pages',    'key' => 'page_contact_form_heading',        'label' => 'Contact Form Heading',               'value' => 'Send Us a Message',                                                                         'type' => 'text',     'sort_order' => 82],

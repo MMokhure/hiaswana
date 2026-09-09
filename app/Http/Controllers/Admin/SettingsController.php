@@ -18,6 +18,7 @@ class SettingsController extends Controller
         'services' => 'Services / Initiatives',
         'footer'   => 'Footer',
         'pages'    => 'Page Content',
+        'payment'  => 'Payment Gateway',
     ];
 
     public function index()

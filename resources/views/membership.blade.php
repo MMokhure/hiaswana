@@ -289,6 +289,17 @@
                       {{ setting('page_membership_payment_info','After submitting this form, HIASWANA will email you payment details (bank transfer / mobile money) and confirm your membership once payment is received.') }}
                     </p>
 
+                    @if(setting('payment_gateway_enabled', '1') === '1' && setting('payment_gateway_link'))
+                    <div class="payment-online-section mt-3">
+                      <a href="#" class="btn btn-primary" style="background:#264A9D;border-color:#264A9D;" data-bs-toggle="modal" data-bs-target="#paymentGatewayModal">
+                        <i class="bi bi-credit-card"></i> Pay Online Now via {{ setting('payment_gateway_name', 'Payment Gateway') }}
+                      </a>
+                      @if(setting('payment_gateway_instructions'))
+                        <p class="form-text mt-2 mb-0">{{ setting('payment_gateway_instructions') }}</p>
+                      @endif
+                    </div>
+                    @endif
+
                     @if(setting('membership_bank_visible', '1') === '1')
                     <div class="payment-bank-details mt-3">
                       <h4 class="payment-bank-title"><i class="bi bi-bank"></i> {{ setting('membership_bank_section_title', 'Bank Details for Membership Payments and Donations') }}</h4>

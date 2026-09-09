@@ -58,6 +58,20 @@
                           <i class="bi bi-arrow-right"></i>
                         </div>
                       </a>
+                      @if(setting('payment_gateway_enabled', '1') === '1' && setting('payment_gateway_link'))
+                      <a href="#" class="hero-cta-card" data-bs-toggle="modal" data-bs-target="#paymentGatewayModal">
+                        <div class="cta-card-icon">
+                          <i class="bi bi-credit-card-fill"></i>
+                        </div>
+                        <div class="cta-card-content">
+                          <span class="cta-card-label">Pay Online Now</span>
+                          <strong class="cta-card-value">{{ setting('payment_gateway_name', 'Payment Gateway') }}</strong>
+                        </div>
+                        <div class="cta-card-arrow">
+                          <i class="bi bi-arrow-right"></i>
+                        </div>
+                      </a>
+                      @endif
                     </div>
                   </div>
                 </div>
