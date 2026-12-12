@@ -47,11 +47,13 @@ class LetterTemplateController extends Controller
             'body'        => ['nullable', 'string', 'max:20000'],
         ]);
 
-        return $data + [
+        $body = $data['body'] ?? '';
+
+        return array_merge($data, [
             'subject'     => $data['subject'] ?? '',
-            'body'        => $data['body'] ?? '',
+            'body'        => \App\Support\RichText::isHtml($body) ? \App\Support\RichText::clean($body) : $body,
             'for_members' => $request->boolean('for_members'),
             'is_active'   => $request->boolean('is_active'),
-        ];
+        ]);
     }
 }

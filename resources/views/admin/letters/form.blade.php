@@ -81,8 +81,8 @@
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Text</label>
-            <textarea name="body" id="lBody" rows="14" class="form-control" required style="font-family:inherit;line-height:1.55">{{ old('body', $letter->body) }}</textarea>
-            <div class="form-text">Leave a blank line between paragraphs. Start lines with <code>- </code> for a bullet list. Wrap words in <code>**</code> for <strong>bold</strong>. The letterhead, date, reference and signature are added for you.</div>
+            <div id="lBodyWrap">@include('admin.letters._editor', ['name' => 'body', 'value' => \App\Support\RichText::toHtml(old('body', $letter->body)), 'height' => 360])</div>
+            <div class="form-text">Use the toolbar for headings, bold, lists, alignment and links. The letterhead, date, reference, greeting and signature are added for you.</div>
           </div>
           <div class="row g-3">
             <div class="col-md-4">
@@ -146,7 +146,7 @@
           'address' => \App\Models\Letter::defaultRecipientAddress($m),
       ];
   }
-  $templateData = $templates->mapWithKeys(fn ($t) => [$t->id => ['name' => $t->name, 'subject' => $t->subject, 'body' => $t->body]]);
+  $templateData = $templates->mapWithKeys(fn ($t) => [$t->id => ['name' => $t->name, 'subject' => $t->subject, 'body' => \App\Support\RichText::toHtml($t->body)]]);
 @endphp
 <script>
 (function () {
@@ -170,13 +170,20 @@
   });
 
   // Switching template asks before replacing what was typed.
+  const editorWrap = () => document.querySelector('#lBodyWrap [data-rich-editor]');
+  function setBody(html) {
+    const w = editorWrap();
+    if (w && w.quill) { w.quill.setContents([], 'api'); w.quill.clipboard.dangerouslyPasteHTML(0, html || '', 'api'); w.dataset.dirty = ''; }
+    else { const ta = document.querySelector('#lBodyWrap textarea'); if (ta) ta.value = (html || '').replace(/<[^>]+>/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+  }
+  function bodyText() { const w = editorWrap(); return w && w.quill ? w.quill.getText().trim() : (document.querySelector('#lBodyWrap textarea')?.value || '').trim(); }
   let lastTemplate = $('templatePick').value, pending = null;
-  function applyTemplate(t) { $('lSubject').value = t.subject; $('lBody').value = t.body; }
+  function applyTemplate(t) { $('lSubject').value = t.subject; setBody(t.body); }
   $('templatePick').addEventListener('change', function () {
     const t = templates[this.value];
     if (!t) { lastTemplate = this.value; return; }
-    const typed = $('lBody').value.trim(), prev = templates[lastTemplate];
-    if (!typed || (prev && typed === prev.body.trim())) { applyTemplate(t); lastTemplate = this.value; return; }
+    const w = editorWrap();
+    if (!bodyText() || (w && !w.dataset.dirty)) { applyTemplate(t); lastTemplate = this.value; return; }
     pending = this.value;
     $('templateAskName').textContent = t.name;
     $('templateAsk').classList.replace('d-none', 'd-flex');
@@ -184,13 +191,22 @@
   $('templateYes').addEventListener('click', function () { applyTemplate(templates[pending]); lastTemplate = pending; $('templateAsk').classList.replace('d-flex', 'd-none'); });
   $('templateNo').addEventListener('click', function () { lastTemplate = pending; $('templateAsk').classList.replace('d-flex', 'd-none'); });
 
-  // Insert placeholder where the cursor is (subject or text).
-  let lastField = $('lBody');
-  [$('lSubject'), $('lBody')].forEach(el => el.addEventListener('focus', () => lastField = el));
+  // Insert a placeholder where the cursor is (subject or letter text).
+  let lastField = 'body';
+  $('lSubject').addEventListener('focus', () => lastField = 'subject');
+  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#lBodyWrap')) lastField = 'body'; });
   document.querySelectorAll('.ph-insert').forEach(b => b.addEventListener('click', function () {
-    const el = lastField, s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
-    el.value = el.value.slice(0, s) + this.dataset.ph + el.value.slice(e);
-    el.focus(); el.selectionStart = el.selectionEnd = s + this.dataset.ph.length;
+    const ph = this.dataset.ph, w = editorWrap();
+    if (lastField === 'body' && w && w.quill) {
+      const r = w.quill.getSelection(true);
+      w.quill.insertText(r ? r.index : w.quill.getLength() - 1, ph, 'user');
+      return;
+    }
+    const el = lastField === 'subject' ? $('lSubject') : document.querySelector('#lBodyWrap textarea');
+    if (!el) return;
+    const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+    el.value = el.value.slice(0, s) + ph + el.value.slice(e);
+    el.focus(); el.selectionStart = el.selectionEnd = s + ph.length;
   }));
 })();
 </script>

@@ -26,7 +26,9 @@
       <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">More</button>
       <ul class="dropdown-menu dropdown-menu-end shadow-sm">
         <li><a class="dropdown-item" href="{{ route('admin.letters.pdf', [$letter, 'inline' => 1]) }}" target="_blank"><i class="bi bi-printer me-2"></i>Open to print</a></li>
+        @unless($letter->isConfirmation())
         <li><form method="POST" action="{{ route('admin.letters.duplicate', $letter) }}">@csrf<button class="dropdown-item"><i class="bi bi-copy me-2"></i>Duplicate as new draft</button></form></li>
+        @endunless
         @if($letter->isIssued())
           <li><a class="dropdown-item" href="{{ $letter->verificationUrl() }}" target="_blank"><i class="bi bi-patch-check me-2"></i>Public check page</a></li>
           <li><hr class="dropdown-divider"></li>
@@ -41,6 +43,9 @@
   </div>
 </div>
 
+@if($letter->isConfirmation() && ! $letter->isVoid())
+  <div class="alert alert-info small"><i class="bi bi-info-circle me-1"></i>The standard confirmation of membership letter, recorded when it was first downloaded or emailed. It covers the membership period ending {{ $letter->valid_until?->format('d M Y') ?? '(fees outstanding)' }}; after a renewal the next one gets a new reference.@if($letter->member) <a href="{{ route('admin.members.show', $letter->member) }}">Open member</a>@endif</div>
+@endif
 @if($letter->isVoid())
   <div class="alert alert-danger"><i class="bi bi-x-octagon me-1"></i><strong>Void</strong> since {{ $letter->voided_at->format('d M Y H:i') }}{{ $letter->voider ? ' by ' . $letter->voider->name : '' }}. Reason: {{ $letter->void_reason }}. Anyone checking it online is told it was withdrawn.</div>
 @elseif($letter->isDraft())
@@ -64,7 +69,7 @@
             @if($letter->member)<br><a href="{{ route('admin.members.show', $letter->member) }}">{{ $letter->member->membership_number ?? 'Member record' }}</a>@endif</dd>
           <dt class="col-5 text-muted fw-normal">Subject</dt><dd class="col-7">{{ $letter->isDraft() ? $letter->fillPlaceholders($letter->subject) : $letter->subject }}</dd>
           <dt class="col-5 text-muted fw-normal">Letter date</dt><dd class="col-7">{{ $letter->letter_date->format('d F Y') }}</dd>
-          <dt class="col-5 text-muted fw-normal">Type</dt><dd class="col-7">{{ $letter->template?->name ?? 'Custom' }}</dd>
+          <dt class="col-5 text-muted fw-normal">Type</dt><dd class="col-7">{{ $letter->typeLabel() }}</dd>
           <dt class="col-5 text-muted fw-normal">Signed by</dt><dd class="col-7">{{ $letter->signatory_name }}</dd>
           @if($letter->isIssued() || $letter->isVoid())
             <dt class="col-5 text-muted fw-normal">Check code</dt><dd class="col-7"><code>{{ $letter->checkCode() }}</code></dd>

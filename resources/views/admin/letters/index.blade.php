@@ -14,8 +14,8 @@
 </div>
 
 <div class="row g-3 mb-3">
-  @foreach([['Issued this year', $counts['issued'], 'bi-file-earmark-check', 'text-success', ['status' => 'issued', 'year' => now()->year]], ['Emailed this year', $counts['emailed'], 'bi-envelope-check', 'text-primary', []], ['Drafts', $counts['drafts'], 'bi-pencil-square', 'text-secondary', ['status' => 'draft']], ['Void', $counts['void'], 'bi-x-octagon', 'text-danger', ['status' => 'void']]] as [$label, $n, $icon, $cls, $q])
-  <div class="col-6 col-lg-3">
+  @foreach([['Issued this year', $counts['issued'], 'bi-file-earmark-check', 'text-success', ['status' => 'issued', 'year' => now()->year]], ['Emailed this year', $counts['emailed'], 'bi-envelope-check', 'text-primary', []], ['Confirmations this year', $counts['confirmations'], 'bi-person-check', 'text-info', ['template' => \App\Models\Letter::KIND_CONFIRMATION, 'year' => now()->year]], ['Drafts', $counts['drafts'], 'bi-pencil-square', 'text-secondary', ['status' => 'draft']]] as [$label, $n, $icon, $cls, $q])
+  <div class="col-6 col-lg">
     <a href="{{ $q ? route('admin.letters.index', $q) : '#' }}" class="card border-0 shadow-sm text-decoration-none h-100">
       <div class="card-body d-flex align-items-center gap-3">
         <i class="bi {{ $icon }} fs-3 {{ $cls }}"></i>
@@ -37,6 +37,7 @@
   <div class="col-6 col-md-3">
     <select name="template" class="form-select form-select-sm" onchange="this.form.submit()">
       <option value="">All letter types</option>
+      <option value="{{ \App\Models\Letter::KIND_CONFIRMATION }}" @selected(request('template') === \App\Models\Letter::KIND_CONFIRMATION)>Membership confirmation</option>
       @foreach($templates as $t)<option value="{{ $t->id }}" @selected(request('template') == $t->id)>{{ $t->name }}</option>@endforeach
     </select>
   </div>
@@ -60,7 +61,7 @@
       @forelse($letters as $l)
         <tr>
           <td class="ps-3"><a href="{{ route('admin.letters.show', $l) }}" class="fw-semibold text-decoration-none">{{ $l->reference ?? 'Draft' }}</a>
-            @if($l->template)<div class="small text-muted">{{ $l->template->name }}</div>@endif</td>
+            <div class="small text-muted">{{ $l->typeLabel() }}</div></td>
           <td class="small text-nowrap">{{ $l->letter_date->format('d M Y') }}</td>
           <td>{{ $l->recipient_name }}@if($l->member?->membership_number)<div class="small text-muted">{{ $l->member->membership_number }}</div>@endif</td>
           <td class="small d-none d-lg-table-cell">{{ \Illuminate\Support\Str::limit($l->subject, 60) }}</td>

@@ -17,7 +17,9 @@ class LetterController extends Controller
     {
         $letters = Letter::with(['member', 'creator', 'issuer', 'template'])
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
-            ->when($request->template, fn ($q, $t) => $q->where('letter_template_id', $t))
+            ->when($request->template, fn ($q, $t) => $t === Letter::KIND_CONFIRMATION
+                ? $q->where('kind', Letter::KIND_CONFIRMATION)
+                : $q->where('letter_template_id', $t))
             ->when($request->year, fn ($q, $y) => $q->whereYear('letter_date', $y))
             ->when($request->q, fn ($q, $term) => $q->where(fn ($w) => $w
                 ->where('reference', 'like', "%{$term}%")
@@ -36,6 +38,7 @@ class LetterController extends Controller
                 'drafts' => Letter::where('status', 'draft')->count(),
                 'void'   => Letter::where('status', 'void')->count(),
                 'emailed' => Letter::whereNotNull('emailed_at')->whereYear('letter_date', now()->year)->count(),
+                'confirmations' => Letter::where('kind', Letter::KIND_CONFIRMATION)->where('status', 'issued')->whereYear('letter_date', now()->year)->count(),
             ],
         ]);
     }
@@ -120,13 +123,12 @@ class LetterController extends Controller
         if ($request->boolean('html')) {
             $request->attributes->set('allow_same_origin_frame', true);
 
-            return response()->view('pdf.custom-letter', $letter->viewData(screen: true));
+            return response($letter->screenHtml());
         }
 
         // The preview shown on the letter's own page is not counted.
         if (! $letter->isDraft() && ! $request->boolean('view')) {
-            $letter->increment('download_count');
-            $letter->forceFill(['last_downloaded_at' => now()])->saveQuietly();
+            $letter->recordDownload();
         }
         $pdf = $letter->pdf();
 
@@ -155,7 +157,7 @@ class LetterController extends Controller
         if (! $sent) {
             return back()->with('error', 'The letter could not be emailed. Check Email → Sent log for the reason.');
         }
-        $letter->forceFill(['emailed_at' => now(), 'emailed_to' => $data['to']])->save();
+        $letter->recordEmail($data['to']);
 
         return back()->with('success', "Letter {$letter->reference} emailed to {$data['to']}.");
     }
@@ -171,6 +173,7 @@ class LetterController extends Controller
 
     public function duplicate(Request $request, Letter $letter)
     {
+        abort_if($letter->isConfirmation(), 403, 'Confirmation letters are produced from the member\'s page.');
         $copy = $letter->replicate([
             'reference', 'year', 'sequence', 'status', 'verification_token', 'issued_by', 'issued_at', 'download_count',
             'last_downloaded_at', 'emailed_at', 'emailed_to', 'voided_by', 'voided_at', 'void_reason',
@@ -219,6 +222,10 @@ class LetterController extends Controller
             'signatory_title'    => ['nullable', 'string', 'max:255'],
             'cc'                 => ['nullable', 'string', 'max:255'],
         ]);
+        $data['body'] = \App\Support\RichText::isHtml($data['body'] ?? '') ? \App\Support\RichText::clean($data['body']) : ($data['body'] ?? '');
+        if (! $preview && \App\Support\RichText::isEmpty($data['body'])) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['body' => 'Write the text of the letter.']);
+        }
         $data['recipient_name'] = $data['recipient_name'] ?? '';
         $data['subject'] = $data['subject'] ?? '';
         $data['body'] = $data['body'] ?? '';

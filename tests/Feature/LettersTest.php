@@ -199,4 +199,114 @@ class LettersTest extends TestCase
         $this->delete(route('admin.letters.templates.destroy', $t))->assertSessionHasNoErrors();
         $this->assertNull(Letter::firstOrFail()->letter_template_id);
     }
+
+    // ── Rich text ────────────────────────────────────────────────────────
+
+    public function test_rich_text_letters_are_cleaned_and_placeholders_escaped(): void
+    {
+        $this->member->update(['surname' => 'Kgosi & Sons <b>']);
+        $html = '<h2>Heading</h2><p class="ql-align-center" onclick="x()">Dear {name}, <strong>bold</strong> <em>it</em> <u>u</u></p>'
+            . '<ol><li>One</li><li>Two</li></ol><p><a href="javascript:alert(1)">bad</a> <a href="https://hiaswana.org.bw">site</a></p><script>alert(1)</script>';
+
+        $this->actingAs($this->admin)->post(route('admin.letters.store'), $this->payload(['body' => $html, 'action' => 'issue']))
+            ->assertSessionHasNoErrors();
+        $letter = Letter::firstOrFail();
+
+        $this->assertStringNotContainsString('<script', $letter->body);
+        $this->assertStringNotContainsString('onclick', $letter->body);
+        $this->assertStringNotContainsString('javascript:', $letter->body);
+        $this->assertStringContainsString('<p class="ql-align-center">', $letter->body);
+        $this->assertStringContainsString('<ol><li>One</li>', $letter->body);
+        $this->assertStringContainsString('<a href="https://hiaswana.org.bw" rel="noopener">site</a>', $letter->body);
+        // The member's name went in escaped, so it can't inject markup.
+        $this->assertStringContainsString('Neo Kgosi &amp; Sons &lt;b&gt;', $letter->body);
+
+        $res = $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]));
+        $res->assertOk()->assertSee('<h2>Heading</h2>', false)->assertDontSee('<script>alert', false);
+        $this->assertStringStartsWith('%PDF', $this->get(route('admin.letters.pdf', $letter))->getContent());
+    }
+
+    public function test_empty_rich_text_is_rejected(): void
+    {
+        $this->actingAs($this->admin)->post(route('admin.letters.store'), $this->payload(['body' => '<p><br></p>', 'action' => 'draft']))
+            ->assertSessionHasErrors('body');
+    }
+
+    public function test_plain_text_letters_still_render_and_editor_loads_them_as_html(): void
+    {
+        $this->actingAs($this->admin)->get(route('admin.letters.create', ['template' => $this->goodStanding()->id]))
+            ->assertOk()->assertSee('data-rich-editor', false)
+            ->assertSee('&lt;p&gt;This letter serves to confirm', false); // template text arrives as paragraphs
+    }
+
+    // ── Membership confirmation letters in the register ─────────────────
+
+    public function test_confirmation_letters_are_recorded_once_per_membership_period(): void
+    {
+        Mail::fake();
+        $this->actingAs($this->admin);
+
+        $this->get(route('admin.members.letter', [$this->member, 'inline' => 1]))->assertOk();
+        $this->get(route('admin.members.letter', $this->member))->assertOk();
+
+        $this->assertSame(1, Letter::count());
+        $letter = Letter::firstOrFail();
+        $this->assertTrue($letter->isConfirmation());
+        $this->assertTrue($letter->isIssued());
+        $this->assertSame('HIA/LTR/2026/001', $letter->reference);
+        $this->assertSame(2, $letter->download_count);
+        $this->assertSame('2027-01-14', $letter->valid_until->toDateString());
+        $this->assertSame($this->admin->id, $letter->issued_by);
+        $this->assertStringContainsString('HIA-2026/001', $letter->body);
+
+        // Emailing the documents is recorded on the same letter.
+        $this->post(route('admin.members.send-documents', $this->member))->assertSessionHas('success');
+        $this->assertSame('neo@example.com', $letter->fresh()->emailed_to);
+        $this->assertSame(1, Letter::count());
+
+        // It appears in the register and on the member's page, and can be checked online.
+        $this->get(route('admin.letters.index', ['template' => Letter::KIND_CONFIRMATION]))->assertOk()->assertSee('HIA/LTR/2026/001')->assertSee('Membership confirmation');
+        $this->get(route('admin.members.show', $this->member))->assertSee('HIA/LTR/2026/001');
+        $this->get(route('admin.letters.show', $letter))->assertOk()->assertSee('standard confirmation of membership letter');
+        $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]))->assertOk()->assertSee('CONFIRMATION OF MEMBERSHIP')->assertSee($letter->checkCode());
+        $this->get($letter->verificationUrl())->assertSee('data-letter-result="valid"', false);
+        $this->post(route('admin.letters.duplicate', $letter))->assertForbidden();
+
+        // A renewal (new expiry) gives the next letter its own reference.
+        $this->member->update(['membership_expires_at' => '2028-01-14']);
+        $this->get(route('admin.members.letter', $this->member))->assertOk();
+        $this->assertSame(2, Letter::count());
+        $this->assertSame('HIA/LTR/2026/002', Letter::latest('id')->first()->reference);
+
+        // Voiding one means the next download issues a fresh letter.
+        Letter::latest('id')->first()->void($this->admin->id, 'Reprinted');
+        $this->get(route('admin.members.letter', $this->member))->assertOk();
+        $this->assertSame('HIA/LTR/2026/003', Letter::latest('id')->first()->reference);
+    }
+
+    public function test_approval_email_records_the_confirmation_letter(): void
+    {
+        Mail::fake();
+        $pending = Member::create([
+            'name' => 'Kabo', 'surname' => 'Seretse', 'email' => 'kabo@example.com', 'category' => 'Student', 'status' => 'pending',
+        ]);
+        $this->actingAs($this->admin)->post(route('admin.members.approve', $pending), ['notify' => 1])->assertSessionHasNoErrors();
+
+        $letter = Letter::where('member_id', $pending->id)->firstOrFail();
+        $this->assertTrue($letter->isConfirmation());
+        $this->assertSame('kabo@example.com', $letter->emailed_to);
+        Mail::assertSent(NoticeMail::class, fn ($m) => $m->kind === 'approved' && $m->hasTo('kabo@example.com'));
+    }
+
+    public function test_confirmation_letter_stays_readable_after_member_is_deleted(): void
+    {
+        $this->actingAs($this->admin)->get(route('admin.members.letter', $this->member))->assertOk();
+        $letter = Letter::firstOrFail();
+        $this->member->delete();
+
+        $letter->refresh();
+        $this->assertNull($letter->member_id);
+        $this->assertStringStartsWith('%PDF', $this->get(route('admin.letters.pdf', $letter))->getContent());
+        $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]))->assertOk()->assertSee('HIA-2026/001');
+    }
 }

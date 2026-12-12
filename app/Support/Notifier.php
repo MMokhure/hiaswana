@@ -78,7 +78,8 @@ class Notifier
         }
 
         $no = $member->membership_number;
-        self::send($member->email, new NoticeMail(
+        $letter = \App\Models\Letter::confirmationFor($member);
+        $sent = self::send($member->email, new NoticeMail(
             subjectLine: 'Welcome to HIASWANA: your membership is approved',
             greeting: "Dear {$member->name},",
             paragraphs: array_filter([
@@ -95,10 +96,13 @@ class Notifier
             button: ['Verify my membership', $member->verificationUrl()],
             pdfs: [
                 "HIASWANA-card-{$member->fileSafeNumber()}.pdf"         => fn () => MembershipDocumentController::cardPdf($member)->output(),
-                "HIASWANA-confirmation-{$member->fileSafeNumber()}.pdf" => fn () => MembershipDocumentController::letterPdf($member)->output(),
+                "HIASWANA-confirmation-{$member->fileSafeNumber()}.pdf" => fn () => MembershipDocumentController::letterPdf($member, $letter)->output(),
             ],
             kind: 'approved',
         ));
+        if ($sent) {
+            $letter->recordEmail($member->email);
+        }
     }
 
     public static function rejected(Member $member, ?string $reason): void

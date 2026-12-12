@@ -51,7 +51,7 @@
           <div class="col-md-6"><label class="form-label small fw-semibold">Name</label><input name="name" class="form-control" required value="{{ $t->name }}"></div>
           <div class="col-md-6"><label class="form-label small fw-semibold">Short description</label><input name="description" class="form-control" value="{{ $t->description }}"></div>
           <div class="col-12"><label class="form-label small fw-semibold">Subject</label><input name="subject" class="form-control" value="{{ $t->subject }}"></div>
-          <div class="col-12"><label class="form-label small fw-semibold">Text</label><textarea name="body" rows="10" class="form-control">{{ $t->body }}</textarea>
+          <div class="col-12"><label class="form-label small fw-semibold">Text</label>@include('admin.letters._editor', ['name' => 'body', 'value' => \App\Support\RichText::toHtml($t->body), 'height' => 260, 'placeholder' => 'Standard wording for this template…'])
             <div class="form-text">Placeholders: @foreach($placeholders as $ph => $d)<code title="{{ $d }}">{{ $ph }}</code> @endforeach</div></div>
           <div class="col-md-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="for_members" value="1" id="fm{{ $t->id ?? 'n' }}" @checked($t->for_members)><label class="form-check-label small" for="fm{{ $t->id ?? 'n' }}">Written to a member</label></div></div>
           <div class="col-md-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="is_active" value="1" id="ia{{ $t->id ?? 'n' }}" @checked($t->is_active)><label class="form-check-label small" for="ia{{ $t->id ?? 'n' }}">Show in the template list</label></div></div>

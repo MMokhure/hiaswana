@@ -13,17 +13,16 @@
   .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; font-weight: bold;
                color: #b91c1c; opacity: 0.10; transform: rotate(-30deg); letter-spacing: 6px; }
   .signature { margin-top: 40px; }
+  .letter-body h2 { font-size: 13pt; margin: 12px 0 6px; }
+  .letter-body h3 { font-size: 11.5pt; margin: 10px 0 5px; }
+  .letter-body h4 { font-size: 10.5pt; margin: 8px 0 4px; color: #1f2937; }
+  .letter-body ol { margin: 0 0 9px 0; padding-left: 20px; }
+  .letter-body blockquote { margin: 0 0 9px 0; padding: 4px 12px; border-left: 3px solid #47C4F2; color: #374151; }
+  .letter-body a { color: #264A9D; }
+  .ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }
+  .ql-indent-1 { padding-left: 2em; } .ql-indent-2 { padding-left: 4em; } .ql-indent-3 { padding-left: 6em; } .ql-indent-4 { padding-left: 8em; }
 </style>
-@if(!empty($screen))
-<style>
-  /* Shown inside the admin page: an A4 sheet on screen. */
-  html { background: #eef1f5; }
-  body { background: #fff; max-width: 210mm; margin: 0 auto; padding: 16mm 20mm 10mm; box-sizing: border-box; min-height: 297mm; position: relative; overflow: hidden; }
-  .verify { position: static; margin-top: 30px; }
-  .watermark { position: absolute; }
-  @media (max-width: 600px) { body { padding: 8mm 7mm; font-size: 9.5pt; min-height: 0; } }
-</style>
-@endif
+@include('pdf._screen')
 </head><body>
 @if($preview)<div class="watermark">DRAFT</div>@endif
 @if($letter->isVoid())<div class="watermark">VOID</div>@endif
@@ -53,7 +52,7 @@
 
 @if($subject)<div class="subject">RE: {{ $subject }}</div>@endif
 
-{{ $body }}
+<div class="letter-body">{{ $body }}</div>
 
 <p style="margin-top:16px">{{ $letter->closing ?: 'Yours sincerely,' }}</p>
 <div class="signature">

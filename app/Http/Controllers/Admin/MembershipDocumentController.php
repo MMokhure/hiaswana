@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Mail\MembershipDocumentsMail;
+use App\Models\Letter;
 use App\Models\Member;
 use App\Support\Branding;
 use App\Support\Qr;
@@ -69,7 +70,9 @@ class MembershipDocumentController extends Controller
     public function letter(Request $request, Member $member)
     {
         $this->ensureApproved($member);
-        $pdf = static::letterPdf($member);
+        $letter = Letter::confirmationFor($member);
+        $letter->recordDownload();
+        $pdf = static::letterPdf($member, $letter);
 
         return $request->boolean('inline')
             ? $pdf->stream($this->filename($member, 'confirmation-letter'))
@@ -79,7 +82,9 @@ class MembershipDocumentController extends Controller
     public function send(Member $member)
     {
         $this->ensureApproved($member);
+        $letter = Letter::confirmationFor($member);
         Mail::to($member->email)->send(new MembershipDocumentsMail($member));
+        $letter->recordEmail($member->email);
 
         return back()->with('success', "Membership card and confirmation letter emailed to {$member->email}.");
     }
@@ -93,13 +98,20 @@ class MembershipDocumentController extends Controller
         ])->setPaper([0, 0, 242.65, 153.07]); // 85.6mm x 54mm (ID-1 card)
     }
 
-    public static function letterPdf(Member $member)
+    /** The confirmation letter. Each one is recorded in the letter register (see Letter::confirmationFor). */
+    public static function letterPdf(Member $member, ?Letter $letter = null)
     {
-        return Pdf::loadView('pdf.letter', [
+        return Pdf::loadView('pdf.letter', static::letterData($member, $letter ?? Letter::confirmationFor($member)))->setPaper('a4');
+    }
+
+    public static function letterData(Member $member, Letter $letter): array
+    {
+        return [
             'member' => $member,
+            'letter' => $letter,
             'logo'   => Branding::logoDataUri(),
             'qr'     => Qr::dataUri($member->verificationUrl(), 4),
-        ])->setPaper('a4');
+        ];
     }
 
     private function filename(Member $member, string $doc): string

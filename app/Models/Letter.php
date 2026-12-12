@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\Branding;
 use App\Support\Qr;
+use App\Support\RichText;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +19,8 @@ use Illuminate\Support\Str;
 class Letter extends Model
 {
     public const REFERENCE_PREFIX = 'HIA/LTR';
+
+    public const KIND_CONFIRMATION = 'membership_confirmation';
 
     public const PLACEHOLDERS = [
         '{name}'              => "Member's full name",
@@ -39,6 +42,7 @@ class Letter extends Model
 
     protected $casts = [
         'letter_date'        => 'date',
+        'valid_until'        => 'date',
         'issued_at'          => 'datetime',
         'last_downloaded_at' => 'datetime',
         'emailed_at'         => 'datetime',
@@ -66,6 +70,12 @@ class Letter extends Model
     public function isDraft(): bool  { return $this->status === 'draft'; }
     public function isIssued(): bool { return $this->status === 'issued'; }
     public function isVoid(): bool   { return $this->status === 'void'; }
+    public function isConfirmation(): bool { return $this->kind === self::KIND_CONFIRMATION; }
+
+    public function typeLabel(): string
+    {
+        return $this->isConfirmation() ? 'Membership confirmation' : ($this->template?->name ?? 'Custom letter');
+    }
 
     public function statusBadge(): string
     {
@@ -84,7 +94,7 @@ class Letter extends Model
             $seq = (int) static::where('year', $year)->lockForUpdate()->max('sequence') + 1;
 
             $this->subject = $this->fillPlaceholders($this->subject);
-            $this->body = $this->fillPlaceholders($this->body);
+            $this->body = $this->fillPlaceholders($this->body, RichText::isHtml($this->body));
             $this->salutation = $this->salutation ? $this->fillPlaceholders($this->salutation) : null;
             $this->forceFill([
                 'status'    => 'issued',
@@ -146,9 +156,15 @@ class Letter extends Model
         return $values;
     }
 
-    public function fillPlaceholders(?string $text): string
+    /** $html escapes the values, for bodies written in the rich-text editor. */
+    public function fillPlaceholders(?string $text, bool $html = false): string
     {
-        return strtr((string) $text, $this->placeholderValues());
+        $values = $this->placeholderValues();
+        if ($html) {
+            $values = array_map(fn ($v) => e($v), $values);
+        }
+
+        return strtr((string) $text, $values);
     }
 
     /** Placeholders still in the text that cannot be filled (no member chosen). */
@@ -160,27 +176,15 @@ class Letter extends Model
     }
 
     /**
-     * Turn the plain-text body into letter HTML: blank lines separate
-     * paragraphs, lines starting with "- " become bullets, **text** is bold.
+     * Letter HTML from the stored body: rich text from the editor (cleaned),
+     * or plain text from older letters (blank lines = paragraphs, "- " = bullets).
+     * Membership numbers are kept on one line.
      */
     public static function formatBody(string $text): HtmlString
     {
-        $html = '';
-        foreach (preg_split("/\R{2,}/", trim($text)) as $block) {
-            $lines = preg_split('/\R/', $block);
-            $inline = fn ($s) => preg_replace(
-                ['/\*\*(.+?)\*\*/s', '#\bHIA-\d{4}/\d+\b#'],
-                ['<strong>$1</strong>', '<span style="white-space:nowrap">$0</span>'],
-                e($s)
-            );
-            if (count(array_filter($lines, fn ($l) => preg_match('/^\s*[-•]\s+/', $l))) === count($lines)) {
-                $html .= '<ul>' . implode('', array_map(fn ($l) => '<li>' . $inline(preg_replace('/^\s*[-•]\s+/', '', $l)) . '</li>', $lines)) . '</ul>';
-            } else {
-                $html .= '<p>' . implode('<br>', array_map($inline, $lines)) . '</p>';
-            }
-        }
+        $html = RichText::toHtml($text);
 
-        return new HtmlString($html);
+        return new HtmlString(preg_replace('#\bHIA-\d{4}/\d+\b#', '<span style="white-space:nowrap">$0</span>', $html));
     }
 
     /** Everything the letter view needs; $screen renders it as a web page instead of a PDF. */
@@ -191,7 +195,7 @@ class Letter extends Model
         return [
             'letter'  => $this,
             'subject' => $final ? $this->subject : $this->fillPlaceholders($this->subject),
-            'body'    => self::formatBody($final ? $this->body : $this->fillPlaceholders($this->body)),
+            'body'    => self::formatBody($final ? $this->body : $this->fillPlaceholders($this->body, RichText::isHtml($this->body))),
             'salute'  => $final ? $this->salutation : $this->fillPlaceholders($this->salutation),
             'logo'    => Branding::logoDataUri(),
             'qr'      => $this->isIssued() ? Qr::dataUri($this->verificationUrl(), 4) : null,
@@ -202,7 +206,82 @@ class Letter extends Model
 
     public function pdf(bool $preview = false)
     {
+        if ($this->isConfirmation() && $this->member) {
+            return \App\Http\Controllers\Admin\MembershipDocumentController::letterPdf($this->member, $this);
+        }
+
         return Pdf::loadView('pdf.custom-letter', $this->viewData($preview))->setPaper('a4');
+    }
+
+    /** Web-page version of the letter, for the preview on its page. */
+    public function screenHtml(): string
+    {
+        if ($this->isConfirmation() && $this->member) {
+            return view('pdf.letter', \App\Http\Controllers\Admin\MembershipDocumentController::letterData($this->member, $this) + ['screen' => true])->render();
+        }
+
+        return view('pdf.custom-letter', $this->viewData(screen: true))->render();
+    }
+
+    /**
+     * The register entry for a member's confirmation letter. One letter covers
+     * one membership period: downloading or emailing it again reuses the same
+     * reference, and a renewal (new expiry date) or a voided letter starts a new one.
+     */
+    public static function confirmationFor(Member $member): self
+    {
+        $until = $member->membership_expires_at?->toDateString();
+        $existing = static::where('member_id', $member->id)->where('kind', self::KIND_CONFIRMATION)->where('status', 'issued')
+            ->when($until, fn ($q) => $q->whereDate('valid_until', $until), fn ($q) => $q->whereNull('valid_until'))
+            ->latest('id')->first();
+        if ($existing) {
+            return $existing;
+        }
+
+        $letter = new static([
+            'member_id'         => $member->id,
+            'letter_date'       => now(),
+            'recipient_name'    => $member->full_name,
+            'recipient_address' => self::defaultRecipientAddress($member),
+            'recipient_email'   => $member->email,
+            'salutation'        => "Dear {$member->name},",
+            'subject'           => 'Confirmation of Membership',
+            'body'              => self::confirmationSummary($member),
+            'closing'           => 'Yours sincerely,',
+            'signatory_name'    => setting('doc_signatory_name', 'The Secretary General'),
+            'signatory_title'   => setting('doc_signatory_title', 'Secretary General, HIASWANA'),
+            'created_by'        => auth()->id(),
+        ]);
+        $letter->kind = self::KIND_CONFIRMATION;
+        $letter->valid_until = $until;
+        $letter->save();
+        $letter->issue(auth()->id());
+
+        return $letter;
+    }
+
+    /** Text kept in the register, so the letter can still be read if the member record is removed. */
+    private static function confirmationSummary(Member $member): string
+    {
+        $row = fn ($label, $value) => '<li><strong>' . e($label) . ':</strong> ' . e($value) . '</li>';
+
+        return '<p>' . e(setting('doc_letter_body', 'We are pleased to confirm that you are a registered member of the Health Informatics Association of Botswana.')) . '</p><ul>'
+            . $row('Membership number', $member->membership_number ?? 'pending')
+            . $row('Membership category', $member->category)
+            . $row('Member since', ($member->membership_started_at ?? $member->approved_at)?->format('d F Y') ?? '—')
+            . $row('Current period valid until', $member->membership_expires_at?->format('d F Y') ?? 'Membership fees outstanding')
+            . '</ul>';
+    }
+
+    public function recordDownload(): void
+    {
+        $this->increment('download_count');
+        $this->forceFill(['last_downloaded_at' => now()])->saveQuietly();
+    }
+
+    public function recordEmail(string|array $to): void
+    {
+        $this->forceFill(['emailed_at' => now(), 'emailed_to' => mb_substr(implode(', ', (array) $to), 0, 255)])->save();
     }
 
     public static function defaultSalutation(?Member $member): string
