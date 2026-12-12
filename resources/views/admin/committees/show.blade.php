@@ -34,6 +34,7 @@
           <th>Role</th>
           <th>Email</th>
           <th>Organization</th>
+          <th>Term</th>
           <th>Order</th>
           <th>Actions</th>
         </tr>
@@ -56,6 +57,13 @@
           <td>{{ $member->role }}</td>
           <td>{{ $member->email ?: '—' }}</td>
           <td>{{ $member->organization ?: '—' }}</td>
+          <td class="small text-nowrap">
+            @if($member->term_start || $member->term_end)
+              {{ $member->term_start?->format('M Y') ?? '…' }} – {{ $member->term_end?->format('M Y') ?? '…' }}
+              @if($member->termEnded())<span class="badge bg-secondary ms-1">Ended</span>
+              @elseif($member->termEndsSoon())<span class="badge bg-warning text-dark ms-1">Ends soon</span>@endif
+            @else — @endif
+          </td>
           <td>{{ $member->sort_order }}</td>
           <td>
             <div class="d-flex gap-1">
@@ -70,7 +78,7 @@
           </td>
         </tr>
         @empty
-        <tr><td colspan="7" class="text-center py-5 text-muted">
+        <tr><td colspan="8" class="text-center py-5 text-muted">
           No members yet. <a href="{{ route('admin.committees.members.create', $committee) }}">Add the first member</a>.
         </td></tr>
         @endforelse

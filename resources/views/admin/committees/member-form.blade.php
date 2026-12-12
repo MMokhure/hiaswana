@@ -50,6 +50,15 @@
           <input type="text" name="phone" class="form-control"
                  value="{{ old('phone', $member->phone ?? '') }}">
         </div>
+        <div class="col-md-3">
+          <label class="form-label">Term start</label>
+          <input type="date" name="term_start" class="form-control" value="{{ old('term_start', isset($member) ? $member->term_start?->format('Y-m-d') : '') }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Term end</label>
+          <input type="date" name="term_end" class="form-control" value="{{ old('term_end', isset($member) ? $member->term_end?->format('Y-m-d') : '') }}">
+          <div class="form-text">After this date they are hidden from the public team page.</div>
+        </div>
         <div class="col-12">
           <label class="form-label fw-semibold">Organization / Institution</label>
           <input type="text" name="organization" class="form-control"

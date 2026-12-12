@@ -46,7 +46,11 @@
         <input id="venue" name="venue" class="form-control" maxlength="255" value="{{ old('venue', $meeting->venue) }}">
       </div>
       <div class="col-12">
-        <label class="form-label" for="description">Details / agenda (shown in the invitation)</label>
+        <label class="form-label" for="agenda">Agenda <small class="text-muted">(one item per line; shown in the invitation, on the RSVP page and in the minutes)</small></label>
+        <textarea id="agenda" name="agenda" rows="7" class="form-control" placeholder="Welcome and apologies&#10;Minutes of the previous AGM&#10;President's report&#10;Treasurer's report and financial statements&#10;Election of the Executive Committee&#10;Any other business">{{ old('agenda', $meeting->agenda) }}</textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="description">Details (shown in the invitation)</label>
         <textarea id="description" name="description" rows="7" class="form-control">{{ old('description', $meeting->description) }}</textarea>
       </div>
       <div class="col-12">

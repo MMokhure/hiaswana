@@ -15,6 +15,10 @@ use App\Http\Controllers\Admin\SlideController;
 use App\Http\Controllers\Admin\MembershipListController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\OnlinePaymentController;
+use App\Http\Controllers\DocumentLibraryController;
+use App\Http\Controllers\Admin\DocumentController;
+use App\Http\Controllers\Admin\MeetingMinutesController;
+use App\Http\Controllers\Admin\BallotController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\Admin\MembershipDocumentController;
@@ -57,7 +61,7 @@ Route::get('/events', function () {
 Route::get('/team', function () {
     try {
         $members    = TeamMember::where('is_active', true)->orderBy('sort_order')->get();
-        $committees = Committee::active()->with('members')->orderBy('sort_order')->get();
+        $committees = Committee::active()->with(['members' => fn ($q) => $q->current()])->orderBy('sort_order')->get();
     } catch (QueryException $e) {
         $members    = collect();
         $committees = collect();
@@ -80,6 +84,9 @@ Route::post('/membership', [MembershipController::class, 'store'])
     ->name('membership.store');
 
 // Membership verification (QR on cards/letters, or number + surname lookup)
+Route::get('/documents', [DocumentLibraryController::class, 'index'])->name('documents.index');
+Route::get('/documents/{document}/download', [DocumentLibraryController::class, 'download'])->name('documents.download');
+
 // Online payments (PayGate PayWeb3)
 Route::get('/pay', [OnlinePaymentController::class, 'form'])->name('pay.form');
 Route::post('/pay', [OnlinePaymentController::class, 'start'])->middleware('throttle:10,1')->name('pay.start');
@@ -98,6 +105,7 @@ Route::get('/verify/{token}', [VerificationController::class, 'show'])->middlewa
 // Meeting RSVP (link from invitation email)
 Route::get('/rsvp/{token}', [RsvpController::class, 'show'])->middleware('throttle:public-lookup')
     ->where('token', '[A-Za-z0-9]{20,40}')->name('rsvp.show');
+Route::post('/rsvp/{token}/vote/{ballot}', [RsvpController::class, 'vote'])->middleware('throttle:30,1')->name('rsvp.vote');
 Route::post('/rsvp/{token}', [RsvpController::class, 'update'])->middleware('throttle:public-lookup')
     ->where('token', '[A-Za-z0-9]{20,40}')->name('rsvp.update');
 
@@ -161,6 +169,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('meetings/{meeting}/scan', [MeetingController::class, 'scan'])->name('meetings.scan');
         Route::get('meetings/{meeting}/badges', [MeetingController::class, 'badges'])->name('meetings.badges');
         Route::get('meetings/{meeting}/attendance', [MeetingController::class, 'attendance'])->name('meetings.attendance');
+        Route::get('meetings/{meeting}/voting', [BallotController::class, 'index'])->name('meetings.voting');
+        Route::get('meetings/{meeting}/voting/results', [BallotController::class, 'resultsPdf'])->name('meetings.voting.results');
+        Route::post('meetings/{meeting}/ballots', [BallotController::class, 'store'])->name('meetings.ballots.store');
+        Route::post('meetings/{meeting}/ballots/{ballot}/status', [BallotController::class, 'status'])->name('meetings.ballots.status');
+        Route::post('meetings/{meeting}/ballots/{ballot}/tallies', [BallotController::class, 'tallies'])->name('meetings.ballots.tallies');
+        Route::delete('meetings/{meeting}/ballots/{ballot}', [BallotController::class, 'destroy'])->name('meetings.ballots.destroy');
+        Route::post('meetings/{meeting}/proxies', [BallotController::class, 'storeProxy'])->name('meetings.proxies.store');
+        Route::delete('meetings/{meeting}/proxies/{proxy}', [BallotController::class, 'destroyProxy'])->name('meetings.proxies.destroy');
+        Route::get('meetings/{meeting}/agenda', [MeetingMinutesController::class, 'agendaPdf'])->name('meetings.agenda');
+        Route::get('meetings/{meeting}/minutes', [MeetingMinutesController::class, 'edit'])->name('meetings.minutes.edit');
+        Route::put('meetings/{meeting}/minutes', [MeetingMinutesController::class, 'update'])->name('meetings.minutes.update');
+        Route::get('meetings/{meeting}/minutes/pdf', [MeetingMinutesController::class, 'pdf'])->name('meetings.minutes.pdf');
+        Route::post('meetings/{meeting}/minutes/publish', [MeetingMinutesController::class, 'publish'])->name('meetings.minutes.publish');
         Route::post('meetings/{meeting}/invitations/{invitation}/resend', [MeetingController::class, 'resend'])->name('meetings.resend');
         Route::post('meetings/{meeting}/invitations/{invitation}/rsvp', [MeetingController::class, 'setRsvp'])->name('meetings.rsvp');
         Route::post('meetings/{meeting}/invitations/{invitation}/checkin', [MeetingController::class, 'toggleCheckIn'])->name('meetings.checkin');
@@ -183,6 +204,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
 
         // Settings
+        Route::resource('documents', DocumentController::class)->except(['show']);
+        Route::get('documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+
         // Finance
         Route::get('payments', [FinanceController::class, 'payments'])->name('payments.index');
         Route::get('payments/export', [FinanceController::class, 'exportPayments'])->name('payments.export');

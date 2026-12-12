@@ -15,8 +15,12 @@
         <li><a class="dropdown-item" href="{{ route('admin.meetings.badges', [$meeting, 'which' => 'all']) }}">Name badges: everyone invited</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="{{ route('admin.meetings.attendance', $meeting) }}">Attendance register</a></li>
+        <li><a class="dropdown-item" href="{{ route('admin.meetings.agenda', $meeting) }}">Agenda</a></li>
+        @if($meeting->minutes)<li><a class="dropdown-item" href="{{ route('admin.meetings.minutes.pdf', $meeting) }}">Minutes</a></li>@endif
       </ul>
     </div>
+    <a href="{{ route('admin.meetings.voting', $meeting) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-check2-square me-1"></i>Voting</a>
+    <a href="{{ route('admin.meetings.minutes.edit', $meeting) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-journal-text me-1"></i>Minutes</a>
     <a href="{{ route('admin.meetings.edit', $meeting) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
   </div>
 </div>

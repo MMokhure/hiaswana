@@ -271,6 +271,7 @@ class MeetingController extends Controller
             'title'         => ['required', 'string', 'max:255'],
             'type'          => ['required', 'in:' . implode(',', array_keys(Meeting::TYPES))],
             'description'   => ['nullable', 'string', 'max:5000'],
+            'agenda'        => ['nullable', 'string', 'max:5000'],
             'venue'         => ['nullable', 'string', 'max:255'],
             'starts_at'     => ['required', 'date'],
             'rsvp_deadline' => ['nullable', 'date', 'before_or_equal:starts_at'],

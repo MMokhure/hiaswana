@@ -176,6 +176,9 @@ document.addEventListener('click', function(e) {
     <a href="{{ route('admin.meetings.index') }}" class="nav-link {{ request()->routeIs('admin.meetings*') ? 'active' : '' }}">
       <i class="bi bi-calendar-check"></i> Meetings &amp; AGM
     </a>
+    <a href="{{ route('admin.documents.index') }}" class="nav-link {{ request()->routeIs('admin.documents*') ? 'active' : '' }}">
+      <i class="bi bi-folder2-open"></i> Documents
+    </a>
     <a href="{{ route('admin.committees.index') }}" class="nav-link {{ request()->routeIs('admin.committees*') ? 'active' : '' }}">
       <i class="bi bi-diagram-3"></i> Committees
     </a>

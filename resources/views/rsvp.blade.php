@@ -20,6 +20,10 @@
           <div class="card-body p-4">
             <p>Dear {{ $invitation->member->name }},</p>
             @if($meeting->description)<p>{!! nl2br(e($meeting->description)) !!}</p>@endif
+            @if($meeting->agendaItems())
+              <p style="margin-bottom:4px"><strong>Agenda</strong></p>
+              <ol style="margin-top:0">@foreach($meeting->agendaItems() as $item)<li>{{ $item }}</li>@endforeach</ol>
+            @endif
             @if($meeting->rsvp_deadline)<p class="text-muted small">Please reply by {{ $meeting->rsvp_deadline->format('d F Y H:i') }}.</p>@endif
 
             <p class="mb-3">Your current reply:
@@ -48,6 +52,60 @@
           </div>
         </div>
       </div>
+
+      @if($ballots->isNotEmpty() || $proxiesFor->isNotEmpty())
+      <div class="col-lg-7 order-last" id="voting">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-1" style="color:#264A9D"><i class="bi bi-check2-square me-1"></i>Voting</h2>
+            <p class="small text-muted">Your vote is secret: the association records that you voted, not how you voted.</p>
+            @if($proxiesFor->isNotEmpty())
+              <p class="small">You hold proxies for: <strong>{{ $proxiesFor->map->full_name->join(', ') }}</strong>. Vote for each of them separately below.</p>
+            @endif
+            @if(! $canVote)
+              <div class="alert alert-warning small mb-0">Only members in good standing can vote. Your membership fees are not current. Please renew to vote.</div>
+            @elseif($ballots->isEmpty())
+              <p class="text-muted small mb-0">No voting is open right now. Come back to this page when the chair opens voting.</p>
+            @else
+              @foreach($ballots as $item)
+                @php($ballot = $item['ballot'])
+                <div class="border rounded p-3 mb-3">
+                  <div class="fw-semibold">{{ $ballot->title }}</div>
+                  @if($ballot->description)<div class="small text-muted mb-2">{{ $ballot->description }}</div>@endif
+                  @if($ballot->kind === 'election')<div class="small mb-2">Choose up to <strong>{{ $ballot->maxChoices() }}</strong>.</div>@endif
+                  @forelse($item['voters'] as $voter)
+                    <form method="POST" action="{{ route('rsvp.vote', [$invitation->token, $ballot]) }}" class="mt-2 vote-form" data-max="{{ $ballot->maxChoices() }}">
+                      @csrf
+                      <input type="hidden" name="for" value="{{ $voter->id }}">
+                      @if($voter->id !== $invitation->member_id)<div class="small fw-semibold text-primary mb-1">As proxy for {{ $voter->full_name }}</div>@endif
+                      @foreach($ballot->options as $opt)
+                        <div class="form-check">
+                          <input class="form-check-input" type="{{ $ballot->maxChoices() > 1 ? 'checkbox' : 'radio' }}" name="options[]" value="{{ $opt->id }}" id="o{{ $ballot->id }}-{{ $voter->id }}-{{ $opt->id }}">
+                          <label class="form-check-label" for="o{{ $ballot->id }}-{{ $voter->id }}-{{ $opt->id }}">{{ $opt->label }}</label>
+                        </div>
+                      @endforeach
+                      <button class="btn btn-sm btn-primary mt-2" onclick="return confirm('Submit this vote? It cannot be changed.')">Submit vote</button>
+                    </form>
+                  @empty
+                    <div class="small text-success"><i class="bi bi-check-circle me-1"></i>Vote recorded.</div>
+                  @endforelse
+                </div>
+              @endforeach
+            @endif
+          </div>
+        </div>
+      </div>
+      <script>
+        document.querySelectorAll('.vote-form').forEach(function (f) {
+          const max = parseInt(f.dataset.max, 10);
+          f.addEventListener('change', function () {
+            const boxes = f.querySelectorAll('input[type=checkbox]');
+            const n = Array.from(boxes).filter(b => b.checked).length;
+            boxes.forEach(b => { if (!b.checked) b.disabled = n >= max; });
+          });
+        });
+      </script>
+      @endif
 
       @if($qr && ! $invitation->checked_in_at)
       <div class="col-lg-4">

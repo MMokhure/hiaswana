@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Mail\RsvpConfirmationMail;
+use App\Models\Ballot;
+use App\Models\Meeting;
 use App\Models\MeetingInvitation;
+use App\Models\Member;
+use App\Support\Voting;
 use App\Support\Qr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -15,11 +19,36 @@ class RsvpController extends Controller
     {
         $invitation = MeetingInvitation::with('meeting', 'member')->where('token', $token)->firstOrFail();
 
+        $meeting = $invitation->meeting;
+        $ballots = $meeting->ballots()->with('options')->where('status', 'open')->where('allow_online', true)->get()
+            ->map(fn (Ballot $b) => ['ballot' => $b, 'voters' => Voting::votersFor($b, $invitation->member)]);
+
         return view('rsvp', [
             'invitation' => $invitation,
-            'meeting'    => $invitation->meeting,
+            'meeting'    => $meeting,
+            'ballots'    => $ballots,
+            'canVote'    => $meeting->canVote($invitation->member),
+            'proxiesFor' => $meeting->proxies()->with('grantor')->where('holder_member_id', $invitation->member_id)->get()->pluck('grantor')->filter(),
             'qr'         => $invitation->rsvp_status === 'attending' ? Qr::dataUri($invitation->rsvpUrl()) : null,
         ]);
+    }
+
+    public function vote(Request $request, string $token, Ballot $ballot)
+    {
+        $invitation = MeetingInvitation::with('meeting', 'member')->where('token', $token)->firstOrFail();
+        abort_unless($ballot->meeting_id === $invitation->meeting_id, 404);
+
+        $data = $request->validate([
+            'for'       => ['required', 'integer'],
+            'options'   => ['required', 'array', 'min:1'],
+            'options.*' => ['integer'],
+        ], ['options.required' => 'Please choose an option.']);
+
+        $for = Member::findOrFail($data['for']);
+        Voting::cast($ballot, $invitation->member, $for, $data['options']);
+
+        return redirect()->to(route('rsvp.show', $token) . '#voting')->with('success', 'Vote recorded'
+            . ($for->id === $invitation->member_id ? '' : ' for ' . $for->full_name) . ' on "' . $ballot->title . '". Your vote is secret.');
     }
 
     public function update(Request $request, string $token)

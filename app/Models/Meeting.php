@@ -14,12 +14,47 @@ class Meeting extends Model
         'workshop' => 'Workshop / Event',
     ];
 
-    protected $fillable = ['title', 'type', 'description', 'venue', 'starts_at', 'rsvp_deadline', 'status'];
+    protected $fillable = [
+        'title', 'type', 'description', 'venue', 'starts_at', 'rsvp_deadline', 'status',
+        'agenda', 'minutes', 'minutes_status', 'minutes_approved_at', 'max_proxies',
+    ];
 
     protected $casts = [
-        'starts_at'     => 'datetime',
-        'rsvp_deadline' => 'datetime',
+        'starts_at'           => 'datetime',
+        'rsvp_deadline'       => 'datetime',
+        'minutes_approved_at' => 'datetime',
     ];
+
+    /** @return array<int,string> agenda items, one per non-empty line, without any leading numbering */
+    public function agendaItems(): array
+    {
+        return collect(preg_split('/\r?\n/', (string) $this->agenda))
+            ->map(fn ($l) => trim(preg_replace('/^\s*(\d+[.)]|[-*•])\s*/u', '', $l)))
+            ->filter()->values()->all();
+    }
+
+    public function ballots(): HasMany
+    {
+        return $this->hasMany(Ballot::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function proxies(): HasMany
+    {
+        return $this->hasMany(Proxy::class);
+    }
+
+    /** Voting rights: invited to this meeting, approved and fees current. */
+    public function canVote(Member $member): bool
+    {
+        return $member->status === 'approved'
+            && $member->isInGoodStanding()
+            && $this->invitations()->where('member_id', $member->id)->exists();
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class);
+    }
 
     public function invitations(): HasMany
     {

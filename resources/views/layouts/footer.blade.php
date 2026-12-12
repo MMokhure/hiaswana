@@ -102,6 +102,10 @@
           <span>·</span>
           <a href="{{ route('verify.form') }}">Verify a Member</a>
           <span>·</span>
+          <a href="{{ route('documents.index') }}">Documents</a>
+          <span>·</span>
+          <a href="{{ route('pay.form') }}">Pay Online</a>
+          <span>·</span>
           <a href="{{ route('privacy') }}">Privacy</a>
           <span>·</span>
           <a href="{{ route('terms') }}">Terms of Use</a>

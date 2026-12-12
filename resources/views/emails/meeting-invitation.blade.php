@@ -8,6 +8,10 @@
   @if($meeting->rsvp_deadline)<tr><td style="color:#6b7280;padding-right:16px;">Please reply by</td><td>{{ $meeting->rsvp_deadline->format('d F Y H:i') }}</td></tr>@endif
 </table>
 @if($meeting->description)<p>{!! nl2br(e($meeting->description)) !!}</p>@endif
+            @if($meeting->agendaItems())
+              <p style="margin-bottom:4px"><strong>Agenda</strong></p>
+              <ol style="margin-top:0">@foreach($meeting->agendaItems() as $item)<li>{{ $item }}</li>@endforeach</ol>
+            @endif
 <p style="margin:24px 0;">
   <a href="{{ $invitation->rsvpUrl() }}" style="background:#264A9D;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold;">Reply to this invitation</a>
 </p>

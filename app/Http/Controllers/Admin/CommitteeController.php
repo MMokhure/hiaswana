@@ -91,6 +91,8 @@ class CommitteeController extends Controller
         $data = $request->validate([
             'name'         => ['required', 'string', 'max:255'],
             'role'         => ['required', 'string', 'max:255'],
+            'term_start'   => ['nullable', 'date'],
+            'term_end'     => ['nullable', 'date', 'after_or_equal:term_start'],
             'email'        => ['nullable', 'email', 'max:255'],
             'phone'        => ['nullable', 'string', 'max:30'],
             'organization' => ['nullable', 'string', 'max:255'],
@@ -121,6 +123,8 @@ class CommitteeController extends Controller
         $data = $request->validate([
             'name'         => ['required', 'string', 'max:255'],
             'role'         => ['required', 'string', 'max:255'],
+            'term_start'   => ['nullable', 'date'],
+            'term_end'     => ['nullable', 'date', 'after_or_equal:term_start'],
             'email'        => ['nullable', 'email', 'max:255'],
             'phone'        => ['nullable', 'string', 'max:30'],
             'organization' => ['nullable', 'string', 'max:255'],
