@@ -178,6 +178,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('members/{member}/payments', [MemberController::class, 'storePayment'])->name('members.payments.store');
         Route::post('members/{member}/payments/{payment}/verify', [MemberController::class, 'verifyMemberPayment'])->name('members.payments.verify');
         Route::post('members/{member}/payments/{payment}/reject', [MemberController::class, 'rejectMemberPayment'])->name('members.payments.reject');
+        Route::get('members/{member}/export-data', [MemberController::class, 'exportData'])->name('members.export-data');
+        Route::post('members/{member}/anonymise', [MemberController::class, 'anonymise'])->name('members.anonymise');
         Route::delete('members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
 
         // Settings

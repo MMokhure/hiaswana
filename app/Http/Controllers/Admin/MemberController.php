@@ -8,6 +8,7 @@ use App\Models\MembershipPayment;
 use App\Support\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class MemberController extends Controller
@@ -233,6 +234,22 @@ class MemberController extends Controller
 
         return back()->with('success', 'Payment recorded. Membership valid until '
             . $member->fresh()->membership_expires_at->format('M d, Y') . '.');
+    }
+
+    /** Everything held on one member, for an access request (privacy notice). */
+    public function exportData(Member $member)
+    {
+        $name = 'hiaswana-data-' . Str::slug($member->membership_number ?: $member->full_name ?: 'member-' . $member->id) . '.zip';
+        return response()->download(\App\Support\MemberData::export($member), $name, ['Content-Type' => 'application/zip'])->deleteFileAfterSend();
+    }
+
+    /** Erasure that keeps financial records: personal data removed, payments kept. */
+    public function anonymise(Request $request, Member $member)
+    {
+        $request->validate(['confirm' => ['required', 'in:ANONYMISE']], ['confirm.in' => 'Type ANONYMISE to confirm.']);
+        \App\Support\MemberData::anonymise($member);
+
+        return redirect()->route('admin.members.show', $member)->with('success', 'Personal data removed. Payments and receipts were kept as anonymous financial records.');
     }
 
     public function destroy(Member $member)

@@ -37,6 +37,7 @@ class Member extends Model
         'consent_ip',
         'membership_started_at',
         'membership_expires_at',
+        'anonymised_at',
     ];
 
     protected $casts = [
@@ -45,6 +46,7 @@ class Member extends Model
         'terms_consent_at' => 'datetime',
         'membership_started_at' => 'date',
         'membership_expires_at' => 'date',
+        'anonymised_at' => 'datetime',
     ];
 
     /** Audiences that broadcasts and meeting invitations can target. */
@@ -64,7 +66,19 @@ class Member extends Model
         static::creating(function (Member $member) {
             $member->verification_token ??= Str::random(32);
         });
+
+        // Payments cascade in the database, so collect their uploaded files first
+        // and remove them from storage once the member is gone.
+        static::deleting(function (Member $member) {
+            $member->filesToDelete = \App\Support\MemberData::files($member);
+        });
+        static::deleted(function (Member $member) {
+            \App\Support\MemberData::deleteFiles($member->filesToDelete ?? []);
+        });
     }
+
+    /** @var array<int,string>|null set while deleting */
+    public ?array $filesToDelete = null;
 
     public function getFullNameAttribute(): string
     {

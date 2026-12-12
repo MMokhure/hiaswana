@@ -53,6 +53,8 @@
               <span class="badge bg-warning text-dark">Pending</span>
             @elseif($member->status === 'approved')
               <span class="badge bg-success">Approved</span>
+            @elseif($member->status === 'withdrawn')
+              <span class="badge bg-dark">Anonymised {{ $member->anonymised_at?->format('d M Y') }}</span>
             @else
               <span class="badge bg-danger">Rejected</span>
             @endif
@@ -286,7 +288,7 @@
   </form>
   @endif
   <form method="POST" action="{{ route('admin.members.destroy', $member) }}"
-        onsubmit="return confirm('Permanently delete this application?')">
+        onsubmit="return confirm('Permanently delete this member, ALL their payment records and uploaded files? To keep payment records for the accounts, use Anonymise instead.')">
     @csrf @method('DELETE')
     <button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete</button>
   </form>
@@ -310,4 +312,31 @@
   </div>
 </div>
 @endif
+
+<div class="card border-0 shadow-sm mt-4" style="max-width:820px" id="data-protection">
+  <div class="card-header bg-white fw-semibold"><i class="bi bi-shield-lock me-1"></i>Data protection requests</div>
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h6 class="fw-semibold">Access request</h6>
+        <p class="small text-muted mb-2">Download everything held on this person: application, membership, payments, donations, meeting invitations, reminders and uploaded files (ZIP).</p>
+        <a href="{{ route('admin.members.export-data', $member) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>Export member data</a>
+      </div>
+      <div class="col-md-6">
+        <h6 class="fw-semibold">Erasure request</h6>
+        @if($member->anonymised_at)
+          <p class="small mb-0">Personal data was removed on {{ $member->anonymised_at->format('d M Y H:i') }}. Payment records remain as anonymous financial records.</p>
+        @else
+          <p class="small text-muted mb-2"><strong>Anonymise</strong> removes name, contact details, ID number, addresses and uploaded files, but keeps payments and receipts for the accounts. <strong>Delete</strong> (above) removes everything.</p>
+          <form method="POST" action="{{ route('admin.members.anonymise', $member) }}" class="d-flex gap-2">
+            @csrf
+            <input name="confirm" class="form-control form-control-sm @error('confirm') is-invalid @enderror" placeholder="Type ANONYMISE" style="max-width:170px" autocomplete="off">
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-eraser me-1"></i>Anonymise</button>
+          </form>
+          @error('confirm')<div class="small text-danger mt-1">{{ $message }}</div>@enderror
+        @endif
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
