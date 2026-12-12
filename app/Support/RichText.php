@@ -43,7 +43,7 @@ class RichText
             $out .= $doc->saveHTML($child);
         }
         // The editor writes non-breaking spaces between words; keep normal spacing.
-        $out = str_replace('&nbsp;', ' ', $out);
+        $out = str_replace(['&nbsp;', "\u{00A0}"], ' ', $out);
         // Empty paragraphs from the editor become a blank line the PDF keeps.
         $out = preg_replace('#<p>\s*</p>#', '<p><br></p>', $out);
 

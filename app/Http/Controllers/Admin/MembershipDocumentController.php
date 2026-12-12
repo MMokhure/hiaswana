@@ -111,6 +111,7 @@ class MembershipDocumentController extends Controller
             'letter' => $letter,
             'logo'   => Branding::logoDataUri(),
             'qr'     => Qr::dataUri($member->verificationUrl(), 4),
+            'signature' => $letter->signatureDataUri(),
         ];
     }
 

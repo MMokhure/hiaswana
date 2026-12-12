@@ -309,4 +309,12 @@ class LettersTest extends TestCase
         $this->assertStringStartsWith('%PDF', $this->get(route('admin.letters.pdf', $letter))->getContent());
         $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]))->assertOk()->assertSee('HIA-2026/001');
     }
+
+    public function test_non_breaking_spaces_from_the_editor_do_not_stop_wrapping(): void
+    {
+        $this->assertSame('<p>one two three</p>', \App\Support\RichText::clean('<p>one&nbsp;two&nbsp;three</p>'));
+        $this->assertSame('<p>one two</p>', \App\Support\RichText::clean("<p>one\u{00A0}two</p>"));
+        // Letters saved before the fix still wrap.
+        $this->assertStringNotContainsString("\u{00A0}", (string) Letter::formatBody("<p>a\u{00A0}b</p>"));
+    }
 }

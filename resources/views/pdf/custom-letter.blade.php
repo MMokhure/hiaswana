@@ -12,7 +12,6 @@
   .verify { border-top: 1px solid #e5e7eb; position: fixed; bottom: -14mm; left: 0; right: 0; font-size: 7.5pt; color: #6b7280; padding-top: 4px; }
   .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; font-weight: bold;
                color: #b91c1c; opacity: 0.10; transform: rotate(-30deg); letter-spacing: 6px; }
-  .signature { margin-top: 40px; }
   .letter-body h2 { font-size: 13pt; margin: 12px 0 6px; }
   .letter-body h3 { font-size: 11.5pt; margin: 10px 0 5px; }
   .letter-body h4 { font-size: 10.5pt; margin: 8px 0 4px; color: #1f2937; }
@@ -55,10 +54,7 @@
 <div class="letter-body">{{ $body }}</div>
 
 <p style="margin-top:16px">{{ $letter->closing ?: 'Yours sincerely,' }}</p>
-<div class="signature">
-  <strong>{{ $letter->signatory_name ?: setting('doc_signatory_name', 'The Secretary General') }}</strong><br>
-  {{ $letter->signatory_title ?: setting('doc_signatory_title', 'Secretary General, HIASWANA') }}
-</div>
+@include('pdf._signature', ['name' => $letter->signatory_name ?: setting('doc_signatory_name', 'The Secretary General'), 'title' => $letter->signatory_title, 'signature' => $signature ?? null, 'gap' => 40])
 @if($letter->cc)<p style="margin-top:14px; font-size:9pt">cc: {{ $letter->cc }}</p>@endif
 
 <div class="verify">

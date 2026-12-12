@@ -8,6 +8,7 @@
     <div class="small text-muted">Every letter written on the HIASWANA letterhead, with its reference, who issued it and whether it was sent.</div>
   </div>
   <div class="ms-auto d-flex gap-2">
+    <a href="{{ route('admin.letters.signatories.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pen me-1"></i>Signatories</a>
     <a href="{{ route('admin.letters.templates.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-files me-1"></i>Templates</a>
     <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newLetterModal"><i class="bi bi-plus-lg me-1"></i>New letter</button>
   </div>
@@ -55,7 +56,7 @@
     <table class="table align-middle mb-0">
       <thead class="table-light"><tr>
         <th class="ps-3">Reference</th><th>Date</th><th>To</th><th class="d-none d-lg-table-cell">Subject</th>
-        <th class="d-none d-md-table-cell">Issued by</th><th>Status</th><th class="text-end pe-3"></th>
+        <th class="d-none d-md-table-cell">Signed by</th><th>Status</th><th class="text-end pe-3"></th>
       </tr></thead>
       <tbody>
       @forelse($letters as $l)
@@ -65,7 +66,10 @@
           <td class="small text-nowrap">{{ $l->letter_date->format('d M Y') }}</td>
           <td>{{ $l->recipient_name }}@if($l->member?->membership_number)<div class="small text-muted">{{ $l->member->membership_number }}</div>@endif</td>
           <td class="small d-none d-lg-table-cell">{{ \Illuminate\Support\Str::limit($l->subject, 60) }}</td>
-          <td class="small d-none d-md-table-cell">{{ $l->issuer?->name ?? $l->creator?->name ?? '—' }}</td>
+          <td class="small d-none d-md-table-cell">
+            <div>@if($l->signature_path)<i class="bi bi-pen text-primary me-1" title="Signed with an uploaded signature"></i>@endif{{ $l->signatory_name ?: '—' }}</div>
+            <div class="text-muted">{{ $l->isDraft() ? 'written' : 'issued' }} by {{ $l->issuer?->name ?? $l->creator?->name ?? '—' }}</div>
+          </td>
           <td>
             <span class="badge {{ $l->statusBadge() }}">{{ ucfirst($l->status) }}</span>
             @if($l->emailed_at)<i class="bi bi-envelope-check text-primary ms-1" title="Emailed {{ $l->emailed_at->format('d M Y') }} to {{ $l->emailed_to }}"></i>@endif

@@ -252,6 +252,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('letters/templates', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'store'])->name('letters.templates.store');
         Route::put('letters/templates/{template}', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'update'])->name('letters.templates.update');
         Route::delete('letters/templates/{template}', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'destroy'])->name('letters.templates.destroy');
+        Route::get('letters/signatories', [\App\Http\Controllers\Admin\LetterSignatoryController::class, 'index'])->name('letters.signatories.index');
+        Route::post('letters/signatories', [\App\Http\Controllers\Admin\LetterSignatoryController::class, 'store'])->name('letters.signatories.store');
+        Route::put('letters/signatories/{signatory}', [\App\Http\Controllers\Admin\LetterSignatoryController::class, 'update'])->name('letters.signatories.update');
+        Route::delete('letters/signatories/{signatory}', [\App\Http\Controllers\Admin\LetterSignatoryController::class, 'destroy'])->name('letters.signatories.destroy');
         Route::get('letters/{letter}', [\App\Http\Controllers\Admin\LetterController::class, 'show'])->name('letters.show');
         Route::get('letters/{letter}/edit', [\App\Http\Controllers\Admin\LetterController::class, 'edit'])->name('letters.edit');
         Route::put('letters/{letter}', [\App\Http\Controllers\Admin\LetterController::class, 'update'])->name('letters.update');

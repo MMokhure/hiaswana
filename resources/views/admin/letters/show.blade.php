@@ -70,7 +70,14 @@
           <dt class="col-5 text-muted fw-normal">Subject</dt><dd class="col-7">{{ $letter->isDraft() ? $letter->fillPlaceholders($letter->subject) : $letter->subject }}</dd>
           <dt class="col-5 text-muted fw-normal">Letter date</dt><dd class="col-7">{{ $letter->letter_date->format('d F Y') }}</dd>
           <dt class="col-5 text-muted fw-normal">Type</dt><dd class="col-7">{{ $letter->typeLabel() }}</dd>
-          <dt class="col-5 text-muted fw-normal">Signed by</dt><dd class="col-7">{{ $letter->signatory_name }}</dd>
+          <dt class="col-5 text-muted fw-normal">Signed by</dt><dd class="col-7"><strong>{{ $letter->signatory_name }}</strong>@if($letter->signatory_title)<br><span class="text-muted">{{ $letter->signatory_title }}</span>@endif</dd>
+          <dt class="col-5 text-muted fw-normal">Signature</dt><dd class="col-7">
+            @if($sig = $letter->signatureDataUri())
+              <img src="{{ $sig }}" alt="Signature of {{ $letter->signatory_name }}" style="max-height:46px; max-width:100%" class="d-block mb-1"><span class="text-muted">Uploaded signature printed on the letter</span>
+            @else
+              <span class="text-muted">None: signed by hand after printing</span>
+            @endif
+          </dd>
           @if($letter->isIssued() || $letter->isVoid())
             <dt class="col-5 text-muted fw-normal">Check code</dt><dd class="col-7"><code>{{ $letter->checkCode() }}</code></dd>
           @endif

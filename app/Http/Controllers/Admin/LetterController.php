@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\NoticeMail;
 use App\Models\Letter;
+use App\Models\LetterSignatory;
 use App\Models\LetterTemplate;
 use App\Models\Member;
 use App\Support\Notifier;
+use App\Support\SignatureImage;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
 class LetterController extends Controller
@@ -59,9 +62,11 @@ class LetterController extends Controller
             'subject'            => $template?->subject ?? '',
             'body'               => $template?->body ?? '',
             'closing'            => 'Yours sincerely,',
-            'signatory_name'     => setting('doc_signatory_name', 'The Secretary General'),
-            'signatory_title'    => setting('doc_signatory_title', 'Secretary General, HIASWANA'),
         ]);
+        $default = LetterSignatory::default();
+        $letter->letter_signatory_id = $default?->id;
+        $letter->signatory_name = $default?->name ?? setting('doc_signatory_name', 'The Secretary General');
+        $letter->signatory_title = $default ? $default->title : setting('doc_signatory_title', 'Secretary General, HIASWANA');
 
         return $this->form($letter);
     }
@@ -69,6 +74,7 @@ class LetterController extends Controller
     public function store(Request $request)
     {
         $letter = new Letter($this->validated($request) + ['created_by' => $request->user()->id]);
+        $this->applySignature($request, $letter);
         $letter->save();
 
         return $this->afterSave($request, $letter);
@@ -91,7 +97,9 @@ class LetterController extends Controller
     public function update(Request $request, Letter $letter)
     {
         abort_unless($letter->isDraft(), 403);
-        $letter->update($this->validated($request));
+        $letter->fill($this->validated($request));
+        $this->applySignature($request, $letter);
+        $letter->save();
 
         return $this->afterSave($request, $letter);
     }
@@ -101,6 +109,8 @@ class LetterController extends Controller
     {
         $letter = new Letter($this->validated($request, preview: true));
         $letter->id = 0;
+        $existing = $request->filled('letter_id') ? Letter::where('status', 'draft')->find($request->letter_id) : null;
+        $letter->signatureBytes = $this->chosenSignature($request, $existing)['bytes'] ?? '';
 
         return $letter->pdf(preview: true)->stream('preview.pdf');
     }
@@ -180,6 +190,7 @@ class LetterController extends Controller
         ]);
         $copy->letter_date = now();
         $copy->created_by = $request->user()->id;
+        $copy->signature_path = SignatureImage::copy($letter->signature_path, 'signatures/letters');
         $copy->save();
 
         return redirect()->route('admin.letters.edit', $copy)->with('success', 'A new draft was made from ' . ($letter->reference ?? 'the draft') . '. Edit it and issue when ready.');
@@ -200,6 +211,7 @@ class LetterController extends Controller
         return view('admin.letters.form', [
             'letter'    => $letter,
             'templates' => LetterTemplate::active()->get(),
+            'signatories' => LetterSignatory::orderByDesc('is_default')->orderBy('name')->get(),
             'members'   => Member::whereIn('status', ['approved', 'pending'])->orderBy('name')
                 ->get(['id', 'name', 'surname', 'email', 'membership_number', 'organization', 'postal_address', 'residential_address', 'status']),
         ]);
@@ -218,8 +230,11 @@ class LetterController extends Controller
             'subject'            => [$preview ? 'nullable' : 'required', 'string', 'max:255'],
             'body'               => [$preview ? 'nullable' : 'required', 'string', 'max:20000'],
             'closing'            => ['nullable', 'string', 'max:60'],
-            'signatory_name'     => ['nullable', 'string', 'max:255'],
+            'letter_signatory_id' => ['nullable', 'exists:letter_signatories,id'],
+            'signatory_name'     => [$preview ? 'nullable' : 'required', 'string', 'max:255'],
             'signatory_title'    => ['nullable', 'string', 'max:255'],
+            'signature'          => ['nullable', ...SignatureImage::RULES],
+            'signature_choice'   => ['nullable', 'in:use,none'],
             'cc'                 => ['nullable', 'string', 'max:255'],
         ]);
         $data['body'] = \App\Support\RichText::isHtml($data['body'] ?? '') ? \App\Support\RichText::clean($data['body']) : ($data['body'] ?? '');
@@ -230,8 +245,60 @@ class LetterController extends Controller
         $data['subject'] = $data['subject'] ?? '';
         $data['body'] = $data['body'] ?? '';
         $data['closing'] = $data['closing'] ?: 'Yours sincerely,';
+        unset($data['signature'], $data['signature_choice']);
 
         return $data;
+    }
+
+    /**
+     * Which signature goes on the letter: a newly uploaded one, the letter's
+     * current one, the chosen signatory's, or none (to sign by hand).
+     * Returns ['bytes' => png or null, 'path' => existing file or null].
+     */
+    private function chosenSignature(Request $request, ?Letter $existing): array
+    {
+        if ($request->input('signature_choice') === 'none') {
+            return ['bytes' => null, 'path' => null];
+        }
+        if ($request->hasFile('signature')) {
+            return ['bytes' => SignatureImage::process($request->file('signature')), 'path' => null];
+        }
+        if ($existing?->signature_path && $request->boolean('keep_signature')) {
+            return ['bytes' => Storage::disk('local')->get($existing->signature_path), 'path' => $existing->signature_path];
+        }
+        $signatory = $request->filled('letter_signatory_id') ? LetterSignatory::find($request->letter_signatory_id) : null;
+        if ($signatory?->hasSignature()) {
+            return ['bytes' => Storage::disk('local')->get($signatory->signature_path), 'path' => $signatory->signature_path];
+        }
+
+        return ['bytes' => null, 'path' => null];
+    }
+
+    /** Store the chosen signature with the letter, and save the signer to the list if asked. */
+    private function applySignature(Request $request, Letter $letter): void
+    {
+        $chosen = $this->chosenSignature($request, $letter->exists ? $letter : null);
+        $old = $letter->getOriginal('signature_path');
+
+        if ($request->boolean('save_signatory') && $letter->signatory_name) {
+            $signatory = LetterSignatory::find($letter->letter_signatory_id) ?? new LetterSignatory();
+            $signatory->fill(['name' => $letter->signatory_name, 'title' => $letter->signatory_title, 'updated_by' => $request->user()->id])->save();
+            if ($request->hasFile('signature') && $chosen['bytes']) {
+                $signatory->replaceSignature($chosen['bytes']);
+            }
+            if (! LetterSignatory::where('is_default', true)->exists()) {
+                $signatory->makeDefault();
+            }
+            $letter->letter_signatory_id = $signatory->id;
+        }
+
+        if ($chosen['path'] && $chosen['path'] === $old) {
+            return; // unchanged
+        }
+        $letter->signature_path = $chosen['bytes'] ? SignatureImage::store($chosen['bytes'], 'signatures/letters') : null;
+        if ($old && $old !== $letter->signature_path && ! Letter::where('signature_path', $old)->whereKeyNot($letter->id)->exists()) {
+            Storage::disk('local')->delete($old);
+        }
     }
 
     private function afterSave(Request $request, Letter $letter)

@@ -37,7 +37,7 @@ class Letter extends Model
 
     protected $fillable = [
         'letter_template_id', 'member_id', 'letter_date', 'recipient_name', 'recipient_address', 'recipient_email',
-        'salutation', 'subject', 'body', 'closing', 'signatory_name', 'signatory_title', 'cc', 'created_by',
+        'salutation', 'subject', 'body', 'closing', 'signatory_name', 'signatory_title', 'letter_signatory_id', 'cc', 'created_by',
     ];
 
     protected $casts = [
@@ -55,6 +55,27 @@ class Letter extends Model
             $letter->verification_token ??= Str::random(32);
             $letter->status ??= 'draft';
         });
+        // Remove the letter's own copy of the signature when a draft is deleted.
+        static::deleted(function (Letter $letter) {
+            if ($letter->signature_path && ! static::where('signature_path', $letter->signature_path)->exists()) {
+                \Illuminate\Support\Facades\Storage::disk('local')->delete($letter->signature_path);
+            }
+        });
+    }
+
+    /** Signature bytes for an unsaved preview. */
+    public ?string $signatureBytes = null;
+
+    public function signatureDataUri(): ?string
+    {
+        return $this->signatureBytes !== null
+            ? \App\Support\SignatureImage::bytesUri($this->signatureBytes)
+            : \App\Support\SignatureImage::dataUri($this->signature_path);
+    }
+
+    public function hasSignature(): bool
+    {
+        return $this->signatureBytes !== null || ($this->signature_path && \Illuminate\Support\Facades\Storage::disk('local')->exists($this->signature_path));
     }
 
     // ── Relations ────────────────────────────────────────────────────────
@@ -64,6 +85,7 @@ class Letter extends Model
     public function creator()  { return $this->belongsTo(User::class, 'created_by'); }
     public function issuer()   { return $this->belongsTo(User::class, 'issued_by'); }
     public function voider()   { return $this->belongsTo(User::class, 'voided_by'); }
+    public function signatory() { return $this->belongsTo(LetterSignatory::class, 'letter_signatory_id'); }
 
     // ── State ────────────────────────────────────────────────────────────
 
@@ -182,7 +204,8 @@ class Letter extends Model
      */
     public static function formatBody(string $text): HtmlString
     {
-        $html = RichText::toHtml($text);
+        // Older saves may hold non-breaking spaces from the editor, which stop lines wrapping.
+        $html = str_replace(['&nbsp;', "\u{00A0}"], ' ', RichText::toHtml($text));
 
         return new HtmlString(preg_replace('#\bHIA-\d{4}/\d+\b#', '<span style="white-space:nowrap">$0</span>', $html));
     }
@@ -201,6 +224,7 @@ class Letter extends Model
             'qr'      => $this->isIssued() ? Qr::dataUri($this->verificationUrl(), 4) : null,
             'preview' => $preview || $this->isDraft(),
             'screen'  => $screen,
+            'signature' => $this->signatureDataUri(),
         ];
     }
 
@@ -248,10 +272,9 @@ class Letter extends Model
             'subject'           => 'Confirmation of Membership',
             'body'              => self::confirmationSummary($member),
             'closing'           => 'Yours sincerely,',
-            'signatory_name'    => setting('doc_signatory_name', 'The Secretary General'),
-            'signatory_title'   => setting('doc_signatory_title', 'Secretary General, HIASWANA'),
             'created_by'        => auth()->id(),
         ]);
+        $letter->applySignatory(LetterSignatory::default());
         $letter->kind = self::KIND_CONFIRMATION;
         $letter->valid_until = $until;
         $letter->save();
@@ -271,6 +294,15 @@ class Letter extends Model
             . $row('Member since', ($member->membership_started_at ?? $member->approved_at)?->format('d F Y') ?? '—')
             . $row('Current period valid until', $member->membership_expires_at?->format('d F Y') ?? 'Membership fees outstanding')
             . '</ul>';
+    }
+
+    /** Signed by this person, with a copy of their signature (or the standard names if none). */
+    public function applySignatory(?LetterSignatory $signatory): void
+    {
+        $this->letter_signatory_id = $signatory?->id;
+        $this->signatory_name = $signatory?->name ?? setting('doc_signatory_name', 'The Secretary General');
+        $this->signatory_title = $signatory ? $signatory->title : setting('doc_signatory_title', 'Secretary General, HIASWANA');
+        $this->signature_path = $signatory?->hasSignature() ? \App\Support\SignatureImage::copy($signatory->signature_path, 'signatures/letters') : null;
     }
 
     public function recordDownload(): void
