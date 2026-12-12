@@ -220,6 +220,7 @@
                     <textarea id="postal_address" name="postal_address" rows="2"
                               class="form-control"
                               placeholder="P.O. Box or postal address">{{ old('postal_address') }}</textarea>
+                    @error('postal_address')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                   </div>
                 </div>
 
@@ -253,6 +254,7 @@
                     </label>
                     <input type="text" id="organisation" name="organization" class="form-control"
                            value="{{ old('organization') }}" placeholder="Your organization name">
+                    @error('organization')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -260,12 +262,16 @@
                     <label for="category" class="form-label">
                       <i class="bi bi-tag"></i> Membership Category <span class="required">*</span>
                     </label>
-                    <select id="category" name="category" class="form-select" required>
+                    <select id="category" name="category" class="form-select @error('category') is-invalid @enderror" required>
                       <option value="">Select a category</option>
                       @foreach(['Professional', 'Student', 'Associate', 'Institutional'] as $cat)
-                        <option value="{{ $cat }}" {{ old('category') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                        @php $fee = \App\Models\Member::feeForCategory($cat); @endphp
+                        <option value="{{ $cat }}" {{ old('category') === $cat ? 'selected' : '' }}>
+                          {{ $cat }}@if($fee > 0) &mdash; {{ \App\Models\Member::feeCurrency() }} {{ number_format($fee, 2) }} / {{ \App\Models\Member::periodYears() > 1 ? \App\Models\Member::periodYears() . ' years' : 'year' }}@endif
+                        </option>
                       @endforeach
                     </select>
+                    @error('category')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                   </div>
                 </div>
 
@@ -276,6 +282,7 @@
                     </label>
                     <textarea id="motivation" name="motivation" rows="4" class="form-control"
                               placeholder="Briefly describe your interest in health informatics and HIASWANA.">{{ old('motivation') }}</textarea>
+                    @error('motivation')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                   </div>
                 </div>
 
@@ -328,6 +335,26 @@
                              accept=".jpg,.jpeg,.png,.pdf">
                       <div class="form-text">Accepted formats: JPG, PNG, PDF (max 5MB). If you have already paid, upload your payment receipt here.</div>
                       @error('payment_proof')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+                      <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                          <label for="payment_method" class="form-label">How did you pay?</label>
+                          <select id="payment_method" name="payment_method" class="form-select @error('payment_method') is-invalid @enderror">
+                            <option value="">Select (optional)</option>
+                            @foreach(\App\Models\MembershipPayment::METHODS as $value => $label)
+                              <option value="{{ $value }}" {{ old('payment_method') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                            @endforeach
+                          </select>
+                          @error('payment_method')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="col-md-6">
+                          <label for="payment_reference" class="form-label">Payment reference</label>
+                          <input type="text" id="payment_reference" name="payment_reference" maxlength="255"
+                                 class="form-control @error('payment_reference') is-invalid @enderror"
+                                 value="{{ old('payment_reference') }}" placeholder="Reference used when paying (optional)">
+                          @error('payment_reference')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

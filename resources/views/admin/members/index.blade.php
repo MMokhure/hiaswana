@@ -109,12 +109,17 @@
             @endif
           </td>
           <td>
-            @if($m->payment_status === 'paid')
+            @if($m->membershipState() === 'expired')
+              <span class="badge bg-danger">Expired</span>
+            @elseif($m->payment_status === 'paid')
               <span class="badge bg-success">Paid</span>
             @elseif($m->payment_status === 'pending_verification')
               <span class="badge bg-warning text-dark">Pending</span>
             @else
               <span class="badge bg-secondary">Unpaid</span>
+            @endif
+            @if($m->membership_expires_at)
+              <small class="text-muted d-block">until {{ $m->membership_expires_at->format('M d, Y') }}</small>
             @endif
           </td>
           <td>{{ $m->created_at->format('M d, Y') }}</td>

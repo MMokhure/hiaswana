@@ -16,6 +16,9 @@
 @if(session('success'))
   <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
 @endif
+@if($errors->any())
+  <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+@endif
 
 <div class="row g-4">
   <div class="col-md-6">
@@ -66,6 +69,26 @@
               </a>
             @endif
           </dd>
+          <dt class="col-sm-4">Membership</dt>
+          <dd class="col-sm-8">
+            @switch($member->membershipState())
+              @case('active')
+                <span class="badge bg-success">Active</span>
+                <small class="text-muted d-block mt-1">Valid until {{ $member->membership_expires_at->format('M d, Y') }}</small>
+                @break
+              @case('expired')
+                <span class="badge bg-danger">Expired</span>
+                <small class="text-muted d-block mt-1">Expired {{ $member->membership_expires_at->format('M d, Y') }}</small>
+                @break
+              @default
+                <span class="badge bg-secondary">No paid period</span>
+            @endswitch
+            @if($member->membership_started_at)
+              <small class="text-muted d-block">Member since {{ $member->membership_started_at->format('M d, Y') }}</small>
+            @endif
+          </dd>
+          <dt class="col-sm-4">Annual Fee</dt>
+          <dd class="col-sm-8">{{ \App\Models\Member::feeCurrency() }} {{ number_format($member->annualFee(), 2) }}</dd>
         </dl>
       </div>
     </div>
@@ -112,6 +135,119 @@
         </dl>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-4">
+  <div class="card-header bg-white fw-semibold d-flex align-items-center">
+    Payments
+    <button class="btn btn-sm btn-outline-primary ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#recordPayment">
+      <i class="bi bi-plus-lg me-1"></i>Record Payment
+    </button>
+  </div>
+  <div class="collapse {{ $errors->hasAny(['amount','payment_method','reference','paid_on','payment_proof','notes']) ? 'show' : '' }}" id="recordPayment">
+    <div class="card-body border-bottom bg-light">
+      <form method="POST" action="{{ route('admin.members.payments.store', $member) }}" enctype="multipart/form-data" class="row g-3">
+        @csrf
+        <div class="col-md-3">
+          <label class="form-label small">Amount ({{ \App\Models\Member::feeCurrency() }})</label>
+          <input type="number" step="0.01" min="0" name="amount" class="form-control form-control-sm" required
+                 value="{{ old('amount', $member->annualFee()) }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Method</label>
+          <select name="payment_method" class="form-select form-select-sm" required>
+            @foreach(\App\Models\MembershipPayment::METHODS as $value => $label)
+              <option value="{{ $value }}" {{ old('payment_method') === $value ? 'selected' : '' }}>{{ $label }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Paid On</label>
+          <input type="date" name="paid_on" class="form-control form-control-sm" required
+                 value="{{ old('paid_on', now()->toDateString()) }}" max="{{ now()->toDateString() }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Reference</label>
+          <input type="text" name="reference" maxlength="255" class="form-control form-control-sm" value="{{ old('reference') }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Proof (optional)</label>
+          <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Notes</label>
+          <input type="text" name="notes" maxlength="1000" class="form-control form-control-sm" value="{{ old('notes') }}">
+        </div>
+        <div class="col-12">
+          <button class="btn btn-sm btn-primary"><i class="bi bi-check-lg me-1"></i>Save &amp; Verify</button>
+          <span class="small text-muted ms-2">Recording a payment extends the membership by {{ \App\Models\Member::periodYears() }} year(s).</span>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th class="ps-3">Paid On</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Reference</th>
+          <th>Period</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @forelse($member->payments as $p)
+        <tr>
+          <td class="ps-3">{{ $p->paid_on?->format('M d, Y') ?? '—' }}</td>
+          <td>{{ $p->currency }} {{ number_format($p->amount, 2) }}</td>
+          <td>{{ $p->methodLabel() }}</td>
+          <td>{{ $p->reference ?: '—' }}</td>
+          <td>
+            @if($p->period_start)
+              {{ $p->period_start->format('M d, Y') }} &ndash; {{ $p->period_end->format('M d, Y') }}
+            @else
+              —
+            @endif
+          </td>
+          <td>
+            @if($p->status === 'verified')
+              <span class="badge bg-success">Verified</span>
+            @elseif($p->status === 'pending')
+              <span class="badge bg-warning text-dark">Pending</span>
+            @else
+              <span class="badge bg-danger">Rejected</span>
+            @endif
+            @if($p->verified_at)
+              <small class="text-muted d-block">{{ $p->verified_at->format('M d, Y') }}@if($p->verifier) by {{ $p->verifier->name }}@endif</small>
+            @endif
+            @if($p->notes)<small class="text-muted d-block">{{ $p->notes }}</small>@endif
+          </td>
+          <td class="text-end pe-3 text-nowrap">
+            @if($p->payment_proof)
+              <a href="{{ Storage::url($p->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-info" title="View proof"><i class="bi bi-eye"></i></a>
+            @endif
+            @if($p->status === 'pending')
+              <form method="POST" action="{{ route('admin.members.payments.verify', [$member, $p]) }}" class="d-inline">
+                @csrf
+                <button class="btn btn-sm btn-success" title="Verify"><i class="bi bi-check-lg"></i></button>
+              </form>
+              <form method="POST" action="{{ route('admin.members.payments.reject', [$member, $p]) }}" class="d-inline"
+                    onsubmit="return confirm('Reject this payment?')">
+                @csrf
+                <button class="btn btn-sm btn-outline-danger" title="Reject"><i class="bi bi-x-lg"></i></button>
+              </form>
+            @endif
+          </td>
+        </tr>
+        @empty
+        <tr><td colspan="7" class="text-center text-muted py-3">No payments recorded.</td></tr>
+        @endforelse
+      </tbody>
+    </table>
   </div>
 </div>
 

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Member;
+use App\Models\MembershipPayment;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -75,6 +77,7 @@ class MemberController extends Controller
 
     public function show(Member $member)
     {
+        $member->load('payments.verifier');
         return view('admin.members.show', compact('member'));
     }
 
@@ -123,10 +126,92 @@ class MemberController extends Controller
         return back()->with('success', 'Member rejected.');
     }
 
-    public function verifyPayment(Member $member)
+    /**
+     * Verify the member's oldest pending payment. Applications made before
+     * payment records existed only have a proof file on the member, so a
+     * record is created for those first.
+     */
+    public function verifyPayment(Request $request, Member $member)
     {
-        $member->update(['payment_status' => 'paid']);
-        return back()->with('success', 'Payment verified for ' . $member->name . '.');
+        $payment = $member->payments()->pending()->oldest()->first();
+
+        if (! $payment) {
+            $payment = $member->payments()->create([
+                'amount'        => $member->annualFee(),
+                'currency'      => Member::feeCurrency(),
+                'payment_proof' => $member->payment_proof,
+                'paid_on'       => $member->created_at?->toDateString(),
+                'status'        => 'pending',
+            ]);
+        }
+
+        return $this->verifyMemberPayment($request, $member, $payment);
+    }
+
+    public function verifyMemberPayment(Request $request, Member $member, MembershipPayment $payment)
+    {
+        abort_unless($payment->member_id === $member->id, 404);
+
+        if ($payment->status === 'verified') {
+            return back()->with('success', 'That payment is already verified.');
+        }
+
+        DB::transaction(fn () => $member->applyVerifiedPayment($payment, $request->user()?->id));
+
+        return back()->with('success', 'Payment verified for ' . $member->name . '. Membership valid until '
+            . $member->fresh()->membership_expires_at->format('M d, Y') . '.');
+    }
+
+    public function rejectMemberPayment(Request $request, Member $member, MembershipPayment $payment)
+    {
+        abort_unless($payment->member_id === $member->id, 404);
+
+        if ($payment->status === 'verified') {
+            return back()->withErrors(['payment' => 'A verified payment cannot be rejected.']);
+        }
+
+        $data = $request->validate(['notes' => ['nullable', 'string', 'max:1000']]);
+
+        $payment->update([
+            'status'      => 'rejected',
+            'verified_at' => now(),
+            'verified_by' => $request->user()?->id,
+            'notes'       => $data['notes'] ?? $payment->notes,
+        ]);
+        $member->refreshPaymentStatus();
+
+        return back()->with('success', 'Payment rejected.');
+    }
+
+    /**
+     * Record a payment received outside the website (cash, bank transfer
+     * seen on a statement, etc.). It is verified immediately.
+     */
+    public function storePayment(Request $request, Member $member)
+    {
+        $data = $request->validate([
+            'amount'         => ['required', 'numeric', 'min:0', 'max:9999999'],
+            'payment_method' => ['required', 'in:' . implode(',', array_keys(MembershipPayment::METHODS))],
+            'reference'      => ['nullable', 'string', 'max:255'],
+            'paid_on'        => ['required', 'date', 'before_or_equal:today'],
+            'payment_proof'  => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+            'notes'          => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        if ($request->hasFile('payment_proof')) {
+            $data['payment_proof'] = $request->file('payment_proof')->store('payment-proofs', 'public');
+        }
+
+        DB::transaction(function () use ($member, $data, $request) {
+            $payment = $member->payments()->create($data + [
+                'currency' => Member::feeCurrency(),
+                'status'   => 'pending',
+            ]);
+            $member->applyVerifiedPayment($payment, $request->user()?->id);
+        });
+
+        return back()->with('success', 'Payment recorded. Membership valid until '
+            . $member->fresh()->membership_expires_at->format('M d, Y') . '.');
     }
 
     public function destroy(Member $member)
@@ -146,7 +231,7 @@ class MemberController extends Controller
 
         return response()->stream(function () use ($members) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Membership No.', 'Name', 'Surname', 'ID/Passport No.', 'Nationality', 'Email', 'Contact Number', 'Organization', 'Category', 'Residential Address', 'Postal Address', 'Approved Date']);
+            fputcsv($handle, ['Membership No.', 'Name', 'Surname', 'ID/Passport No.', 'Nationality', 'Email', 'Contact Number', 'Organization', 'Category', 'Residential Address', 'Postal Address', 'Approved Date', 'Payment Status', 'Membership Expires']);
             foreach ($members as $m) {
                 fputcsv($handle, [
                     $m->membership_number,
@@ -161,6 +246,8 @@ class MemberController extends Controller
                     $m->residential_address,
                     $m->postal_address,
                     $m->approved_at?->format('Y-m-d'),
+                    $m->payment_status,
+                    $m->membership_expires_at?->format('Y-m-d'),
                 ]);
             }
             fclose($handle);

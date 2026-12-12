@@ -67,6 +67,7 @@
           <th>Email</th>
           <th>Category</th>
           <th>Approved</th>
+          <th>Expires</th>
           <th class="d-print-none">Actions</th>
         </tr>
       </thead>
@@ -85,6 +86,13 @@
           <td>{{ $m->email }}</td>
           <td><span class="badge bg-secondary">{{ $m->category }}</span></td>
           <td class="text-nowrap">{{ $m->approved_at?->format('d M Y') ?? '—' }}</td>
+          <td class="text-nowrap">
+            @if($m->membership_expires_at)
+              <span class="{{ $m->isMembershipActive() ? '' : 'text-danger fw-semibold' }}">{{ $m->membership_expires_at->format('d M Y') }}</span>
+            @else
+              <span class="text-muted">Unpaid</span>
+            @endif
+          </td>
           <td class="d-print-none">
             <a href="{{ route('admin.members.show', $m) }}" class="btn btn-xs btn-outline-primary btn-sm py-0 px-2">
               <i class="bi bi-eye"></i>
@@ -93,7 +101,7 @@
         </tr>
         @empty
         <tr>
-          <td colspan="13" class="text-center text-muted py-5">No approved members found.</td>
+          <td colspan="14" class="text-center text-muted py-5">No approved members found.</td>
         </tr>
         @endforelse
       </tbody>

@@ -113,6 +113,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('members/{member}/approve', [MemberController::class, 'approve'])->name('members.approve');
         Route::post('members/{member}/reject', [MemberController::class, 'reject'])->name('members.reject');
         Route::post('members/{member}/verify-payment', [MemberController::class, 'verifyPayment'])->name('members.verify-payment');
+        Route::post('members/{member}/payments', [MemberController::class, 'storePayment'])->name('members.payments.store');
+        Route::post('members/{member}/payments/{payment}/verify', [MemberController::class, 'verifyMemberPayment'])->name('members.payments.verify');
+        Route::post('members/{member}/payments/{payment}/reject', [MemberController::class, 'rejectMemberPayment'])->name('members.payments.reject');
         Route::delete('members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
 
         // Settings

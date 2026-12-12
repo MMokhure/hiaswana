@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MembershipPayment extends Model
 {
+    public const METHODS = [
+        'bank_transfer'  => 'Bank transfer',
+        'online_gateway' => 'Online payment (card)',
+        'mobile_money'   => 'Mobile money',
+        'cash'           => 'Cash',
+    ];
+
     protected $fillable = [
         'member_id',
         'amount',
@@ -30,6 +37,11 @@ class MembershipPayment extends Model
         'period_end'   => 'date',
         'verified_at'  => 'datetime',
     ];
+
+    public function methodLabel(): string
+    {
+        return self::METHODS[$this->payment_method] ?? ($this->payment_method ?: '—');
+    }
 
     public function member(): BelongsTo
     {
