@@ -169,6 +169,7 @@ class Member extends Model
         $end = $start->copy()->addYears(static::periodYears())->subDay();
 
         $payment->update([
+            'receipt_number' => $payment->receipt_number ?? \App\Support\Receipts::nextNumber(),
             'status'       => 'verified',
             'verified_at'  => now(),
             'verified_by'  => $verifiedBy,

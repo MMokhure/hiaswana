@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\FinanceController;
+use App\Http\Controllers\Admin\DonationController;
 use App\Http\Controllers\Admin\CommitteeController;
 use App\Http\Controllers\Admin\SlideController;
 use App\Http\Controllers\Admin\MembershipListController;
@@ -89,6 +91,17 @@ Route::post('/rsvp/{token}', [RsvpController::class, 'update'])->middleware('thr
     ->where('token', '[A-Za-z0-9]{20,40}')->name('rsvp.update');
 
 // ── Admin Auth ────────────────────────────────────────────────────────────────
+// Daily jobs for hosts without a scheduler: an external cron service calls
+// /cron/<CRON_SECRET> once a day. Unknown or empty secrets get a 404.
+Route::get('/cron/{secret}', function (string $secret) {
+    $expected = (string) config('services.cron.secret');
+    abort_if($expected === '' || ! hash_equals($expected, $secret), 404);
+
+    \Illuminate\Support\Facades\Artisan::call('members:remind');
+
+    return response(\Illuminate\Support\Facades\Artisan::output(), 200, ['Content-Type' => 'text/plain']);
+})->middleware('throttle:10,1')->name('cron.run');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])
@@ -157,6 +170,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
 
         // Settings
+        // Finance
+        Route::get('payments', [FinanceController::class, 'payments'])->name('payments.index');
+        Route::get('payments/export', [FinanceController::class, 'exportPayments'])->name('payments.export');
+        Route::get('payments/{payment}/receipt', [FinanceController::class, 'paymentReceipt'])->name('payments.receipt');
+        Route::post('payments/{payment}/email-receipt', [FinanceController::class, 'emailPaymentReceipt'])->name('payments.email-receipt');
+        Route::get('finance/report', [FinanceController::class, 'report'])->name('finance.report');
+        Route::get('finance/report/pdf', [FinanceController::class, 'reportPdf'])->name('finance.report.pdf');
+        Route::get('finance/report/csv', [FinanceController::class, 'reportCsv'])->name('finance.report.csv');
+        Route::resource('donations', DonationController::class)->except(['show']);
+        Route::get('donations/{donation}/receipt', [DonationController::class, 'receipt'])->name('donations.receipt');
+        Route::post('donations/{donation}/email-receipt', [DonationController::class, 'emailReceipt'])->name('donations.email-receipt');
+
         Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::get('settings/{group}', [SettingsController::class, 'group'])->name('settings.group');
         Route::put('settings/{group}', [SettingsController::class, 'update'])->name('settings.update');

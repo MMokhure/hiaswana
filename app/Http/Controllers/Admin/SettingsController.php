@@ -20,6 +20,7 @@ class SettingsController extends Controller
         'pages'    => 'Page Content',
         'payment'  => 'Payment Gateway',
         'documents' => 'Membership Documents',
+        'notifications' => 'Email Notifications',
     ];
 
     public function index()

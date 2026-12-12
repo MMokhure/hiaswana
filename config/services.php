@@ -35,4 +35,20 @@ return [
         ],
     ],
 
+    // Secret for /cron/{secret}, letting an external scheduler run daily jobs
+    // on hosts without a cron (e.g. serverless). Leave empty to disable.
+    'cron' => [
+        'secret' => env('CRON_SECRET'),
+    ],
+
+    // PayGate PayWeb3. Online payments are recorded automatically when these
+    // are set; otherwise the site falls back to the PayLink URL in settings.
+    // Test account: PAYGATE_ID=10011072130, PAYGATE_ENCRYPTION_KEY=secret.
+    'paygate' => [
+        'id'             => env('PAYGATE_ID'),
+        'encryption_key' => env('PAYGATE_ENCRYPTION_KEY'),
+        'country'        => env('PAYGATE_COUNTRY', 'BWA'),
+        'locale'         => env('PAYGATE_LOCALE', 'en'),
+    ],
+
 ];

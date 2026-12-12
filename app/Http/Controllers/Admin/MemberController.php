@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Member;
 use App\Models\MembershipPayment;
+use App\Support\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -107,22 +108,38 @@ class MemberController extends Controller
         return redirect()->route('admin.members.show', $member)->with('success', 'Member updated.');
     }
 
-    public function approve(Member $member)
+    public function approve(Request $request, Member $member)
     {
-        $number = Member::generateMembershipNumber();
+        // Keep the number if the member was approved before (e.g. re-approved after a rejection).
+        $number = $member->membership_number ?: Member::generateMembershipNumber();
 
         $member->update([
             'status'            => 'approved',
             'membership_number' => $number,
-            'approved_at'       => now(),
+            'approved_at'       => $member->approved_at ?? now(),
         ]);
 
-        return back()->with('success', "Member approved. Membership number: {$number}");
+        if ($request->boolean('notify', true)) {
+            Notifier::approved($member->fresh());
+        }
+
+        return back()->with('success', "Member approved. Membership number: {$number}"
+            . ($request->boolean('notify', true) && Notifier::enabled('email_on_approval') ? '. Welcome email with card and letter sent.' : '.'));
     }
 
-    public function reject(Member $member)
+    public function reject(Request $request, Member $member)
     {
-        $member->update(['status' => 'rejected']);
+        $data = $request->validate(['reason' => ['nullable', 'string', 'max:1000']]);
+
+        $member->update([
+            'status' => 'rejected',
+            'notes'  => trim(($member->notes ? $member->notes . "\n" : '') . (! empty($data['reason']) ? 'Rejected ' . now()->format('Y-m-d') . ': ' . $data['reason'] : '')) ?: $member->notes,
+        ]);
+
+        if ($request->boolean('notify', true)) {
+            Notifier::rejected($member, $data['reason'] ?? null);
+        }
+
         return back()->with('success', 'Member rejected.');
     }
 
@@ -157,6 +174,7 @@ class MemberController extends Controller
         }
 
         DB::transaction(fn () => $member->applyVerifiedPayment($payment, $request->user()?->id));
+        Notifier::paymentReceipt($payment->fresh('member'));
 
         return back()->with('success', 'Payment verified for ' . $member->name . '. Membership valid until '
             . $member->fresh()->membership_expires_at->format('M d, Y') . '.');
@@ -202,13 +220,16 @@ class MemberController extends Controller
             $data['payment_proof'] = $request->file('payment_proof')->store('payment-proofs', 'public');
         }
 
-        DB::transaction(function () use ($member, $data, $request) {
+        $payment = DB::transaction(function () use ($member, $data, $request) {
             $payment = $member->payments()->create($data + [
                 'currency' => Member::feeCurrency(),
                 'status'   => 'pending',
             ]);
             $member->applyVerifiedPayment($payment, $request->user()?->id);
+
+            return $payment;
         });
+        Notifier::paymentReceipt($payment->fresh('member'));
 
         return back()->with('success', 'Payment recorded. Membership valid until '
             . $member->fresh()->membership_expires_at->format('M d, Y') . '.');

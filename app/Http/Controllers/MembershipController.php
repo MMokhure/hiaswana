@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Member;
 use App\Models\MembershipPayment;
+use App\Support\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -43,12 +44,14 @@ class MembershipController extends Controller
             $data['payment_status'] = 'pending_verification';
         }
 
-        DB::transaction(function () use ($data, $method, $reference) {
+        [$member, $payment] = DB::transaction(function () use ($data, $method, $reference) {
             $member = Member::create($data);
+            $payment = null;
 
             // An uploaded receipt becomes a payment record for the admin to verify.
             if (! empty($data['payment_proof'])) {
-                $member->payments()->create([
+                $payment = $member->payments()->create([
+                    'source'         => 'website',
                     'amount'         => $member->annualFee(),
                     'currency'       => Member::feeCurrency(),
                     'payment_method' => $method,
@@ -58,7 +61,15 @@ class MembershipController extends Controller
                     'status'         => 'pending',
                 ]);
             }
+
+            return [$member, $payment];
         });
+
+        Notifier::applicationReceived($member);
+        Notifier::adminNewApplication($member);
+        if ($payment) {
+            Notifier::adminNewPayment($payment, 'Proof of payment was uploaded with a new membership application.');
+        }
 
         return back()->with('success', 'Your membership application has been submitted. We will be in touch soon!');
     }

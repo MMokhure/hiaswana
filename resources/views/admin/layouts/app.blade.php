@@ -180,6 +180,19 @@ document.addEventListener('click', function(e) {
       <i class="bi bi-diagram-3"></i> Committees
     </a>
 
+    <div class="nav-section">Finance</div>
+    <a href="{{ route('admin.payments.index') }}" class="nav-link {{ request()->routeIs('admin.payments*') ? 'active' : '' }}">
+      <i class="bi bi-cash-stack"></i> Payments
+      @php($__pendingPayments = \App\Models\MembershipPayment::pending()->count())
+      @if($__pendingPayments)<span class="badge bg-warning text-dark ms-auto">{{ $__pendingPayments }}</span>@endif
+    </a>
+    <a href="{{ route('admin.donations.index') }}" class="nav-link {{ request()->routeIs('admin.donations*') ? 'active' : '' }}">
+      <i class="bi bi-gift"></i> Donations
+    </a>
+    <a href="{{ route('admin.finance.report') }}" class="nav-link {{ request()->routeIs('admin.finance*') ? 'active' : '' }}">
+      <i class="bi bi-graph-up"></i> Income Report
+    </a>
+
     <div class="nav-section">Site</div>
     <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}">
       <i class="bi bi-sliders"></i> Site Settings

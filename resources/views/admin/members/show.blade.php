@@ -266,16 +266,18 @@
 
 <div class="d-flex gap-2 mt-4 flex-wrap">
   @if($member->status !== 'approved')
-  <form method="POST" action="{{ route('admin.members.approve', $member) }}">
+  <form method="POST" action="{{ route('admin.members.approve', $member) }}" class="d-flex align-items-center gap-2">
     @csrf
     <button class="btn btn-success"><i class="bi bi-check-lg me-1"></i>Approve</button>
+    <div class="form-check mb-0 small">
+      <input type="hidden" name="notify" value="0">
+      <input class="form-check-input" type="checkbox" name="notify" value="1" id="notifyApprove" checked>
+      <label class="form-check-label" for="notifyApprove">Email welcome pack</label>
+    </div>
   </form>
   @endif
   @if($member->status !== 'rejected')
-  <form method="POST" action="{{ route('admin.members.reject', $member) }}">
-    @csrf
-    <button class="btn btn-warning"><i class="bi bi-x-lg me-1"></i>Reject</button>
-  </form>
+  <button class="btn btn-warning" type="button" data-bs-toggle="collapse" data-bs-target="#rejectBox"><i class="bi bi-x-lg me-1"></i>Reject…</button>
   @endif
   @if($member->payment_status === 'pending_verification')
   <form method="POST" action="{{ route('admin.members.verify-payment', $member) }}">
@@ -289,4 +291,23 @@
     <button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete</button>
   </form>
 </div>
+@if($member->status !== 'rejected')
+<div class="collapse mt-3" id="rejectBox">
+  <div class="card card-body border-warning" style="max-width:640px">
+    <form method="POST" action="{{ route('admin.members.reject', $member) }}">
+      @csrf
+      <label class="form-label small fw-semibold" for="reason">Reason (optional, included in the email and saved to admin notes)</label>
+      <textarea id="reason" name="reason" rows="3" maxlength="1000" class="form-control form-control-sm mb-2"></textarea>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-sm btn-warning"><i class="bi bi-x-lg me-1"></i>Confirm rejection</button>
+        <div class="form-check mb-0 small">
+          <input type="hidden" name="notify" value="0">
+          <input class="form-check-input" type="checkbox" name="notify" value="1" id="notifyReject" checked>
+          <label class="form-check-label" for="notifyReject">Email the applicant</label>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+@endif
 @endsection
