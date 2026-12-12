@@ -43,7 +43,7 @@
               <tbody>
               @foreach($res['rows'] as $r)
                 <tr>
-                  <td>{{ $r['option']->label }} @if(! empty($r['elected']))<span class="badge bg-success ms-1">Elected</span>@endif</td>
+                  <td>{{ $r['option']->label }} @if($ballot->status === 'closed' && ! empty($r['elected']))<span class="badge bg-success ms-1">Elected</span>@endif</td>
                   <td class="text-end">{{ $ballot->status === 'closed' ? $r['online'] : '—' }}</td>
                   <td class="text-end"><input type="number" min="0" name="manual[{{ $r['option']->id }}]" value="{{ $r['manual'] }}" class="form-control form-control-sm text-end" {{ $ballot->status === 'draft' ? 'disabled' : '' }}></td>
                   <td class="text-end fw-semibold">{{ $ballot->status === 'closed' ? $r['total'] : '—' }}</td>

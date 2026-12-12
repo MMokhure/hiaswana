@@ -40,9 +40,8 @@
 <div class="body">{!! nl2br(e($meeting->minutes)) !!}</div>
 
 @if($ballots->isNotEmpty())
-  <h3>Voting results</h3>
   @foreach($ballots as $ballot)
-    @include('pdf._ballot-result', ['ballot' => $ballot])
+    @include('pdf._ballot-result', ['ballot' => $ballot, 'heading' => $loop->first ? 'Voting results' : null])
   @endforeach
 @endif
 

@@ -1,5 +1,6 @@
 @php($res = $ballot->results())
 <div style="margin-bottom:12px; page-break-inside: avoid;">
+  @if(! empty($heading))<h3>{{ $heading }}</h3>@endif
   <div><strong>{{ $ballot->title }}</strong>
     <span class="muted">({{ $ballot->kind === 'election' ? 'Election, ' . $ballot->maxChoices() . ' seat' . ($ballot->maxChoices() > 1 ? 's' : '') : (\App\Models\Ballot::THRESHOLDS[$ballot->threshold] ?? '') }})</span></div>
   @if($ballot->description)<div class="muted" style="font-size:8.5pt">{{ $ballot->description }}</div>@endif
