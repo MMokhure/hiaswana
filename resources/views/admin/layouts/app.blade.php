@@ -200,6 +200,9 @@ document.addEventListener('click', function(e) {
     <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}">
       <i class="bi bi-sliders"></i> Site Settings
     </a>
+    <a href="{{ route('admin.system-check') }}" class="nav-link {{ request()->routeIs('admin.system-check') ? 'active' : '' }}">
+      <i class="bi bi-heart-pulse"></i> System Check
+    </a>
     <a href="{{ url('/') }}" target="_blank" class="nav-link">
       <i class="bi bi-box-arrow-up-right"></i> View Website
     </a>

@@ -46,7 +46,12 @@ return Application::configure(basePath: dirname(__DIR__))
             ];
 
             if (view()->exists($views[$status] ?? null)) {
-                return response()->view($views[$status] ?? 'errors.generic', [], $status);
+                // Signed-in admins see what failed, so problems on the live server can be diagnosed.
+                $detail = $status === 500 && $request->user()?->is_admin
+                    ? class_basename($e) . ': ' . $e->getMessage() . ' (' . str_replace(base_path() . DIRECTORY_SEPARATOR, '', $e->getFile()) . ':' . $e->getLine() . ')'
+                    : null;
+
+                return response()->view($views[$status] ?? 'errors.generic', ['adminDetail' => $detail], $status);
             }
 
             return null;

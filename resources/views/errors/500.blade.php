@@ -14,6 +14,12 @@
           <p class="error-message">
             Something went wrong on our end. Please try again later or contact support.
           </p>
+          @if(! empty($adminDetail))
+            <div class="alert alert-warning text-start small mx-auto" style="max-width:720px;word-break:break-word">
+              <strong>Admin details:</strong> {{ $adminDetail }}<br>
+              <a href="{{ route('admin.system-check') }}">Open the System Check</a> to see what this server is missing.
+            </div>
+          @endif
           <div class="error-actions">
             <a href="{{ url('/') }}" class="btn btn-primary">
               <i class="bi bi-house-door me-2"></i>Go Home

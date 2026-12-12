@@ -8,7 +8,11 @@
 </table>
 <div style="text-align:center;border:1px solid #d6e4f5;background:#f5f9fd;border-radius:8px;padding:16px;margin:18px 0;">
   <div style="font-weight:bold;color:#264A9D;margin-bottom:6px;">Your entry pass</div>
+  @if(\App\Support\Qr::canPng())
   <img src="{{ $message->embedData(\App\Support\Qr::png($invitation->rsvpUrl()), 'entry-pass.png', 'image/png') }}" width="180" height="180" alt="Entry pass QR code">
+  @else
+  <div style="font-size:13px;"><a href="{{ $invitation->rsvpUrl() }}" style="color:#264A9D;">Open your entry pass (QR code)</a></div>
+  @endif
   <div style="font-size:13px;margin-top:6px;">Check-in code: <strong style="letter-spacing:2px;">{{ $invitation->shortCode() }}</strong></div>
 </div>
 <p style="font-size:13px;">Can't make it any more? <a href="{{ $invitation->rsvpUrl() }}" style="color:#264A9D;">Update your reply</a>.</p>

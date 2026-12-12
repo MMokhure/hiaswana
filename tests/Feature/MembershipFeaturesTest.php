@@ -398,4 +398,41 @@ class MembershipFeaturesTest extends TestCase
         $this->actingAs($this->admin)->get(route('admin.members.show', $m))->assertOk()->assertSee('Email documents');
         $this->actingAs($this->admin)->get(route('admin.settings.group', 'documents'))->assertOk()->assertSee('Signatory Name');
     }
+
+    public function test_qr_svg_fallback_renders_in_pdf(): void
+    {
+        $svg = \App\Support\Qr::svg('https://example.org/verify/abc');
+        $this->assertStringContainsString('<svg', $svg);
+
+        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIAB2600001']);
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.letter', [
+            'member' => $m, 'logo' => null,
+            'qr' => 'data:image/svg+xml;base64,' . base64_encode($svg),
+        ])->output();
+        $this->assertStringStartsWith('%PDF', $pdf);
+    }
+
+    public function test_member_without_token_gets_one_for_documents(): void
+    {
+        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIAB2600001']);
+        \Illuminate\Support\Facades\DB::table('members')->where('id', $m->id)->update(['verification_token' => null]);
+
+        $this->actingAs($this->admin)->get(route('admin.members.letter', [$m->fresh(), 'inline' => 1]))->assertOk();
+        $this->assertNotNull($m->fresh()->verification_token);
+    }
+
+    public function test_system_check_page_runs_all_checks(): void
+    {
+        $this->actingAs($this->admin)->get(route('admin.system-check'))->assertOk()
+            ->assertSee('Generate a PDF')->assertSee('PDF library (dompdf)')->assertSee('All migrations run');
+        auth()->logout();
+        $this->get(route('admin.system-check'))->assertRedirect(route('admin.login'));
+    }
+
+    public function test_admins_see_error_detail_but_public_does_not(): void
+    {
+        \Illuminate\Support\Facades\Route::middleware('web')->get('/__boom', fn () => throw new \RuntimeException('dompdf exploded'));
+        $this->get('/__boom')->assertStatus(500)->assertDontSee('dompdf exploded');
+        $this->actingAs($this->admin)->get('/__boom')->assertStatus(500)->assertSee('dompdf exploded');
+    }
 }

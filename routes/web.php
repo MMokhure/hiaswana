@@ -219,6 +219,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('donations/{donation}/receipt', [DonationController::class, 'receipt'])->name('donations.receipt');
         Route::post('donations/{donation}/email-receipt', [DonationController::class, 'emailReceipt'])->name('donations.email-receipt');
 
+        Route::get('system-check', [\App\Http\Controllers\Admin\SystemCheckController::class, 'index'])->name('system-check');
         Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::get('settings/{group}', [SettingsController::class, 'group'])->name('settings.group');
         Route::put('settings/{group}', [SettingsController::class, 'update'])->name('settings.update');

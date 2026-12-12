@@ -87,6 +87,11 @@ class Member extends Model
 
     public function verificationUrl(): string
     {
+        if (! $this->verification_token && $this->exists) {
+            // Members added outside the app (imports, SQL) may have none yet.
+            $this->forceFill(['verification_token' => Str::random(32)])->saveQuietly();
+        }
+
         return route('verify.show', $this->verification_token);
     }
 
