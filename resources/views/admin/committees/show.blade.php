@@ -70,7 +70,7 @@
               <a href="{{ route('admin.committees.members.edit', [$committee, $member]) }}"
                  class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
               <form method="POST" action="{{ route('admin.committees.members.destroy', [$committee, $member]) }}"
-                    onsubmit="return confirm('Remove this member?')">
+                    data-confirm="Remove this member?">
                 @csrf @method('DELETE')
                 <button class="btn btn-sm btn-outline-danger" title="Remove"><i class="bi bi-trash"></i></button>
               </form>

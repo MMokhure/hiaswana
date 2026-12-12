@@ -127,6 +127,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->middleware('throttle:admin-login')
         ->name('login.post');
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('two-factor', [AuthController::class, 'showTwoFactor'])->name('two-factor');
+    Route::post('two-factor', [AuthController::class, 'twoFactor'])->middleware('throttle:6,1')->name('two-factor.verify');
+    Route::get('forgot-password', [AuthController::class, 'showForgot'])->name('password.request');
+    Route::post('forgot-password', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,15')->name('password.email');
+    Route::get('reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
+    Route::post('reset-password', [AuthController::class, 'reset'])->middleware('throttle:10,15')->name('password.update');
 
     // Protected admin routes
     Route::middleware('admin')->group(function () {
@@ -219,6 +225,28 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('donations/{donation}/receipt', [DonationController::class, 'receipt'])->name('donations.receipt');
         Route::post('donations/{donation}/email-receipt', [DonationController::class, 'emailReceipt'])->name('donations.email-receipt');
 
+        // My account & user management
+        Route::get('account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account');
+        Route::put('account/profile', [\App\Http\Controllers\Admin\AccountController::class, 'updateProfile'])->name('account.profile');
+        Route::put('account/password', [\App\Http\Controllers\Admin\AccountController::class, 'updatePassword'])->name('account.password');
+        Route::post('account/two-factor', [\App\Http\Controllers\Admin\AccountController::class, 'enableTwoFactor'])->middleware('throttle:10,1')->name('account.2fa.enable');
+        Route::post('account/two-factor/codes', [\App\Http\Controllers\Admin\AccountController::class, 'regenerateCodes'])->name('account.2fa.codes');
+        Route::delete('account/two-factor', [\App\Http\Controllers\Admin\AccountController::class, 'disableTwoFactor'])->name('account.2fa.disable');
+        Route::get('users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
+        Route::post('users', [\App\Http\Controllers\Admin\UserController::class, 'store'])->name('users.store');
+        Route::put('users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'update'])->name('users.update');
+        Route::post('users/{user}/toggle', [\App\Http\Controllers\Admin\UserController::class, 'toggle'])->name('users.toggle');
+        Route::post('users/{user}/reset-link', [\App\Http\Controllers\Admin\UserController::class, 'sendReset'])->name('users.reset-link');
+        Route::post('users/{user}/reset-2fa', [\App\Http\Controllers\Admin\UserController::class, 'resetTwoFactor'])->name('users.reset-2fa');
+        Route::delete('users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
+        Route::post('users-security', [\App\Http\Controllers\Admin\UserController::class, 'security'])->name('users.security');
+        // Email: compose, sent log and SMTP connection
+        Route::get('email', [\App\Http\Controllers\Admin\EmailController::class, 'index'])->name('email.index');
+        Route::get('email/compose', [\App\Http\Controllers\Admin\EmailController::class, 'create'])->name('email.create');
+        Route::post('email/send', [\App\Http\Controllers\Admin\EmailController::class, 'send'])->middleware('throttle:20,1')->name('email.send');
+        Route::get('email/settings', [\App\Http\Controllers\Admin\EmailController::class, 'settings'])->name('email.settings');
+        Route::put('email/settings', [\App\Http\Controllers\Admin\EmailController::class, 'updateSettings'])->name('email.settings.update');
+        Route::post('email/settings/test', [\App\Http\Controllers\Admin\EmailController::class, 'test'])->middleware('throttle:10,1')->name('email.settings.test');
         Route::get('system-check', [\App\Http\Controllers\Admin\SystemCheckController::class, 'index'])->name('system-check');
         Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::get('settings/{group}', [SettingsController::class, 'group'])->name('settings.group');

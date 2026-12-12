@@ -75,7 +75,7 @@ class SettingsController extends Controller
         }
 
         foreach ($inputs as $key => $value) {
-            Setting::where('key', $key)->update(['value' => $value ?? '']);
+            Setting::where('group', $group)->where('key', $key)->update(['value' => $value ?? '']);
         }
 
         // Handle image uploads

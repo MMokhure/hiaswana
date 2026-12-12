@@ -40,6 +40,7 @@
     </main>
   @include('layouts.footer')
   @include('layouts.scripts')
+  @include('partials.confirm-modal')
   @include('partials.payment-modal')
 </body>
 

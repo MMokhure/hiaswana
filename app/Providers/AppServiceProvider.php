@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\EmailLog;
 use App\Models\Slide;
+use App\Support\MailConfig;
+use Illuminate\Mail\Events\MessageSent;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Database\QueryException;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -29,6 +33,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // SMTP settings saved under Email Settings replace the .env mailer.
+        $this->app->afterResolving('mail.manager', fn () => MailConfig::apply());
+
+        // Keep a record of every email the site sends (Email → Sent log).
+        Event::listen(MessageSent::class, function (MessageSent $event) {
+            $email = $event->sent->getOriginalMessage();
+            if (! $email instanceof \Symfony\Component\Mime\Email) {
+                return;
+            }
+            $to = array_map(fn ($a) => $a->getAddress(), array_merge($email->getTo(), $email->getCc(), $email->getBcc()));
+            $class = $event->data['__laravel_mailable'] ?? null;
+            $source = $event->data['logSource'] ?? $event->data['kind'] ?? ($class ? \Illuminate\Support\Str::snake(class_basename($class)) : null);
+            EmailLog::record($to, $email->getSubject(), 'sent', $source);
+        });
+
         RateLimiter::for('admin-login', function (Request $request) {
             $email = (string) $request->input('email');
             return Limit::perMinutes(15, 3)->by($request->ip() . '|' . strtolower($email));

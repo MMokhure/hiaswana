@@ -58,7 +58,7 @@
               </button>
             </form>
             <form method="POST" action="{{ route('admin.slides.destroy', $slide) }}" class="d-inline"
-                  onsubmit="return confirm('Delete this slide?')">
+                  data-confirm="Delete this slide?">
               @csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>
@@ -115,7 +115,7 @@
               </button>
             </form>
             <form method="POST" action="{{ route('admin.slides.destroy', $slide) }}" class="d-inline"
-                  onsubmit="return confirm('Delete this slide?')">
+                  data-confirm="Delete this slide?">
               @csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>

@@ -119,7 +119,7 @@
               <form method="POST" action="{{ route('admin.members.payments.verify', [$p->member, $p]) }}" class="d-inline">@csrf
                 <button class="btn btn-sm btn-success" title="Verify"><i class="bi bi-check-lg"></i> Verify</button>
               </form>
-              <form method="POST" action="{{ route('admin.members.payments.reject', [$p->member, $p]) }}" class="d-inline" onsubmit="return confirm('Reject this payment?')">@csrf
+              <form method="POST" action="{{ route('admin.members.payments.reject', [$p->member, $p]) }}" class="d-inline" data-confirm="Reject this payment?">@csrf
                 <button class="btn btn-sm btn-outline-danger" title="Reject"><i class="bi bi-x-lg"></i></button>
               </form>
             @elseif($p->receipt_number && $p->member?->email)

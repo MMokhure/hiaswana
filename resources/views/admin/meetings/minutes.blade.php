@@ -26,7 +26,7 @@
       </div>
       <div class="card-footer bg-white d-flex gap-2 align-items-center">
         <button name="approve" value="0" class="btn btn-outline-primary"><i class="bi bi-save me-1"></i>Save draft</button>
-        <button name="approve" value="1" class="btn btn-success" onclick="return confirm('Mark these minutes as approved (adopted by the meeting)?')"><i class="bi bi-check2-circle me-1"></i>Save as approved</button>
+        <button name="approve" value="1" class="btn btn-success" data-confirm="Mark these minutes as approved (adopted by the meeting)?"><i class="bi bi-check2-circle me-1"></i>Save as approved</button>
       </div>
     </form>
   </div>

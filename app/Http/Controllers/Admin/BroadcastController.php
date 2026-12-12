@@ -58,6 +58,7 @@ class BroadcastController extends Controller
             } catch (\Throwable $e) {
                 $failed[] = $member->email;
                 Log::warning('Broadcast email failed', ['broadcast' => $broadcast->id, 'member' => $member->id, 'error' => $e->getMessage()]);
+                \App\Models\EmailLog::record($member->email, $data['subject'], 'failed', 'broadcast', $e->getMessage());
             }
         }
 

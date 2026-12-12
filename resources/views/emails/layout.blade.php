@@ -12,8 +12,12 @@
       <p style="margin-top:24px;">{!! nl2br(e(setting('mail_signoff', "Kind regards,\nHIASWANA Secretariat"))) !!}</p>
     </td></tr>
     <tr><td style="background:#f7f9fc;padding:14px 24px;font-size:11px;color:#6b7280;">
+      @hasSection('footer')
+        @yield('footer')
+      @else
       You are receiving this email because you applied for or hold membership of HIASWANA.
       Questions? Contact {{ setting('contact_email', 'info@hiaswana.co.bw') }}.
+      @endif
     </td></tr>
   </table>
 </td></tr></table>

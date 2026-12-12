@@ -261,6 +261,7 @@ class MeetingController extends Controller
             return true;
         } catch (\Throwable $e) {
             Log::warning('Meeting invitation email failed', ['invitation' => $invitation->id, 'error' => $e->getMessage()]);
+            \App\Models\EmailLog::record($invitation->member->email, 'Meeting invitation: ' . $invitation->meeting->title, 'failed', 'meeting_invitation', $e->getMessage());
             return false;
         }
     }

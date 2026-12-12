@@ -25,11 +25,11 @@
               <form method="POST" action="{{ route('admin.meetings.ballots.status', [$meeting, $ballot]) }}">@csrf<input type="hidden" name="status" value="open">
                 <button class="btn btn-sm btn-success"><i class="bi bi-play-fill"></i> {{ $ballot->status === 'closed' ? 'Reopen' : 'Open voting' }}</button></form>
             @else
-              <form method="POST" action="{{ route('admin.meetings.ballots.status', [$meeting, $ballot]) }}" onsubmit="return confirm('Close voting on this item?')">@csrf<input type="hidden" name="status" value="closed">
+              <form method="POST" action="{{ route('admin.meetings.ballots.status', [$meeting, $ballot]) }}" data-confirm="Close voting on this item?">@csrf<input type="hidden" name="status" value="closed">
                 <button class="btn btn-sm btn-dark"><i class="bi bi-stop-fill"></i> Close</button></form>
             @endif
             @if($res['voters'] === 0)
-              <form method="POST" action="{{ route('admin.meetings.ballots.destroy', [$meeting, $ballot]) }}" onsubmit="return confirm('Delete this ballot?')">@csrf @method('DELETE')
+              <form method="POST" action="{{ route('admin.meetings.ballots.destroy', [$meeting, $ballot]) }}" data-confirm="Delete this ballot?">@csrf @method('DELETE')
                 <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
             @endif
           </div>
@@ -119,7 +119,7 @@
           <div class="d-flex align-items-center border-top py-2 small">
             <div><strong>{{ $p->holder?->full_name }}</strong> votes for {{ $p->grantor?->full_name }}
               @if($p->instructions)<div class="text-muted">{{ $p->instructions }}</div>@endif</div>
-            <form method="POST" action="{{ route('admin.meetings.proxies.destroy', [$meeting, $p]) }}" class="ms-auto" onsubmit="return confirm('Remove this proxy?')">@csrf @method('DELETE')
+            <form method="POST" action="{{ route('admin.meetings.proxies.destroy', [$meeting, $p]) }}" class="ms-auto" data-confirm="Remove this proxy?">@csrf @method('DELETE')
               <button class="btn btn-sm btn-link text-danger p-0"><i class="bi bi-x-circle"></i></button></form>
           </div>
         @empty

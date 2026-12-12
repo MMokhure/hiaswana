@@ -48,7 +48,7 @@
               </button>
             </form>
             <form method="POST" action="{{ route('admin.events.destroy', $event) }}" class="d-inline"
-                  onsubmit="return confirm('Delete this event?')">
+                  data-confirm="Delete this event?">
               @csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>

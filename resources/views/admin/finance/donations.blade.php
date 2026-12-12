@@ -39,7 +39,7 @@
               </form>
             @endif
             <a href="{{ route('admin.donations.edit', $d) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-            <form method="POST" action="{{ route('admin.donations.destroy', $d) }}" class="d-inline" onsubmit="return confirm('Delete this donation? Its receipt number will not be reused.')">@csrf @method('DELETE')
+            <form method="POST" action="{{ route('admin.donations.destroy', $d) }}" class="d-inline" data-confirm="Delete this donation? Its receipt number will not be reused.">@csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>
           </td>

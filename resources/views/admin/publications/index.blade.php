@@ -48,7 +48,7 @@
               </button>
             </form>
             <form method="POST" action="{{ route('admin.publications.destroy', $pub) }}" class="d-inline"
-                  onsubmit="return confirm('Delete this publication?')">
+                  data-confirm="Delete this publication?">
               @csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>

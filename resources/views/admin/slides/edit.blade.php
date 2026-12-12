@@ -28,7 +28,7 @@
 
     <div class="mt-3 d-flex justify-content-end">
       <form method="POST" action="{{ route('admin.slides.destroy', $slide) }}"
-            onsubmit="return confirm('Delete this slide permanently?')">
+            data-confirm="Delete this slide permanently?">
         @csrf @method('DELETE')
         <button type="submit" class="btn btn-outline-danger btn-sm">
           <i class="bi bi-trash me-1"></i> Delete

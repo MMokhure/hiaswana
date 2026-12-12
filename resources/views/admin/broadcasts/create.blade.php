@@ -35,8 +35,10 @@
           </div>
           <div class="d-flex gap-2">
             <button name="action" value="test" class="btn btn-outline-primary" formnovalidate><i class="bi bi-envelope me-1"></i>Send test to me</button>
-            <button name="action" value="send" class="btn btn-primary"
-                    onclick="var o=document.getElementById('audience').selectedOptions[0];return confirm('Send this email to '+o.dataset.count+' recipient(s)?')">
+            <button name="action" value="send" class="btn btn-primary" id="sendBroadcastBtn"
+                    data-confirm="Send this email?" data-confirm-title="Send broadcast" data-confirm-ok="Send now"
+                    onmousedown="var o=document.getElementById('audience').selectedOptions[0];this.dataset.confirm='Send this email to '+o.dataset.count+' recipient(s)? This cannot be undone.'"
+                    onfocus="this.onmousedown()">
               <i class="bi bi-send me-1"></i>Send broadcast
             </button>
           </div>

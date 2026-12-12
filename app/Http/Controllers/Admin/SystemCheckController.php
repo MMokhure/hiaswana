@@ -55,8 +55,12 @@ class SystemCheckController extends Controller
         }) : 'PDF library missing.';
         $add('Documents', 'Generate a PDF', $pdf === true, $pdf === true ? 'OK' : (string) $pdf);
 
-        $mailer = config('mail.default');
-        $add('Email', 'Mailer configured', ! in_array($mailer, ['log', 'array', null], true), "MAIL_MAILER={$mailer}", 'Set MAIL_MAILER=smtp and the SMTP settings in .env, otherwise emails only go to the log.');
+        app('mail.manager'); // applies the Email Settings connection, if any
+        $add('Email', 'Mailer configured', \App\Support\MailConfig::connected(), \App\Support\MailConfig::describe(), 'Connect a mailbox under Site → Email Settings, otherwise emails only go to the log.');
+        $lastFail = \App\Models\EmailLog::where('status', 'failed')->latest('id')->first();
+        $lastSent = \App\Models\EmailLog::where('status', 'sent')->latest('id')->first();
+        $recentOk = ! $lastFail || ($lastSent && $lastSent->id > $lastFail->id);
+        $add('Email', 'Most recent email delivered', $recentOk, $recentOk ? ($lastSent ? 'Last sent ' . $lastSent->created_at->diffForHumans() : 'Nothing sent yet') : 'Last attempt failed ' . $lastFail->created_at->diffForHumans(), 'See Email → Sent log for the error.');
 
         return view('admin.system-check', ['checks' => collect($checks)->groupBy('area')]);
     }

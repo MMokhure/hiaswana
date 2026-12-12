@@ -56,7 +56,7 @@
               </button>
             </form>
             <form method="POST" action="{{ route('admin.team.destroy', $member) }}" class="d-inline"
-                  onsubmit="return confirm('Delete this team member?')">
+                  data-confirm="Delete this team member?">
               @csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>

@@ -12,11 +12,14 @@
   @if($member->status === 'approved' && $member->membership_number)
     <a href="{{ route('admin.members.card', [$member, 'inline' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-person-vcard me-1"></i>Card</a>
     <a href="{{ route('admin.members.letter', [$member, 'inline' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-text me-1"></i>Letter</a>
-    <form method="POST" action="{{ route('admin.members.send-documents', $member) }}" onsubmit="return confirm('Email the membership card and confirmation letter to {{ $member->email }}?')">
+    <form method="POST" action="{{ route('admin.members.send-documents', $member) }}" data-confirm="Email the membership card and confirmation letter to {{ $member->email }}?">
       @csrf
       <button class="btn btn-sm btn-outline-success"><i class="bi bi-envelope me-1"></i>Email documents</button>
     </form>
     <a href="{{ $member->verificationUrl() }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Public verification page"><i class="bi bi-patch-check"></i></a>
+  @endif
+  @if($member->email && ! $member->anonymised_at)
+  <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#emailMemberModal"><i class="bi bi-envelope-paper me-1"></i>Email member</button>
   @endif
   <a href="{{ route('admin.members.edit', $member) }}" class="btn btn-sm btn-outline-primary">
     <i class="bi bi-pencil me-1"></i>Edit
@@ -156,50 +159,9 @@
 <div class="card border-0 shadow-sm mt-4">
   <div class="card-header bg-white fw-semibold d-flex align-items-center">
     Payments
-    <button class="btn btn-sm btn-outline-primary ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#recordPayment">
+    <button class="btn btn-sm btn-outline-primary ms-auto" type="button" data-bs-toggle="modal" data-bs-target="#recordPayment">
       <i class="bi bi-plus-lg me-1"></i>Record Payment
     </button>
-  </div>
-  <div class="collapse {{ $errors->hasAny(['amount','payment_method','reference','paid_on','payment_proof','notes']) ? 'show' : '' }}" id="recordPayment">
-    <div class="card-body border-bottom bg-light">
-      <form method="POST" action="{{ route('admin.members.payments.store', $member) }}" enctype="multipart/form-data" class="row g-3">
-        @csrf
-        <div class="col-md-3">
-          <label class="form-label small">Amount ({{ \App\Models\Member::feeCurrency() }})</label>
-          <input type="number" step="0.01" min="0" name="amount" class="form-control form-control-sm" required
-                 value="{{ old('amount', $member->annualFee()) }}">
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small">Method</label>
-          <select name="payment_method" class="form-select form-select-sm" required>
-            @foreach(\App\Models\MembershipPayment::METHODS as $value => $label)
-              <option value="{{ $value }}" {{ old('payment_method') === $value ? 'selected' : '' }}>{{ $label }}</option>
-            @endforeach
-          </select>
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small">Paid On</label>
-          <input type="date" name="paid_on" class="form-control form-control-sm" required
-                 value="{{ old('paid_on', now()->toDateString()) }}" max="{{ now()->toDateString() }}">
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small">Reference</label>
-          <input type="text" name="reference" maxlength="255" class="form-control form-control-sm" value="{{ old('reference') }}">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small">Proof (optional)</label>
-          <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf" class="form-control form-control-sm">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small">Notes</label>
-          <input type="text" name="notes" maxlength="1000" class="form-control form-control-sm" value="{{ old('notes') }}">
-        </div>
-        <div class="col-12">
-          <button class="btn btn-sm btn-primary"><i class="bi bi-check-lg me-1"></i>Save &amp; Verify</button>
-          <span class="small text-muted ms-2">Recording a payment extends the membership by {{ \App\Models\Member::periodYears() }} year(s).</span>
-        </div>
-      </form>
-    </div>
   </div>
   <div class="table-responsive">
     <table class="table table-sm align-middle mb-0">
@@ -251,7 +213,7 @@
                 <button class="btn btn-sm btn-success" title="Verify"><i class="bi bi-check-lg"></i></button>
               </form>
               <form method="POST" action="{{ route('admin.members.payments.reject', [$member, $p]) }}" class="d-inline"
-                    onsubmit="return confirm('Reject this payment?')">
+                    data-confirm="Reject this payment?">
                 @csrf
                 <button class="btn btn-sm btn-outline-danger" title="Reject"><i class="bi bi-x-lg"></i></button>
               </form>
@@ -279,7 +241,7 @@
   </form>
   @endif
   @if($member->status !== 'rejected')
-  <button class="btn btn-warning" type="button" data-bs-toggle="collapse" data-bs-target="#rejectBox"><i class="bi bi-x-lg me-1"></i>Reject…</button>
+  <button class="btn btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#rejectBox"><i class="bi bi-x-lg me-1"></i>Reject…</button>
   @endif
   @if($member->payment_status === 'pending_verification')
   <form method="POST" action="{{ route('admin.members.verify-payment', $member) }}">
@@ -288,25 +250,29 @@
   </form>
   @endif
   <form method="POST" action="{{ route('admin.members.destroy', $member) }}"
-        onsubmit="return confirm('Permanently delete this member, ALL their payment records and uploaded files? To keep payment records for the accounts, use Anonymise instead.')">
+        data-confirm="Permanently delete this member, ALL their payment records and uploaded files? To keep payment records for the accounts, use Anonymise instead.">
     @csrf @method('DELETE')
     <button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete</button>
   </form>
 </div>
 @if($member->status !== 'rejected')
-<div class="collapse mt-3" id="rejectBox">
-  <div class="card card-body border-warning" style="max-width:640px">
-    <form method="POST" action="{{ route('admin.members.reject', $member) }}">
+<div class="modal fade" id="rejectBox" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="POST" action="{{ route('admin.members.reject', $member) }}" class="modal-content">
       @csrf
-      <label class="form-label small fw-semibold" for="reason">Reason (optional, included in the email and saved to admin notes)</label>
-      <textarea id="reason" name="reason" rows="3" maxlength="1000" class="form-control form-control-sm mb-2"></textarea>
-      <div class="d-flex align-items-center gap-3">
-        <button class="btn btn-sm btn-warning"><i class="bi bi-x-lg me-1"></i>Confirm rejection</button>
+      <div class="modal-header"><h5 class="modal-title">Reject application</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <label class="form-label small fw-semibold" for="reason">Reason (optional, included in the email and saved to admin notes)</label>
+        <textarea id="reason" name="reason" rows="4" maxlength="1000" class="form-control mb-3"></textarea>
         <div class="form-check mb-0 small">
           <input type="hidden" name="notify" value="0">
           <input class="form-check-input" type="checkbox" name="notify" value="1" id="notifyReject" checked>
           <label class="form-check-label" for="notifyReject">Email the applicant</label>
         </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-warning"><i class="bi bi-x-lg me-1"></i>Reject application</button>
       </div>
     </form>
   </div>
@@ -328,15 +294,104 @@
           <p class="small mb-0">Personal data was removed on {{ $member->anonymised_at->format('d M Y H:i') }}. Payment records remain as anonymous financial records.</p>
         @else
           <p class="small text-muted mb-2"><strong>Anonymise</strong> removes name, contact details, ID number, addresses and uploaded files, but keeps payments and receipts for the accounts. <strong>Delete</strong> (above) removes everything.</p>
-          <form method="POST" action="{{ route('admin.members.anonymise', $member) }}" class="d-flex gap-2">
-            @csrf
-            <input name="confirm" class="form-control form-control-sm @error('confirm') is-invalid @enderror" placeholder="Type ANONYMISE" style="max-width:170px" autocomplete="off">
-            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-eraser me-1"></i>Anonymise</button>
-          </form>
-          @error('confirm')<div class="small text-danger mt-1">{{ $message }}</div>@enderror
+          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#anonymiseModal"><i class="bi bi-eraser me-1"></i>Anonymise…</button>
         @endif
       </div>
     </div>
   </div>
 </div>
+
+<div class="modal fade" id="recordPayment" tabindex="-1" aria-hidden="true" @if($errors->hasAny(['amount','payment_method','reference','paid_on','payment_proof','notes'])) data-open-on-load @endif>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form method="POST" action="{{ route('admin.members.payments.store', $member) }}" enctype="multipart/form-data" class="modal-content">
+        @csrf
+        <div class="modal-header"><h5 class="modal-title">Record payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body row g-3 m-0">
+        <div class="col-md-3">
+          <label class="form-label small">Amount ({{ \App\Models\Member::feeCurrency() }})</label>
+          <input type="number" step="0.01" min="0" name="amount" class="form-control form-control-sm" required
+                 value="{{ old('amount', $member->annualFee()) }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Method</label>
+          <select name="payment_method" class="form-select form-select-sm" required>
+            @foreach(\App\Models\MembershipPayment::METHODS as $value => $label)
+              <option value="{{ $value }}" {{ old('payment_method') === $value ? 'selected' : '' }}>{{ $label }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Paid On</label>
+          <input type="date" name="paid_on" class="form-control form-control-sm" required
+                 value="{{ old('paid_on', now()->toDateString()) }}" max="{{ now()->toDateString() }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Reference</label>
+          <input type="text" name="reference" maxlength="255" class="form-control form-control-sm" value="{{ old('reference') }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Proof (optional)</label>
+          <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Notes</label>
+          <input type="text" name="notes" maxlength="1000" class="form-control form-control-sm" value="{{ old('notes') }}">
+        </div>
+        </div>
+        <div class="modal-footer">
+          <span class="small text-muted me-auto">Recording a payment extends the membership by {{ \App\Models\Member::periodYears() }} year(s).</span>
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save &amp; Verify</button>
+        </div>
+      </form>
+  </div>
+</div>
+
+@if(! $member->anonymised_at)
+<div class="modal fade" id="anonymiseModal" tabindex="-1" aria-hidden="true" @error('confirm') data-open-on-load @enderror>
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="POST" action="{{ route('admin.members.anonymise', $member) }}" class="modal-content">
+      @csrf
+      <div class="modal-header"><h5 class="modal-title text-danger"><i class="bi bi-eraser me-1"></i>Anonymise member</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="small">This permanently removes {{ $member->name }}'s name, contact details, ID number, addresses and uploaded files. Payments and receipts stay as anonymous records. This cannot be undone.</p>
+        <label class="form-label small fw-semibold" for="anonConfirm">Type <code>ANONYMISE</code> to confirm</label>
+        <input id="anonConfirm" name="confirm" class="form-control @error('confirm') is-invalid @enderror" autocomplete="off" required pattern="ANONYMISE">
+        @error('confirm')<div class="invalid-feedback">{{ $message }}</div>@enderror
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger">Anonymise</button>
+      </div>
+    </form>
+  </div>
+</div>
+@endif
+
+@if($member->email && ! $member->anonymised_at)
+<div class="modal fade" id="emailMemberModal" tabindex="-1" aria-hidden="true" @if($errors->hasAny(['subject','body','attachments','attachments.*','to'])) data-open-on-load @endif>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <form method="POST" action="{{ route('admin.email.send') }}" enctype="multipart/form-data" class="modal-content">
+      @csrf
+      <input type="hidden" name="to[]" value="{{ $member->email }}">
+      <input type="hidden" name="return_to" value="{{ url()->current() }}">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-envelope-paper me-1"></i>Email {{ $member->full_name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        @unless(\App\Support\MailConfig::connected())
+          <div class="alert alert-warning small py-2">Email is not connected yet, so this message will only be written to the log. <a href="{{ route('admin.email.settings') }}">Connect email</a></div>
+        @endunless
+        <p class="small text-muted mb-3">To: <strong>{{ $member->email }}</strong></p>
+        @include('admin.email._compose-fields', ['idp' => 'm_', 'rows' => 8])
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary"><i class="bi bi-send me-1"></i>Send email</button>
+      </div>
+    </form>
+  </div>
+</div>
+@endif
 @endsection

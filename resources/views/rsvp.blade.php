@@ -84,7 +84,7 @@
                           <label class="form-check-label" for="o{{ $ballot->id }}-{{ $voter->id }}-{{ $opt->id }}">{{ $opt->label }}</label>
                         </div>
                       @endforeach
-                      <button class="btn btn-sm btn-primary mt-2" onclick="return confirm('Submit this vote? It cannot be changed.')">Submit vote</button>
+                      <button class="btn btn-sm btn-primary mt-2" data-confirm="Submit this vote? It cannot be changed.">Submit vote</button>
                     </form>
                   @empty
                     <div class="small text-success"><i class="bi bi-check-circle me-1"></i>Vote recorded.</div>

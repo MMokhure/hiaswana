@@ -67,7 +67,7 @@
         </div>
       </div>
       <div class="col-md-3">
-        <button class="btn btn-sm btn-primary w-100" onclick="return confirm('Invite the selected members?')"><i class="bi bi-send me-1"></i>Invite</button>
+        <button class="btn btn-sm btn-primary w-100" data-confirm="Invite the selected members?"><i class="bi bi-send me-1"></i>Invite</button>
       </div>
     </form>
   </div>
@@ -139,7 +139,7 @@
 </div>
 <div class="mt-3">{{ $invitations->links() }}</div>
 
-<form method="POST" action="{{ route('admin.meetings.destroy', $meeting) }}" class="mt-4" onsubmit="return confirm('Delete this meeting and all its invitations, replies and check-ins?')">
+<form method="POST" action="{{ route('admin.meetings.destroy', $meeting) }}" class="mt-4" data-confirm="Delete this meeting and all its invitations, replies and check-ins?">
   @csrf @method('DELETE')
   <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete meeting</button>
 </form>

@@ -40,7 +40,7 @@
           <td class="text-end pe-3 text-nowrap">
             <a href="{{ route('admin.documents.download', $d) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i></a>
             <a href="{{ route('admin.documents.edit', $d) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-            <form method="POST" action="{{ route('admin.documents.destroy', $d) }}" class="d-inline" onsubmit="return confirm('Delete this document and its file?')">@csrf @method('DELETE')
+            <form method="POST" action="{{ route('admin.documents.destroy', $d) }}" class="d-inline" data-confirm="Delete this document and its file?">@csrf @method('DELETE')
               <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
             </form>
           </td>

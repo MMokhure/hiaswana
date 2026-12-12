@@ -41,6 +41,7 @@ class Notifier
             return true;
         } catch (\Throwable $e) {
             Log::warning('Notification email failed', ['to' => $to, 'mail' => $mail::class, 'error' => $e->getMessage()]);
+            \App\Models\EmailLog::record($to, $mail->subjectLine ?? $mail->subject ?? null, 'failed', $mail->kind ?? class_basename($mail), $e->getMessage());
             return false;
         }
     }

@@ -48,7 +48,7 @@
               <a href="{{ route('admin.committees.show', $committee) }}" class="btn btn-sm btn-outline-secondary" title="View Members"><i class="bi bi-people"></i></a>
               <a href="{{ route('admin.committees.edit', $committee) }}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
               <form method="POST" action="{{ route('admin.committees.destroy', $committee) }}"
-                    onsubmit="return confirm('Delete this committee and all its members?')">
+                    data-confirm="Delete this committee and all its members?">
                 @csrf @method('DELETE')
                 <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
               </form>

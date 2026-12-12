@@ -173,6 +173,9 @@ document.addEventListener('click', function(e) {
     <a href="{{ route('admin.broadcasts.index') }}" class="nav-link {{ request()->routeIs('admin.broadcasts*') ? 'active' : '' }}">
       <i class="bi bi-megaphone"></i> Broadcasts
     </a>
+    <a href="{{ route('admin.email.index') }}" class="nav-link {{ request()->routeIs('admin.email.index','admin.email.create','admin.email.send') ? 'active' : '' }}">
+      <i class="bi bi-envelope"></i> Email
+    </a>
     <a href="{{ route('admin.meetings.index') }}" class="nav-link {{ request()->routeIs('admin.meetings*') ? 'active' : '' }}">
       <i class="bi bi-calendar-check"></i> Meetings &amp; AGM
     </a>
@@ -200,6 +203,12 @@ document.addEventListener('click', function(e) {
     <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}">
       <i class="bi bi-sliders"></i> Site Settings
     </a>
+    <a href="{{ route('admin.email.settings') }}" class="nav-link {{ request()->routeIs('admin.email.settings*') ? 'active' : '' }}">
+      <i class="bi bi-envelope-gear"></i> Email Settings
+    </a>
+    <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
+      <i class="bi bi-people"></i> Users &amp; Access
+    </a>
     <a href="{{ route('admin.system-check') }}" class="nav-link {{ request()->routeIs('admin.system-check') ? 'active' : '' }}">
       <i class="bi bi-heart-pulse"></i> System Check
     </a>
@@ -221,7 +230,17 @@ document.addEventListener('click', function(e) {
 <!-- Topbar -->
 <div class="topbar">
   <div class="fw-semibold text-muted">@yield('title', 'Dashboard')</div>
-  <div class="text-muted small">{{ auth()->user()->name }}</div>
+  <div class="dropdown">
+    <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}
+      @if(auth()->user()->hasTwoFactor())<i class="bi bi-shield-check text-success ms-1" title="Two-factor on"></i>@endif
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+      <li><a class="dropdown-item" href="{{ route('admin.account') }}"><i class="bi bi-person-gear me-2"></i>My account &amp; security</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Log out</button></form></li>
+    </ul>
+  </div>
 </div>
 
 <!-- Main Content -->
@@ -243,6 +262,7 @@ document.addEventListener('click', function(e) {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@include('partials.confirm-modal')
 <script>
 // File preview helper - shows a preview when a file input changes
 function previewImage(input, previewId) {
