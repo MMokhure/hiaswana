@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\TwoFactorDevice;
 use App\Support\Qr;
 use App\Support\Totp;
 use Illuminate\Http\Request;
@@ -15,19 +16,17 @@ class AccountController extends Controller
     public function show(Request $request)
     {
         $user = $request->user();
-        $setup = null;
 
-        if (! $user->hasTwoFactor()) {
-            // A fresh secret is kept in the session until the user proves they scanned it.
-            $secret = $request->session()->get('2fa_setup_secret') ?? Totp::generateSecret();
-            $request->session()->put('2fa_setup_secret', $secret);
-            $uri = Totp::uri($secret, $user->email);
-            $setup = ['secret' => trim(chunk_split($secret, 4, ' ')), 'qr' => Qr::dataUri($uri, 5)];
-        }
+        // A fresh secret is kept in the session until the user proves they scanned it.
+        // The same set-up box adds the first device or another one.
+        $secret = $request->session()->get('2fa_setup_secret') ?? Totp::generateSecret();
+        $request->session()->put('2fa_setup_secret', $secret);
+        $setup = ['secret' => trim(chunk_split($secret, 4, ' ')), 'qr' => Qr::dataUri(Totp::uri($secret, $user->email), 5)];
 
         return view('admin.account', [
             'user'          => $user,
             'setup'         => $setup,
+            'devices'       => $user->twoFactorDevices()->get(),
             'recoveryCodes' => session('recovery_codes'),
             'codesLeft'     => count($user->two_factor_recovery_codes ?? []),
         ]);
@@ -59,21 +58,54 @@ class AccountController extends Controller
         return back()->with('success', 'Password changed. Other devices have been signed out.');
     }
 
+    /** Links an authenticator app: the first one turns two-factor on, later ones add another device. */
     public function enableTwoFactor(Request $request)
     {
-        $request->validate(['code' => ['required', 'string']]);
-        $secret = $request->session()->get('2fa_setup_secret');
         $user = $request->user();
+        $adding = $user->hasTwoFactor();
+        $request->validate([
+            'code'        => ['required', 'string'],
+            'device_name' => ['nullable', 'string', 'max:60'],
+            // Adding another device to an account that already has two-factor needs the password.
+            'password'    => $adding ? ['required', 'current_password'] : ['nullable'],
+        ], ['password.current_password' => 'That password is not correct.']);
+        $secret = $request->session()->get('2fa_setup_secret');
 
-        if (! $secret || ! Totp::verify($secret, $request->code, 'user:' . $user->id)) {
-            return back()->withErrors(['code' => 'That code did not match. Make sure you scanned the latest QR code and that your phone\'s time is set automatically.']);
+        if (! $secret || ! Totp::verify($secret, $request->code, 'setup:' . $user->id)) {
+            return back()->withErrors(['code' => 'That code did not match. Make sure you scanned the latest QR code and that the device\'s time is set automatically.'])
+                ->with('open_add_device', $adding);
         }
 
-        $user->forceFill(['two_factor_secret' => $secret, 'two_factor_confirmed_at' => now()])->save();
-        $codes = $user->regenerateRecoveryCodes();
+        $name = trim((string) $request->device_name) ?: ($adding ? 'Device ' . ($user->twoFactorDevices()->count() + 1) : 'My phone');
+        $user->addTwoFactorDevice($name, $secret);
         $request->session()->forget('2fa_setup_secret');
 
+        if ($adding) {
+            return back()->with('success', "“{$name}” added. You can now sign in with a code from any of your linked devices.");
+        }
+        $codes = $user->regenerateRecoveryCodes();
+
         return back()->with('success', 'Two-factor authentication is on.')->with('recovery_codes', $codes);
+    }
+
+    /** Unlink one device, e.g. a lost or replaced phone. */
+    public function removeDevice(Request $request, TwoFactorDevice $device)
+    {
+        $user = $request->user();
+        abort_unless($device->user_id === $user->id, 404);
+        $request->validate(['password' => ['required', 'current_password']], ['password.current_password' => 'That password is not correct.']);
+
+        if ($user->twoFactorDevices()->count() <= 1) {
+            if (setting('require_2fa', '0') === '1') {
+                return back()->withErrors(['password' => 'This is your only device and two-factor is required for admins. Add another device first, then remove this one.']);
+            }
+            $user->disableTwoFactor();
+
+            return back()->with('success', "“{$device->name}” removed. It was your only device, so two-factor authentication is now off.");
+        }
+        $device->delete();
+
+        return back()->with('success', "“{$device->name}” removed. Its codes no longer work.");
     }
 
     public function regenerateCodes(Request $request)

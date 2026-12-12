@@ -17,7 +17,7 @@ class UserController extends Controller
     public function index()
     {
         return view('admin.users.index', [
-            'users'      => User::where('is_admin', true)->orderByDesc('is_active')->orderBy('name')->get(),
+            'users'      => User::where('is_admin', true)->with('twoFactorDevices')->orderByDesc('is_active')->orderBy('name')->get(),
             'require2fa' => setting('require_2fa', '0') === '1',
         ]);
     }

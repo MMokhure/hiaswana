@@ -27,7 +27,7 @@
             <div class="small text-muted d-sm-none">2FA {{ $u->hasTwoFactor() ? 'on' : 'off' }}</div>
           </td>
           <td>@if($u->is_active)<span class="badge bg-success-subtle text-success-emphasis">Active</span>@else<span class="badge bg-secondary">Deactivated</span>@endif</td>
-          <td class="d-none d-sm-table-cell">@if($u->hasTwoFactor())<span class="text-success"><i class="bi bi-shield-check"></i> On</span>@else<span class="text-muted"><i class="bi bi-shield"></i> Off</span>@endif</td>
+          <td class="d-none d-sm-table-cell">@if($u->hasTwoFactor())<span class="text-success"><i class="bi bi-shield-check"></i> On</span> <span class="small text-muted">· {{ $u->twoFactorDevices->count() }} {{ Str::plural('device', $u->twoFactorDevices->count()) }}</span>@else<span class="text-muted"><i class="bi bi-shield"></i> Off</span>@endif</td>
           <td class="small d-none d-md-table-cell">{{ $u->last_login_at?->format('d M Y H:i') ?? 'Never' }}</td>
           <td class="text-end pe-3">
             <div class="dropdown">

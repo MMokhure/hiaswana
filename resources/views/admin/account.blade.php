@@ -75,9 +75,25 @@
       </div>
       <div class="card-body">
         @if($user->hasTwoFactor())
-          <p class="small">Since {{ $user->two_factor_confirmed_at->format('d M Y') }}, signing in needs your password and a 6-digit code from your authenticator app.</p>
+          <p class="small">Since {{ $user->two_factor_confirmed_at->format('d M Y') }}, signing in needs your password and a 6-digit code from <strong>any one</strong> of your linked devices.</p>
+
+          <div class="small fw-semibold mb-2">Linked devices</div>
+          <ul class="list-group mb-3" id="twoFactorDevices">
+            @foreach($devices as $d)
+              <li class="list-group-item d-flex align-items-center gap-2 px-3">
+                <i class="bi bi-phone fs-5 text-primary"></i>
+                <div class="flex-grow-1 small">
+                  <div class="fw-semibold">{{ $d->name }}</div>
+                  <div class="text-muted">Added {{ $d->created_at?->format('d M Y') }} · {{ $d->last_used_at ? 'last used ' . $d->last_used_at->diffForHumans() : 'not used to sign in yet' }}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#removeDevice{{ $d->id }}" aria-label="Remove {{ $d->name }}"><i class="bi bi-trash"></i></button>
+              </li>
+            @endforeach
+          </ul>
+
           <p class="small mb-3">Recovery codes left: <strong class="{{ $codesLeft <= 2 ? 'text-danger' : '' }}">{{ $codesLeft }}</strong> of 8.</p>
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addDeviceModal"><i class="bi bi-plus-lg me-1"></i>Add another device</button>
             <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#regenModal"><i class="bi bi-arrow-repeat me-1"></i>New recovery codes</button>
             @if(setting('require_2fa', '0') !== '1')
               <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#disable2faModal">Turn off</button>
@@ -89,24 +105,7 @@
           @if(setting('require_2fa', '0') === '1')
             <div class="alert alert-warning small">Two-factor authentication is required for admins. Set it up to continue using the portal.</div>
           @endif
-          <ol class="small ps-3">
-            <li>Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Authy or 1Password).</li>
-            <li>Scan this QR code, or type the key in by hand.</li>
-            <li>Enter the 6-digit code the app shows.</li>
-          </ol>
-          <div class="d-flex gap-3 align-items-center mb-3">
-            <img src="{{ $setup['qr'] }}" alt="Authenticator QR code" width="170" height="170" class="border rounded p-1 bg-white">
-            <div class="small">
-              <div class="text-muted">Setup key</div>
-              <code class="fs-6 user-select-all">{{ $setup['secret'] }}</code>
-              <div class="text-muted mt-1">Account: {{ $user->email }}</div>
-            </div>
-          </div>
-          <form method="POST" action="{{ route('admin.account.2fa.enable') }}" class="d-flex gap-2" style="max-width:340px">
-            @csrf
-            <input name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" placeholder="123456" required>
-            <button class="btn btn-primary text-nowrap">Turn on</button>
-          </form>
+          @include('admin.partials._2fa-setup', ['adding' => false])
         @endif
       </div>
     </div>
@@ -114,6 +113,36 @@
 </div>
 
 @if($user->hasTwoFactor())
+<div class="modal fade" id="addDeviceModal" tabindex="-1" aria-hidden="true" @if(session('open_add_device') || $errors->has('device_name') || ($errors->has('password') && old('code'))) data-open-on-load @endif>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add another device</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="small text-muted">Link a second phone, a tablet or a password manager, so you can still sign in if one device is lost or flat. Each device gets its own key and can be removed on its own.</p>
+        @include('admin.partials._2fa-setup', ['adding' => true])
+      </div>
+    </div>
+  </div>
+</div>
+@foreach($devices as $d)
+<div class="modal fade" id="removeDevice{{ $d->id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="POST" action="{{ route('admin.account.2fa.devices.destroy', $d) }}" class="modal-content">
+      @csrf @method('DELETE')
+      <div class="modal-header"><h5 class="modal-title text-danger">Remove “{{ $d->name }}”?</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="small">Codes from this device will stop working. Do this if it was lost, stolen or replaced.
+          @if($devices->count() === 1)
+            <strong>It is your only device{{ setting('require_2fa', '0') === '1' ? ', so add another device first.' : ', so two-factor will be turned off.' }}</strong>
+          @endif
+        </p>
+        <input type="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Your password">
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger">Remove device</button></div>
+    </form>
+  </div>
+</div>
+@endforeach
 <div class="modal fade" id="regenModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.account.2fa.codes') }}" class="modal-content">

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Support\Totp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -66,10 +65,10 @@ class AuthController extends Controller
 
         $ok = filled($data['recovery_code'] ?? null)
             ? $user->useRecoveryCode($data['recovery_code'])
-            : Totp::verify((string) $user->two_factor_secret, (string) ($data['code'] ?? ''), 'user:' . $user->id);
+            : $user->verifyTwoFactorCode((string) ($data['code'] ?? '')) !== null;
 
         if (! $ok) {
-            return back()->withErrors(['code' => 'That code is not valid. Check the time on your phone, or use a recovery code.']);
+            return back()->withErrors(['code' => 'That code is not valid. Use the code from any device linked to your account, check the time on your phone, or use a recovery code.']);
         }
 
         $remember = (bool) $request->session()->pull('2fa')['remember'];

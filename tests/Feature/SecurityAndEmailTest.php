@@ -32,7 +32,7 @@ class SecurityAndEmailTest extends TestCase
     private function withTwoFactor(User $user): string
     {
         $secret = Totp::generateSecret();
-        $user->forceFill(['two_factor_secret' => $secret, 'two_factor_confirmed_at' => now()])->save();
+        $user->addTwoFactorDevice('My phone', $secret);
 
         return $secret;
     }
@@ -147,12 +147,91 @@ class SecurityAndEmailTest extends TestCase
 
         $user = $this->admin->fresh();
         $this->assertTrue($user->hasTwoFactor());
-        $this->assertSame($secret, $user->two_factor_secret);
+        $this->assertSame($secret, $user->twoFactorDevices()->first()->secret);
         $this->assertCount(8, $user->two_factor_recovery_codes);
         // The secret is encrypted in the database.
-        $this->assertStringNotContainsString($secret, (string) \DB::table('users')->where('id', $user->id)->value('two_factor_secret'));
+        $this->assertStringNotContainsString($secret, (string) \DB::table('two_factor_devices')->where('user_id', $user->id)->value('secret'));
 
         $this->get(route('admin.account'))->assertOk()->assertSee('Recovery codes left');
+    }
+
+    public function test_admin_can_add_and_remove_more_devices(): void
+    {
+        Cache::flush();
+        $phone = $this->withTwoFactor($this->admin);
+        $this->admin->regenerateRecoveryCodes();
+        $this->actingAs($this->admin->fresh());
+
+        $this->get(route('admin.account'))->assertOk()->assertSee('Linked devices')->assertSee('My phone')->assertSee('Add another device');
+        $tablet = session('2fa_setup_secret');
+
+        // Adding another device needs the password and a code from the new device.
+        $this->post(route('admin.account.2fa.enable'), ['code' => $this->currentCode($tablet), 'device_name' => 'iPad', 'password' => 'wrong'])
+            ->assertSessionHasErrors('password');
+        $this->post(route('admin.account.2fa.enable'), ['code' => $this->currentCode($phone), 'device_name' => 'iPad', 'password' => 'Password123'])
+            ->assertSessionHasErrors('code'); // code from the old phone does not link the new one
+        $this->post(route('admin.account.2fa.enable'), ['code' => $this->currentCode($tablet), 'device_name' => 'iPad', 'password' => 'Password123'])
+            ->assertSessionHasNoErrors()->assertSessionMissing('recovery_codes');
+        $this->assertSame(['My phone', 'iPad'], $this->admin->twoFactorDevices()->pluck('name')->all());
+        $this->assertCount(8, $this->admin->fresh()->two_factor_recovery_codes); // recovery codes kept
+
+        // Either device signs in.
+        $this->assertSame('iPad', $this->admin->fresh()->verifyTwoFactorCode($this->currentCode($tablet))?->name);
+        Cache::flush(); // allow the same time step again
+        $this->assertSame('My phone', $this->admin->fresh()->verifyTwoFactorCode($this->currentCode($phone))?->name);
+        $this->assertNotNull($this->admin->twoFactorDevices()->where('name', 'My phone')->value('last_used_at'));
+
+        // Remove the lost phone: its codes stop working, the iPad still works.
+        $lost = $this->admin->twoFactorDevices()->where('name', 'My phone')->first();
+        $this->delete(route('admin.account.2fa.devices.destroy', $lost), ['password' => 'wrong'])->assertSessionHasErrors('password');
+        $this->delete(route('admin.account.2fa.devices.destroy', $lost), ['password' => 'Password123'])->assertSessionHasNoErrors();
+        Cache::flush();
+        $this->assertNull($this->admin->fresh()->verifyTwoFactorCode($this->currentCode($phone)));
+        $this->assertTrue($this->admin->fresh()->hasTwoFactor());
+
+        // Another admin's device cannot be removed.
+        $other = User::factory()->create(['is_admin' => true]);
+        $this->withTwoFactor($other);
+        $this->delete(route('admin.account.2fa.devices.destroy', $other->twoFactorDevices()->first()), ['password' => 'Password123'])->assertNotFound();
+
+        // Removing the last device turns two-factor off, unless it is required.
+        Setting::updateOrCreate(['key' => 'require_2fa'], ['value' => '1', 'group' => 'security', 'type' => 'checkbox', 'label' => 'x']);
+        Cache::forget('site_settings');
+        $ipad = $this->admin->twoFactorDevices()->first();
+        $this->delete(route('admin.account.2fa.devices.destroy', $ipad), ['password' => 'Password123'])->assertSessionHasErrors('password');
+        Setting::where('key', 'require_2fa')->update(['value' => '0']);
+        Cache::forget('site_settings');
+        $this->delete(route('admin.account.2fa.devices.destroy', $ipad), ['password' => 'Password123'])->assertSessionHasNoErrors();
+        $this->assertFalse($this->admin->fresh()->hasTwoFactor());
+
+        $this->get(route('admin.users.index'))->assertOk()->assertSee('1 device');
+    }
+
+    public function test_sign_in_accepts_a_code_from_any_linked_device(): void
+    {
+        $this->withTwoFactor($this->admin);
+        $second = Totp::generateSecret();
+        $this->admin->addTwoFactorDevice('Work phone', $second);
+
+        $this->post(route('admin.login.post'), ['email' => 'admin@example.com', 'password' => 'Password123'])->assertRedirect(route('admin.two-factor'));
+        $this->post(route('admin.two-factor.verify'), ['code' => $this->currentCode($second)])->assertRedirect();
+        $this->assertAuthenticatedAs($this->admin);
+    }
+
+    public function test_existing_two_factor_moves_to_the_device_list(): void
+    {
+        $secret = Totp::generateSecret();
+        \DB::table('users')->where('id', $this->admin->id)->update(['two_factor_secret' => encrypt($secret, false), 'two_factor_confirmed_at' => now()]);
+        \DB::table('two_factor_devices')->delete();
+        $migration = require database_path('migrations/2026_12_18_000100_create_two_factor_devices.php');
+        \Schema::drop('two_factor_devices');
+        $migration->up();
+
+        $user = $this->admin->fresh();
+        $this->assertTrue($user->hasTwoFactor());
+        $this->assertSame('Authenticator app', $user->twoFactorDevices()->first()->name);
+        $this->assertSame($secret, $user->twoFactorDevices()->first()->secret);
+        $this->assertNull($user->two_factor_secret);
     }
 
     public function test_change_password_needs_current_password(): void

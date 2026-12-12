@@ -61,9 +61,43 @@ class User extends Authenticatable
         ];
     }
 
+    public function twoFactorDevices()
+    {
+        return $this->hasMany(TwoFactorDevice::class)->orderBy('created_at')->orderBy('id');
+    }
+
     public function hasTwoFactor(): bool
     {
-        return $this->two_factor_confirmed_at !== null && filled($this->two_factor_secret);
+        if ($this->two_factor_confirmed_at === null) {
+            return false;
+        }
+
+        return $this->relationLoaded('twoFactorDevices') ? $this->twoFactorDevices->isNotEmpty() : $this->twoFactorDevices()->exists();
+    }
+
+    /** Checks a 6-digit code against every linked device; returns the device that made it. */
+    public function verifyTwoFactorCode(string $code): ?TwoFactorDevice
+    {
+        foreach ($this->twoFactorDevices()->get() as $device) {
+            if (\App\Support\Totp::verify((string) $device->secret, $code, 'user:' . $this->id)) {
+                $device->forceFill(['last_used_at' => now()])->save();
+
+                return $device;
+            }
+        }
+
+        return null;
+    }
+
+    /** Links a new authenticator. The first one turns two-factor on. */
+    public function addTwoFactorDevice(string $name, string $secret): TwoFactorDevice
+    {
+        $device = $this->twoFactorDevices()->create(['name' => $name, 'secret' => $secret]);
+        if ($this->two_factor_confirmed_at === null) {
+            $this->forceFill(['two_factor_confirmed_at' => now()])->save();
+        }
+
+        return $device;
     }
 
     /** Creates 8 new recovery codes; stores only their hashes and returns the plain codes once. */
@@ -93,6 +127,7 @@ class User extends Authenticatable
 
     public function disableTwoFactor(): void
     {
+        $this->twoFactorDevices()->delete();
         $this->forceFill(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null])->save();
     }
 

@@ -235,6 +235,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('account/two-factor', [\App\Http\Controllers\Admin\AccountController::class, 'enableTwoFactor'])->middleware('throttle:10,1')->name('account.2fa.enable');
         Route::post('account/two-factor/codes', [\App\Http\Controllers\Admin\AccountController::class, 'regenerateCodes'])->name('account.2fa.codes');
         Route::delete('account/two-factor', [\App\Http\Controllers\Admin\AccountController::class, 'disableTwoFactor'])->name('account.2fa.disable');
+        Route::delete('account/two-factor/devices/{device}', [\App\Http\Controllers\Admin\AccountController::class, 'removeDevice'])->name('account.2fa.devices.destroy');
         Route::get('users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
         Route::post('users', [\App\Http\Controllers\Admin\UserController::class, 'store'])->name('users.store');
         Route::put('users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'update'])->name('users.update');
