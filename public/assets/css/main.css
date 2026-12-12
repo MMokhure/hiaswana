@@ -8246,3 +8246,140 @@ section,
     padding: 16px;
   }
 }
+/*--------------------------------------------------------------
+# Mobile & tablet menu (slide-in panel) — overrides the rules above
+--------------------------------------------------------------*/
+html, body { overflow-x: hidden; }
+
+@media (max-width: 1199px) {
+  .header .header-container { padding: 10px 16px; }
+
+  .mobile-nav-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    width: 42px; height: 42px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 24px; line-height: 1;
+    margin: 0; padding: 0;
+  }
+  .mobile-nav-toggle:focus-visible { outline: 2px solid #47C4F2; outline-offset: 2px; }
+
+  /* Dark backdrop behind the panel; tapping it closes the menu. */
+  .navmenu { position: static; }
+  .mobile-nav-active .navmenu {
+    position: fixed; inset: 0; z-index: 9997;
+    background: rgba(8, 18, 38, 0.55);
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+  }
+
+  .navmenu ul,
+  .mobile-nav-active .navmenu > ul {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: auto;
+    inset: 0 0 0 auto;
+    width: min(340px, 86vw);
+    height: 100vh; height: 100dvh;
+    margin: 0;
+    padding: 76px 14px calc(20px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border: 0; border-radius: 0;
+    box-shadow: -12px 0 40px rgba(8, 18, 38, 0.25);
+    overflow-y: auto; overscroll-behavior: contain;
+    opacity: 1 !important;
+    transform: translateX(105%) !important;
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s;
+    z-index: 9998;
+  }
+  .mobile-nav-active .navmenu > ul {
+    transform: translateX(0) !important;
+    visibility: visible;
+  }
+  /* Branded band across the top of the panel */
+  .navmenu ul::before {
+    content: "Menu";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 62px; padding: 0 22px;
+    display: flex; align-items: center;
+    background: #264A9D; color: #fff;
+    font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    border-bottom: 3px solid #47C4F2;
+  }
+  .navmenu ul li { opacity: 1 !important; transform: none !important; animation: none !important; }
+
+  .navmenu a, .navmenu a:focus {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 13px 14px;
+    margin: 2px 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .3px;
+    text-transform: none;
+    color: #1d2b45;
+    transform: none !important;
+    white-space: normal;
+  }
+  .navmenu a::after { display: none; }
+  .navmenu a i, .navmenu a:focus i {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: #eef3fb; color: #264A9D;
+    font-size: 16px; opacity: 1;
+  }
+  .navmenu a:hover, .navmenu a:active { background: #f3f7fd; color: #264A9D; }
+  .navmenu .active, .navmenu .active:focus { background: #e8f1fd; color: #264A9D; font-weight: 600; }
+  .navmenu .active i, .navmenu .active:focus i { background: #264A9D; color: #fff; transform: none; }
+
+  .navmenu .nav-cta { margin-top: auto; padding-top: 16px; }
+  .navmenu a.nav-cta-btn, .navmenu a.nav-cta-btn:focus {
+    justify-content: center;
+    background: #264A9D; color: #fff; font-weight: 600;
+    padding: 12px 14px;
+  }
+  .navmenu a.nav-cta-btn i { background: transparent; color: #fff; width: auto; height: auto; }
+  .navmenu a.nav-cta-btn:hover { background: #1d3b80; color: #fff; }
+  .navmenu a.nav-cta-btn .nav-text { color: #fff !important; }
+
+  /* Close button sits on the panel's blue band */
+  .mobile-nav-active .mobile-nav-toggle {
+    position: fixed; top: 10px; right: 12px; z-index: 9999;
+    background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35);
+    color: #fff; font-size: 26px;
+  }
+}
+
+/* Small phones: keep header compact, hide the header button (it is inside the menu) */
+@media (max-width: 420px) {
+  .header .btn-getstarted { display: none; }
+  .header .logo-img { height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navmenu ul { transition: none; }
+}
+
+/*--------------------------------------------------------------
+# Small-screen fixes for content and footer
+--------------------------------------------------------------*/
+.footer-bottom-links { flex-wrap: wrap; row-gap: 6px; }
+.footer-copyright-bar p { overflow-wrap: anywhere; }
+img, video, iframe { max-width: 100%; }
+.table-responsive, .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 767.98px) {
+  .footer-copyright-bar .container { flex-direction: column; text-align: center; justify-content: center !important; }
+  .footer-bottom-links { justify-content: center; gap: 6px 10px; }
+  .scroll-top { right: 16px; bottom: 16px; }
+}
+
+@media (max-width: 575.98px) {
+  /* Bootstrap's widest gutters are wider than a phone's side padding */
+  .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+  .row.g-4, .row.gx-4 { --bs-gutter-x: 1.25rem; }
+  h1, .h1 { overflow-wrap: break-word; }
+}

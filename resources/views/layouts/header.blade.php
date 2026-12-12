@@ -11,7 +11,7 @@
               </div>
           </a>
 
-          <nav id="navmenu" class="navmenu">
+          <nav id="navmenu" class="navmenu" aria-label="Main menu">
               <ul>
                   <li><a href="{{ url('/') }}" class="nav-link"><i class="bi bi-house-door-fill d-xl-none"></i><span class="nav-text">Home</span></a></li>
                   <li><a href="{{ url('/membership') }}" class="nav-link"><i class="bi bi-people-fill d-xl-none"></i><span class="nav-text">Membership</span></a></li>
@@ -20,8 +20,9 @@
                   <li><a href="{{ url('/publications') }}" class="nav-link"><i class="bi bi-journal-text d-xl-none"></i><span class="nav-text">Publications</span></a></li>
                     <li><a href="{{ url('/newsletter') }}" class="nav-link"><i class="bi bi-facebook d-xl-none"></i><span class="nav-text">Newsletter</span></a></li>
                   <li><a href="{{ url('/contact') }}" class="nav-link"><i class="bi bi-envelope-fill d-xl-none"></i><span class="nav-text">Contact</span></a></li>
+                  <li class="d-xl-none nav-cta"><a href="{{ url('/membership') }}" class="nav-cta-btn"><i class="bi bi-person-plus-fill"></i><span class="nav-text">{{ setting('join_cta_label','Join HIASWANA') }}</span></a></li>
               </ul>
-              <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+              <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open menu" aria-controls="navmenu" aria-expanded="false"></button>
           </nav>
 
           <a class="btn-getstarted" href="{{ url('/membership') }}">{{ setting('join_cta_label','Join HIASWANA') }}</a>

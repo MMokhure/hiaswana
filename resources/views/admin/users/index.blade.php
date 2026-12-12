@@ -17,17 +17,18 @@
 <div class="card border-0 shadow-sm mb-4">
   <div class="table-responsive">
     <table class="table align-middle mb-0">
-      <thead class="table-light"><tr><th class="ps-3">Name</th><th>Status</th><th>Two-factor</th><th>Last sign-in</th><th class="text-end pe-3">Actions</th></tr></thead>
+      <thead class="table-light"><tr><th class="ps-3">Name</th><th>Status</th><th class="d-none d-sm-table-cell">Two-factor</th><th class="d-none d-md-table-cell">Last sign-in</th><th class="text-end pe-3">Actions</th></tr></thead>
       <tbody>
       @foreach($users as $u)
         <tr class="{{ $u->is_active ? '' : 'text-muted' }}">
           <td class="ps-3">
             <div class="fw-semibold">{{ $u->name }} @if($u->is(auth()->user()))<span class="badge bg-light text-dark border">You</span>@endif</div>
-            <div class="small text-muted">{{ $u->email }}</div>
+            <div class="small text-muted text-break-any">{{ $u->email }}</div>
+            <div class="small text-muted d-sm-none">2FA {{ $u->hasTwoFactor() ? 'on' : 'off' }}</div>
           </td>
           <td>@if($u->is_active)<span class="badge bg-success-subtle text-success-emphasis">Active</span>@else<span class="badge bg-secondary">Deactivated</span>@endif</td>
-          <td>@if($u->hasTwoFactor())<span class="text-success"><i class="bi bi-shield-check"></i> On</span>@else<span class="text-muted"><i class="bi bi-shield"></i> Off</span>@endif</td>
-          <td class="small">{{ $u->last_login_at?->format('d M Y H:i') ?? 'Never' }}</td>
+          <td class="d-none d-sm-table-cell">@if($u->hasTwoFactor())<span class="text-success"><i class="bi bi-shield-check"></i> On</span>@else<span class="text-muted"><i class="bi bi-shield"></i> Off</span>@endif</td>
+          <td class="small d-none d-md-table-cell">{{ $u->last_login_at?->format('d M Y H:i') ?? 'Never' }}</td>
           <td class="text-end pe-3">
             <div class="dropdown">
               <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Manage</button>

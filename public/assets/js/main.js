@@ -61,23 +61,24 @@
     body.classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', !isActive ? 'true' : 'false');
+    mobileNavToggleBtn.setAttribute('aria-label', !isActive ? 'Close menu' : 'Open menu');
     
-    // Reset animations when closing
-    if (!isActive) {
-      navMenuItems.forEach((item, index) => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateX(-20px)';
-        setTimeout(() => {
-          item.style.transition = 'all 0.4s ease-out';
-          item.style.opacity = '1';
-          item.style.transform = 'translateX(0)';
-        }, index * 50);
-      });
-    }
   }
   
   if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    // Tap the dark backdrop or press Escape to close the menu.
+    navMenu && navMenu.addEventListener('click', function (e) {
+      if (e.target === navMenu && document.body.classList.contains('mobile-nav-active')) mobileNavToogle();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('mobile-nav-active')) { mobileNavToogle(); mobileNavToggleBtn.focus(); }
+    });
+    // Close if the window grows to desktop size while open.
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) {
+      if (e.matches && document.body.classList.contains('mobile-nav-active')) mobileNavToogle();
+    });
   }
 
   /**
