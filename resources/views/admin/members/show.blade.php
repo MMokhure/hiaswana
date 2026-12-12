@@ -56,7 +56,9 @@
           @endif
           <dt class="col-sm-4">Payment</dt>
           <dd class="col-sm-8">
-            @if($member->payment_status === 'paid')
+            @if($member->payment_status === 'paid' && $member->membershipState() === 'expired')
+              <span class="badge bg-danger">Renewal Due</span>
+            @elseif($member->payment_status === 'paid')
               <span class="badge bg-success">Paid</span>
             @elseif($member->payment_status === 'pending_verification')
               <span class="badge bg-warning text-dark">Pending Verification</span>
