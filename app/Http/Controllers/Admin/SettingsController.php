@@ -19,6 +19,7 @@ class SettingsController extends Controller
         'footer'   => 'Footer',
         'pages'    => 'Page Content',
         'payment'  => 'Payment Gateway',
+        'documents' => 'Membership Documents',
     ];
 
     public function index()

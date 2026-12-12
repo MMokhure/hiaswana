@@ -100,6 +100,8 @@
           <span>·</span>
           <a href="{{ url('/membership') }}">Join Us</a>
           <span>·</span>
+          <a href="{{ route('verify.form') }}">Verify a Member</a>
+          <span>·</span>
           <a href="{{ route('privacy') }}">Privacy</a>
           <span>·</span>
           <a href="{{ route('terms') }}">Terms of Use</a>

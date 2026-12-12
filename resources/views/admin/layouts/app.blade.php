@@ -170,6 +170,12 @@ document.addEventListener('click', function(e) {
     <a href="{{ route('admin.membershiplist.index') }}" class="nav-link {{ request()->routeIs('admin.membershiplist*') ? 'active' : '' }}">
       <i class="bi bi-card-list"></i> Membership List
     </a>
+    <a href="{{ route('admin.broadcasts.index') }}" class="nav-link {{ request()->routeIs('admin.broadcasts*') ? 'active' : '' }}">
+      <i class="bi bi-megaphone"></i> Broadcasts
+    </a>
+    <a href="{{ route('admin.meetings.index') }}" class="nav-link {{ request()->routeIs('admin.meetings*') ? 'active' : '' }}">
+      <i class="bi bi-calendar-check"></i> Meetings &amp; AGM
+    </a>
     <a href="{{ route('admin.committees.index') }}" class="nav-link {{ request()->routeIs('admin.committees*') ? 'active' : '' }}">
       <i class="bi bi-diagram-3"></i> Committees
     </a>

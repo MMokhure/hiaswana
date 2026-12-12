@@ -8,9 +8,20 @@
   @if($member->membership_number)
     <code class="text-success ms-2">{{ $member->membership_number }}</code>
   @endif
-  <a href="{{ route('admin.members.edit', $member) }}" class="btn btn-sm btn-outline-primary ms-auto">
+  <div class="ms-auto d-flex gap-2">
+  @if($member->status === 'approved' && $member->membership_number)
+    <a href="{{ route('admin.members.card', [$member, 'inline' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-person-vcard me-1"></i>Card</a>
+    <a href="{{ route('admin.members.letter', [$member, 'inline' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-text me-1"></i>Letter</a>
+    <form method="POST" action="{{ route('admin.members.send-documents', $member) }}" onsubmit="return confirm('Email the membership card and confirmation letter to {{ $member->email }}?')">
+      @csrf
+      <button class="btn btn-sm btn-outline-success"><i class="bi bi-envelope me-1"></i>Email documents</button>
+    </form>
+    <a href="{{ $member->verificationUrl() }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Public verification page"><i class="bi bi-patch-check"></i></a>
+  @endif
+  <a href="{{ route('admin.members.edit', $member) }}" class="btn btn-sm btn-outline-primary">
     <i class="bi bi-pencil me-1"></i>Edit
   </a>
+  </div>
 </div>
 
 @if(session('success'))

@@ -5,7 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class Member extends Model
 {
@@ -25,6 +27,7 @@ class Member extends Model
         'status',
         'motivation',
         'membership_number',
+        'verification_token',
         'approved_at',
         'notes',
         'payment_proof',
@@ -43,6 +46,61 @@ class Member extends Model
         'membership_started_at' => 'date',
         'membership_expires_at' => 'date',
     ];
+
+    /** Audiences that broadcasts and meeting invitations can target. */
+    public const AUDIENCES = [
+        'active'   => 'Active members (approved, fees current)',
+        'approved' => 'All approved members',
+        'expired'  => 'Approved members with expired or unpaid fees',
+        'pending'  => 'Pending applicants',
+        'category:Professional'  => 'Approved Professional members',
+        'category:Student'       => 'Approved Student members',
+        'category:Associate'     => 'Approved Associate members',
+        'category:Institutional' => 'Approved Institutional members',
+    ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Member $member) {
+            $member->verification_token ??= Str::random(32);
+        });
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return trim($this->name . ' ' . $this->surname);
+    }
+
+    public function verificationUrl(): string
+    {
+        return route('verify.show', $this->verification_token);
+    }
+
+    public function scopeApproved(Builder $q): Builder
+    {
+        return $q->where('status', 'approved');
+    }
+
+    public function scopeInGoodStanding(Builder $q): Builder
+    {
+        return $q->approved()->whereDate('membership_expires_at', '>=', Carbon::today());
+    }
+
+    public function scopeAudience(Builder $q, string $audience): Builder
+    {
+        if (str_starts_with($audience, 'category:')) {
+            return $q->approved()->where('category', substr($audience, 9));
+        }
+
+        return match ($audience) {
+            'active'   => $q->inGoodStanding(),
+            'approved' => $q->approved(),
+            'expired'  => $q->approved()->where(fn ($w) => $w->whereNull('membership_expires_at')
+                                                         ->orWhereDate('membership_expires_at', '<', Carbon::today())),
+            'pending'  => $q->where('status', 'pending'),
+            default    => $q->whereRaw('1 = 0'),
+        };
+    }
 
     public function payments(): HasMany
     {
@@ -69,6 +127,12 @@ class Member extends Model
     public static function periodYears(): int
     {
         return max(1, (int) setting('membership_period_years', '1'));
+    }
+
+    /** Approved and fees current. */
+    public function isInGoodStanding(): bool
+    {
+        return $this->status === 'approved' && $this->isMembershipActive();
     }
 
     public function isMembershipActive(): bool

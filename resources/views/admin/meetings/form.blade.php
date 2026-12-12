@@ -1,0 +1,58 @@
+@extends('admin.layouts.app')
+@section('title', $meeting->exists ? 'Edit Meeting' : 'New Meeting')
+
+@section('content')
+<div class="d-flex align-items-center gap-2 mb-4">
+  <a href="{{ $meeting->exists ? route('admin.meetings.show', $meeting) : route('admin.meetings.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
+  <h5 class="mb-0 fw-semibold">{{ $meeting->exists ? 'Edit Meeting' : 'New Meeting' }}</h5>
+</div>
+@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
+
+<div class="card border-0 shadow-sm" style="max-width:820px">
+  <div class="card-body">
+    <form method="POST" action="{{ $meeting->exists ? route('admin.meetings.update', $meeting) : route('admin.meetings.store') }}" class="row g-3">
+      @csrf
+      @if($meeting->exists) @method('PUT') @endif
+      <div class="col-md-8">
+        <label class="form-label" for="title">Title</label>
+        <input id="title" name="title" class="form-control" required maxlength="255" value="{{ old('title', $meeting->title) }}" placeholder="HIASWANA Annual General Meeting {{ now()->year }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="type">Type</label>
+        <select id="type" name="type" class="form-select">
+          @foreach(\App\Models\Meeting::TYPES as $k => $label)
+            <option value="{{ $k }}" {{ old('type', $meeting->type) === $k ? 'selected' : '' }}>{{ $label }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="starts_at">Starts</label>
+        <input type="datetime-local" id="starts_at" name="starts_at" class="form-control" required value="{{ old('starts_at', $meeting->starts_at?->format('Y-m-d\TH:i')) }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="rsvp_deadline">RSVP deadline (optional)</label>
+        <input type="datetime-local" id="rsvp_deadline" name="rsvp_deadline" class="form-control" value="{{ old('rsvp_deadline', $meeting->rsvp_deadline?->format('Y-m-d\TH:i')) }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-select">
+          @foreach(['open' => 'Open (accepting replies)', 'draft' => 'Draft', 'closed' => 'Closed'] as $k => $label)
+            <option value="{{ $k }}" {{ old('status', $meeting->status) === $k ? 'selected' : '' }}>{{ $label }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="venue">Venue</label>
+        <input id="venue" name="venue" class="form-control" maxlength="255" value="{{ old('venue', $meeting->venue) }}">
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="description">Details / agenda (shown in the invitation)</label>
+        <textarea id="description" name="description" rows="7" class="form-control">{{ old('description', $meeting->description) }}</textarea>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+@endsection

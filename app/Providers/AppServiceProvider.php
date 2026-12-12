@@ -38,6 +38,12 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by($request->ip());
         });
 
+        // Public lookups (membership verification, RSVP replies): enough for a
+        // person, too few to enumerate membership numbers.
+        RateLimiter::for('public-lookup', function (Request $request) {
+            return Limit::perMinute(20)->by($request->ip());
+        });
+
         // Share slideshow data with the hero and about layout partials
         View::composer(['layouts.hero', 'layouts.about'], function ($view) {
             try {

@@ -13,7 +13,7 @@
         <a href="{{ route('admin.settings.group', $slug) }}"
            class="list-group-item list-group-item-action d-flex align-items-center gap-2 {{ $group === $slug ? 'active' : '' }}">
           @php
-            $icons = ['general'=>'bi-gear','media'=>'bi-image','contact'=>'bi-telephone','social'=>'bi-share','homepage'=>'bi-house','services'=>'bi-lightning','footer'=>'bi-layout-text-window-reverse','pages'=>'bi-file-text','payment'=>'bi-credit-card'];
+            $icons = ['general'=>'bi-gear','media'=>'bi-image','contact'=>'bi-telephone','social'=>'bi-share','homepage'=>'bi-house','services'=>'bi-lightning','footer'=>'bi-layout-text-window-reverse','pages'=>'bi-file-text','payment'=>'bi-credit-card','documents'=>'bi-file-earmark-text'];
           @endphp
           <i class="bi {{ $icons[$slug] ?? 'bi-sliders' }}"></i>
           {{ $label }}
@@ -27,7 +27,7 @@
   <div class="col-md-9">
     <div class="card border-0 shadow-sm">
       <div class="card-header bg-white py-3 d-flex align-items-center gap-2">
-        @php $iconMap = ['general'=>'bi-gear','media'=>'bi-image','contact'=>'bi-telephone','social'=>'bi-share','homepage'=>'bi-house','services'=>'bi-lightning','footer'=>'bi-layout-text-window-reverse','pages'=>'bi-file-text','payment'=>'bi-credit-card']; @endphp
+        @php $iconMap = ['general'=>'bi-gear','media'=>'bi-image','contact'=>'bi-telephone','social'=>'bi-share','homepage'=>'bi-house','services'=>'bi-lightning','footer'=>'bi-layout-text-window-reverse','pages'=>'bi-file-text','payment'=>'bi-credit-card','documents'=>'bi-file-earmark-text']; @endphp
         <i class="bi {{ $iconMap[$group] ?? 'bi-sliders' }} text-primary"></i>
         <h6 class="mb-0 fw-semibold">{{ $groupLabel }}</h6>
       </div>

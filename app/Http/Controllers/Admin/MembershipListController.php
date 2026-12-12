@@ -30,6 +30,12 @@ class MembershipListController extends Controller
             $query->where('category', $category);
         }
 
+        if ($request->get('standing') === 'active') {
+            $query->inGoodStanding();
+        } elseif ($request->get('standing') === 'expired') {
+            $query->audience('expired');
+        }
+
         $members = $query->paginate(50)->withQueryString();
 
         $categories = Member::where('status', 'approved')

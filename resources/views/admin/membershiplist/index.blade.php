@@ -11,6 +11,9 @@
     <button onclick="window.print()" class="btn btn-sm btn-outline-secondary d-print-none">
       <i class="bi bi-printer me-1"></i> Print
     </button>
+    <a href="{{ route('admin.membershiplist.pdf', request()->only('search', 'category', 'standing')) }}" class="btn btn-sm btn-danger d-print-none">
+      <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+    </a>
     <a href="{{ route('admin.members.export') }}" class="btn btn-sm btn-outline-success d-print-none">
       <i class="bi bi-download me-1"></i> Export CSV
     </a>
@@ -31,9 +34,15 @@
         @endforeach
       </select>
 
+      <select name="standing" class="form-select form-select-sm" style="max-width:200px;">
+        <option value="">Any standing</option>
+        <option value="active" {{ request('standing') === 'active' ? 'selected' : '' }}>In good standing</option>
+        <option value="expired" {{ request('standing') === 'expired' ? 'selected' : '' }}>Expired / unpaid</option>
+      </select>
+
       <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search me-1"></i>Filter</button>
 
-      @if($search || $category)
+      @if($search || $category || request('standing'))
         <a href="{{ route('admin.membershiplist.index') }}" class="btn btn-sm btn-outline-secondary">
           <i class="bi bi-x"></i> Clear
         </a>

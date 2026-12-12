@@ -12,6 +12,11 @@ use App\Http\Controllers\Admin\CommitteeController;
 use App\Http\Controllers\Admin\SlideController;
 use App\Http\Controllers\Admin\MembershipListController;
 use App\Http\Controllers\MembershipController;
+use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\RsvpController;
+use App\Http\Controllers\Admin\MembershipDocumentController;
+use App\Http\Controllers\Admin\BroadcastController;
+use App\Http\Controllers\Admin\MeetingController;
 use App\Models\Event;
 use App\Models\TeamMember;
 use App\Models\Committee;
@@ -71,6 +76,18 @@ Route::post('/membership', [MembershipController::class, 'store'])
     ->middleware('throttle:membership-submit')
     ->name('membership.store');
 
+// Membership verification (QR on cards/letters, or number + surname lookup)
+Route::get('/verify', [VerificationController::class, 'form'])->name('verify.form');
+Route::post('/verify', [VerificationController::class, 'lookup'])->middleware('throttle:public-lookup')->name('verify.lookup');
+Route::get('/verify/{token}', [VerificationController::class, 'show'])->middleware('throttle:public-lookup')
+    ->where('token', '[A-Za-z0-9]{20,40}')->name('verify.show');
+
+// Meeting RSVP (link from invitation email)
+Route::get('/rsvp/{token}', [RsvpController::class, 'show'])->middleware('throttle:public-lookup')
+    ->where('token', '[A-Za-z0-9]{20,40}')->name('rsvp.show');
+Route::post('/rsvp/{token}', [RsvpController::class, 'update'])->middleware('throttle:public-lookup')
+    ->where('token', '[A-Za-z0-9]{20,40}')->name('rsvp.update');
+
 // ── Admin Auth ────────────────────────────────────────────────────────────────
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
@@ -102,6 +119,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('committees/{committee}/members/{member}',     [CommitteeController::class, 'memberDestroy'])->name('committees.members.destroy');
 
         Route::get('membershiplist', [MembershipListController::class, 'index'])->name('membershiplist.index');
+        Route::get('membershiplist/pdf', [MembershipDocumentController::class, 'listPdf'])->name('membershiplist.pdf');
+        Route::get('members/{member}/card', [MembershipDocumentController::class, 'card'])->name('members.card');
+        Route::get('members/{member}/letter', [MembershipDocumentController::class, 'letter'])->name('members.letter');
+        Route::post('members/{member}/send-documents', [MembershipDocumentController::class, 'send'])->name('members.send-documents');
+
+        // Broadcasts
+        Route::get('broadcasts', [BroadcastController::class, 'index'])->name('broadcasts.index');
+        Route::get('broadcasts/create', [BroadcastController::class, 'create'])->name('broadcasts.create');
+        Route::post('broadcasts', [BroadcastController::class, 'store'])->name('broadcasts.store');
+        Route::get('broadcasts/{broadcast}', [BroadcastController::class, 'show'])->name('broadcasts.show');
+
+        // Meetings / AGM: invitations, RSVPs, check-in, badges
+        Route::resource('meetings', MeetingController::class);
+        Route::post('meetings/{meeting}/invite', [MeetingController::class, 'invite'])->name('meetings.invite');
+        Route::get('meetings/{meeting}/desk', [MeetingController::class, 'desk'])->name('meetings.desk');
+        Route::post('meetings/{meeting}/scan', [MeetingController::class, 'scan'])->name('meetings.scan');
+        Route::get('meetings/{meeting}/badges', [MeetingController::class, 'badges'])->name('meetings.badges');
+        Route::get('meetings/{meeting}/attendance', [MeetingController::class, 'attendance'])->name('meetings.attendance');
+        Route::post('meetings/{meeting}/invitations/{invitation}/resend', [MeetingController::class, 'resend'])->name('meetings.resend');
+        Route::post('meetings/{meeting}/invitations/{invitation}/rsvp', [MeetingController::class, 'setRsvp'])->name('meetings.rsvp');
+        Route::post('meetings/{meeting}/invitations/{invitation}/checkin', [MeetingController::class, 'toggleCheckIn'])->name('meetings.checkin');
 
         Route::get('members', [MemberController::class, 'index'])->name('members.index');
         Route::get('members/export', [MemberController::class, 'export'])->name('members.export');
