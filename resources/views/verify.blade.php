@@ -56,7 +56,7 @@
               <div class="col-md-6">
                 <label for="membership_number" class="form-label">Membership number</label>
                 <input id="membership_number" name="membership_number" class="form-control @error('membership_number') is-invalid @enderror"
-                       placeholder="HIAB2600001" value="{{ old('membership_number', request('membership_number')) }}" required>
+                       placeholder="HIA-2026/001" value="{{ old('membership_number', request('membership_number')) }}" required>
                 @error('membership_number')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
               <div class="col-md-6">

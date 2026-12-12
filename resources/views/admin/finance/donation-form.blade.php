@@ -24,7 +24,7 @@
     <div class="col-md-4"><label class="form-label">Phone</label>
       <input name="donor_phone" value="{{ old('donor_phone', $donation->donor_phone) }}" class="form-control"></div>
     <div class="col-md-4"><label class="form-label">Membership number <small class="text-muted">(if a member)</small></label>
-      <input name="membership_number" value="{{ old('membership_number', $donation->member?->membership_number) }}" class="form-control" placeholder="HIAB2600001"></div>
+      <input name="membership_number" value="{{ old('membership_number', $donation->member?->membership_number) }}" class="form-control" placeholder="HIA-2026/001"></div>
     <div class="col-md-3"><label class="form-label">Amount ({{ $donation->currency ?? \App\Models\Member::feeCurrency() }}) *</label>
       <input type="number" step="0.01" min="0.01" name="amount" value="{{ old('amount', $donation->amount) }}" class="form-control" required></div>
     <div class="col-md-3"><label class="form-label">Received on *</label>

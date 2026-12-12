@@ -32,7 +32,7 @@ class DataProtectionTest extends TestCase
         $m = Member::create([
             'name' => 'Neo', 'surname' => 'Kgosi', 'email' => 'neo@example.com', 'category' => 'Professional',
             'identification_number' => '123456789', 'phone' => '+267 71234567', 'residential_address' => 'Plot 1',
-            'status' => 'approved', 'membership_number' => 'HIAB2600001', 'payment_proof' => $appProof,
+            'status' => 'approved', 'membership_number' => 'HIA-2026/001', 'payment_proof' => $appProof,
             'membership_expires_at' => now()->addYear(),
         ]);
         $m->payments()->create(['amount' => 500, 'currency' => 'BWP', 'paid_on' => now(), 'status' => 'verified', 'payment_proof' => $appProof, 'receipt_number' => 'RCT-2026-00001', 'reference' => 'NEO 7123']);
@@ -47,7 +47,7 @@ class DataProtectionTest extends TestCase
         $m = $this->memberWithFiles();
 
         $res = $this->actingAs($this->admin)->get(route('admin.members.export-data', $m));
-        $res->assertOk()->assertDownload('hiaswana-data-hiab2600001.zip');
+        $res->assertOk()->assertDownload('hiaswana-data-HIA-2026-001.zip');
 
         $zip = new ZipArchive();
         $this->assertTrue($zip->open($res->baseResponse->getFile()->getPathname()));

@@ -48,7 +48,7 @@ class GovernanceAndVotingTest extends TestCase
         $this->n++;
         $m = Member::create(array_merge([
             'name' => "Member{$this->n}", 'surname' => 'Test', 'email' => "m{$this->n}@example.com", 'category' => 'Professional',
-            'status' => 'approved', 'membership_number' => sprintf('HIAB26%05d', $this->n), 'membership_expires_at' => '2027-01-01',
+            'status' => 'approved', 'membership_number' => sprintf('HIA-2026/%03d', $this->n), 'membership_expires_at' => '2027-01-01',
         ], $attrs));
         if ($invite) {
             MeetingInvitation::create(['meeting_id' => $this->meeting->id, 'member_id' => $m->id]);

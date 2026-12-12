@@ -219,37 +219,55 @@ class Member extends Model
         $this->update(['payment_status' => $status]);
     }
 
-    /** Prefix for membership numbers: HIAB + 2-digit year + 5-digit count, e.g. HIAB2600001. */
-    public const NUMBER_PREFIX = 'HIAB';
+    /** Membership numbers follow the association standard HIA-YYYY/NNN, e.g. HIA-2026/001. */
+    public const NUMBER_PREFIX = 'HIA';
+
+    public static function formatNumber(int $year, int $sequence): string
+    {
+        return sprintf('%s-%04d/%03d', self::NUMBER_PREFIX, $year, $sequence);
+    }
 
     public static function generateMembershipNumber(): string
     {
-        $prefix = self::NUMBER_PREFIX . now()->format('y');
+        $year = (int) now()->format('Y');
+        $prefix = self::NUMBER_PREFIX . "-{$year}/";
 
         // Use the highest existing number rather than a count, so deleting a
         // member can't cause the next number to repeat an existing one.
         $highest = static::where('membership_number', 'like', $prefix . '%')
                          ->pluck('membership_number')
-                         ->filter(fn ($n) => preg_match('/^' . $prefix . '\d{5}$/', $n))
-                         ->map(fn ($n) => (int) substr($n, strlen($prefix)))
+                         ->map(fn ($n) => preg_match('#^HIA-\d{4}/(\d+)$#', $n, $m) ? (int) $m[1] : 0)
                          ->max() ?? 0;
 
-        return $prefix . str_pad($highest + 1, 5, '0', STR_PAD_LEFT);
+        return self::formatNumber($year, $highest + 1);
     }
 
     /**
-     * Normalise a typed or scanned membership number: upper-case, no spaces or
-     * dashes. Numbers in the old HIAS-2026-0001 style (printed on documents
-     * issued before the change) are converted to the current HIAB2600001 style.
+     * Normalise a typed or scanned membership number to HIA-YYYY/NNN. Accepts
+     * any case, spaces, dashes or slashes (hia 2026 1, HIA2026001, HIA-2026-001)
+     * and the older styles printed on earlier documents: HIAB2600001 and
+     * HIAS-2026-0001.
      */
     public static function normalizeNumber(string $input): string
     {
-        $n = strtoupper(preg_replace('/[\s\-]+/', '', $input));
+        $n = strtoupper(preg_replace('#[\s\-/_.]+#', '', $input));
 
-        if (preg_match('/^HIAS\d{2}(\d{2})(\d{1,5})$/', $n, $m)) {
-            return self::NUMBER_PREFIX . $m[1] . str_pad($m[2], 5, '0', STR_PAD_LEFT);
+        if (preg_match('/^HIA(\d{4})(\d{1,6})$/', $n, $m)) {
+            return self::formatNumber((int) $m[1], (int) $m[2]);
+        }
+        if (preg_match('/^HIAB(\d{2})(\d{5})$/', $n, $m)) {
+            return self::formatNumber(2000 + (int) $m[1], (int) $m[2]);
+        }
+        if (preg_match('/^HIAS(\d{4})(\d{1,5})$/', $n, $m)) {
+            return self::formatNumber((int) $m[1], (int) $m[2]);
         }
 
         return $n;
+    }
+
+    /** The number with "/" replaced, for use in file names: HIA-2026-001. */
+    public function fileSafeNumber(): string
+    {
+        return str_replace('/', '-', (string) ($this->membership_number ?: 'member-' . $this->id));
     }
 }

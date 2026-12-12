@@ -239,7 +239,7 @@ class MemberController extends Controller
     /** Everything held on one member, for an access request (privacy notice). */
     public function exportData(Member $member)
     {
-        $name = 'hiaswana-data-' . Str::slug($member->membership_number ?: $member->full_name ?: 'member-' . $member->id) . '.zip';
+        $name = 'hiaswana-data-' . ($member->membership_number ? $member->fileSafeNumber() : Str::slug($member->full_name ?: 'member-' . $member->id)) . '.zip';
         return response()->download(\App\Support\MemberData::export($member), $name, ['Content-Type' => 'application/zip'])->deleteFileAfterSend();
     }
 

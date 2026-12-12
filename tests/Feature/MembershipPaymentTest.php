@@ -224,25 +224,35 @@ class MembershipPaymentTest extends TestCase
 
     public function test_membership_numbers_do_not_repeat_after_deletion(): void
     {
-        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIAB2600001', 'approved_at' => now()]);
-        $this->member(['email' => 'b@example.com', 'membership_number' => 'HIAB2600003', 'approved_at' => now()]);
+        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIA-2026/001', 'approved_at' => now()]);
+        $this->member(['email' => 'b@example.com', 'membership_number' => 'HIA-2026/003', 'approved_at' => now()]);
 
-        $this->assertSame('HIAB2600004', Member::generateMembershipNumber());
+        $this->assertSame('HIA-2026/004', Member::generateMembershipNumber());
     }
 
     public function test_membership_numbers_use_new_format_and_restart_each_year(): void
     {
-        $this->assertSame('HIAB2600001', Member::generateMembershipNumber());
+        $this->assertSame('HIA-2026/001', Member::generateMembershipNumber());
 
-        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIAB2600042']);
+        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIA-2026/042']);
+        $this->assertSame('HIA-2026/043', Member::generateMembershipNumber());
         Carbon::setTestNow('2027-01-02');
-        $this->assertSame('HIAB2700001', Member::generateMembershipNumber());
+        $this->assertSame('HIA-2027/001', Member::generateMembershipNumber());
+
+        // Past 999 the count simply grows.
+        Carbon::setTestNow('2026-06-01');
+        $this->member(['email' => 'b@example.com', 'membership_number' => 'HIA-2026/999']);
+        $this->assertSame('HIA-2026/1000', Member::generateMembershipNumber());
     }
 
     public function test_old_style_numbers_are_normalised(): void
     {
-        $this->assertSame('HIAB2600001', Member::normalizeNumber('HIAS-2026-0001'));
-        $this->assertSame('HIAB2600123', Member::normalizeNumber(' hias-2026-0123 '));
-        $this->assertSame('HIAB2600007', Member::normalizeNumber('hiab 26 00007'));
+        $this->assertSame('HIA-2026/001', Member::normalizeNumber('HIAS-2026-0001'));
+        $this->assertSame('HIA-2026/123', Member::normalizeNumber(' hias-2026-0123 '));
+        $this->assertSame('HIA-2026/007', Member::normalizeNumber('hiab 26 00007'));
+        $this->assertSame('HIA-2026/007', Member::normalizeNumber('HIAB2600007'));
+        $this->assertSame('HIA-2026/001', Member::normalizeNumber('hia-2026/001'));
+        $this->assertSame('HIA-2026/001', Member::normalizeNumber('HIA 2026 1'));
+        $this->assertSame('HIA-2026/015', Member::normalizeNumber('HIA2026015'));
     }
 }

@@ -106,7 +106,7 @@ class NotificationsAndFinanceTest extends TestCase
         Mail::assertSent(NoticeMail::class, function ($mail) use ($m) {
             return $mail->kind === 'approved' && $mail->hasTo('neo@example.com')
                 && count($mail->attachments()) === 2
-                && array_key_exists("HIASWANA-card-{$m->membership_number}.pdf", $mail->pdfs);
+                && array_key_exists("HIASWANA-card-{$m->fileSafeNumber()}.pdf", $mail->pdfs);
         });
     }
 

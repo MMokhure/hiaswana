@@ -104,7 +104,7 @@ class MembershipDocumentController extends Controller
 
     private function filename(Member $member, string $doc): string
     {
-        return 'hiaswana-' . $doc . '-' . $member->membership_number . '.pdf';
+        return 'hiaswana-' . $doc . '-' . $member->fileSafeNumber() . '.pdf';
     }
 
     private function ensureApproved(Member $member): void

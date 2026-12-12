@@ -52,7 +52,7 @@
               </div>
               <div class="col-md-6 membership-only">
                 <label class="form-label" for="membership_number">Membership number <small class="text-muted">(if you have one)</small></label>
-                <input id="membership_number" name="membership_number" value="{{ old('membership_number') }}" class="form-control" placeholder="HIAB2600001">
+                <input id="membership_number" name="membership_number" value="{{ old('membership_number') }}" class="form-control" placeholder="HIA-2026/001">
               </div>
 
               <div class="col-md-6 donation-only">

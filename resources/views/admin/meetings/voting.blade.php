@@ -113,7 +113,7 @@
             <div class="col-5"><input type="number" name="max_proxies" min="1" max="50" class="form-control form-control-sm" value="{{ $meeting->max_proxies }}" title="Maximum proxies per holder"></div>
             <div class="col-7"><button class="btn btn-sm btn-outline-primary w-100">Record proxy</button></div>
           </div>
-          <div class="form-text">Enter membership numbers, e.g. HIAB2600001.</div>
+          <div class="form-text">Enter membership numbers, e.g. HIA-2026/001.</div>
         </form>
         @forelse($proxies as $p)
           <div class="d-flex align-items-center border-top py-2 small">

@@ -94,8 +94,8 @@ class Notifier
             ]),
             button: ['Verify my membership', $member->verificationUrl()],
             pdfs: [
-                "HIASWANA-card-{$no}.pdf"         => fn () => MembershipDocumentController::cardPdf($member)->output(),
-                "HIASWANA-confirmation-{$no}.pdf" => fn () => MembershipDocumentController::letterPdf($member)->output(),
+                "HIASWANA-card-{$member->fileSafeNumber()}.pdf"         => fn () => MembershipDocumentController::cardPdf($member)->output(),
+                "HIASWANA-confirmation-{$member->fileSafeNumber()}.pdf" => fn () => MembershipDocumentController::letterPdf($member)->output(),
             ],
             kind: 'approved',
         ));

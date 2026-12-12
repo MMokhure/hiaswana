@@ -92,7 +92,7 @@ class OnlinePaymentTest extends TestCase
     {
         return Member::create(array_merge([
             'name' => 'Neo', 'surname' => 'Kgosi', 'email' => 'neo@example.com', 'category' => 'Professional',
-            'status' => 'approved', 'approved_at' => now(), 'membership_number' => 'HIAB2600001',
+            'status' => 'approved', 'approved_at' => now(), 'membership_number' => 'HIA-2026/001',
         ], $attrs));
     }
 
@@ -218,7 +218,7 @@ class OnlinePaymentTest extends TestCase
     public function test_unmatched_payment_is_flagged_for_admins(): void
     {
         $this->fakeGateway('1');
-        $online = $this->start(['purpose' => 'membership', 'category' => 'Professional', 'membership_number' => 'HIAB2699999']);
+        $online = $this->start(['purpose' => 'membership', 'category' => 'Professional', 'membership_number' => 'HIA-2026/999']);
         $this->returnFromGateway($online);
 
         $this->assertSame('paid', $online->fresh()->status);

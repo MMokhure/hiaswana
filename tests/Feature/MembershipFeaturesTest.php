@@ -40,7 +40,7 @@ class MembershipFeaturesTest extends TestCase
         $n++;
         return Member::create(array_merge([
             'name' => "Neo{$n}", 'surname' => 'Kgosi', 'email' => "m{$n}@example.com", 'category' => 'Professional',
-            'status' => 'approved', 'membership_number' => sprintf('HIAB26%05d', $n), 'approved_at' => now(),
+            'status' => 'approved', 'membership_number' => sprintf('HIA-2026/%03d', $n), 'approved_at' => now(),
             'membership_started_at' => '2026-01-01', 'membership_expires_at' => '2026-12-31',
         ], $attrs));
     }
@@ -154,11 +154,32 @@ class MembershipFeaturesTest extends TestCase
 
     public function test_lookup_accepts_old_style_number_from_earlier_documents(): void
     {
-        $m = $this->member(['membership_number' => 'HIAB2600012', 'surname' => 'Molefe']);
+        $m = $this->member(['membership_number' => 'HIA-2026/012', 'surname' => 'Molefe']);
 
-        $this->post(route('verify.lookup'), ['membership_number' => 'HIAS-2026-0012', 'surname' => 'Molefe'])
-            ->assertSee('data-verify-result="valid"', false)
-            ->assertSee('HIAB2600012');
+        foreach (['HIAS-2026-0012', 'HIAB2600012', 'hia 2026 12', 'HIA-2026-012'] as $typed) {
+            $this->post(route('verify.lookup'), ['membership_number' => $typed, 'surname' => 'Molefe'])
+                ->assertSee('data-verify-result="valid"', false)
+                ->assertSee('HIA-2026/012');
+        }
+    }
+
+    public function test_migration_converts_to_hia_standard(): void
+    {
+        $a = $this->member(['membership_number' => 'HIAB2600001']);
+        $b = $this->member(['membership_number' => 'HIAB2500137']);
+        $c = $this->member(['membership_number' => 'HIAS-2024-0009']);
+        $d = $this->member(['membership_number' => null, 'status' => 'pending']);
+
+        $migration = require database_path('migrations/2026_12_16_000100_convert_membership_numbers_to_hia_standard.php');
+        $migration->up();
+
+        $this->assertSame('HIA-2026/001', $a->refresh()->membership_number);
+        $this->assertSame('HIA-2025/137', $b->refresh()->membership_number);
+        $this->assertSame('HIA-2024/009', $c->refresh()->membership_number);
+        $this->assertNull($d->refresh()->membership_number);
+
+        $migration->down();
+        $this->assertSame('HIAB2600001', $a->refresh()->membership_number);
     }
 
     public function test_migration_converts_old_numbers(): void
@@ -323,7 +344,7 @@ class MembershipFeaturesTest extends TestCase
     public function test_desk_accepts_old_style_number(): void
     {
         $meeting = $this->meeting();
-        $m = $this->member(['membership_number' => 'HIAB2600031']);
+        $m = $this->member(['membership_number' => 'HIA-2026/031']);
         $meeting->invitations()->create(['member_id' => $m->id]);
 
         $this->actingAs($this->admin)->post(route('admin.meetings.scan', $meeting), ['code' => 'HIAS-2026-0031'])
@@ -404,7 +425,7 @@ class MembershipFeaturesTest extends TestCase
         $svg = \App\Support\Qr::svg('https://example.org/verify/abc');
         $this->assertStringContainsString('<svg', $svg);
 
-        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIAB2600001']);
+        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIA-2026/001']);
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.letter', [
             'member' => $m, 'logo' => null,
             'qr' => 'data:image/svg+xml;base64,' . base64_encode($svg),
@@ -414,7 +435,7 @@ class MembershipFeaturesTest extends TestCase
 
     public function test_member_without_token_gets_one_for_documents(): void
     {
-        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIAB2600001']);
+        $m = $this->member(['status' => 'approved', 'membership_number' => 'HIA-2026/001']);
         \Illuminate\Support\Facades\DB::table('members')->where('id', $m->id)->update(['verification_token' => null]);
 
         $this->actingAs($this->admin)->get(route('admin.members.letter', [$m->fresh(), 'inline' => 1]))->assertOk();

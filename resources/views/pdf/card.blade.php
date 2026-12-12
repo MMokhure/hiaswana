@@ -4,9 +4,7 @@
   $since = ($member->membership_started_at ?? $member->approved_at)?->format('m/y');
   $until = $member->membership_expires_at?->format('m/y');
   $good  = $member->isInGoodStanding();
-  // HIAB2600001 -> "HIAB 26 00001" for readability; plain value otherwise.
-  $number = preg_match('/^(HIAB)(\d{2})(\d{5})$/', (string) $member->membership_number, $p)
-      ? "{$p[1]} {$p[2]} {$p[3]}" : $member->membership_number;
+  $number = $member->membership_number;
 @endphp
 <style>
   @page { margin: 0; }

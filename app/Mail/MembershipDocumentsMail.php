@@ -25,7 +25,7 @@ class MembershipDocumentsMail extends Mailable
 
     public function attachments(): array
     {
-        $no = $this->member->membership_number;
+        $no = $this->member->fileSafeNumber();
 
         return [
             Attachment::fromData(fn () => MembershipDocumentController::cardPdf($this->member)->output(), "HIASWANA-card-{$no}.pdf")
