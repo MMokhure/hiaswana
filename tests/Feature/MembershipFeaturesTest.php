@@ -40,7 +40,7 @@ class MembershipFeaturesTest extends TestCase
         $n++;
         return Member::create(array_merge([
             'name' => "Neo{$n}", 'surname' => 'Kgosi', 'email' => "m{$n}@example.com", 'category' => 'Professional',
-            'status' => 'approved', 'membership_number' => sprintf('HIAS-2026-%04d', $n), 'approved_at' => now(),
+            'status' => 'approved', 'membership_number' => sprintf('HIAB26%05d', $n), 'approved_at' => now(),
             'membership_started_at' => '2026-01-01', 'membership_expires_at' => '2026-12-31',
         ], $attrs));
     }
@@ -150,6 +150,32 @@ class MembershipFeaturesTest extends TestCase
         $this->post(route('verify.lookup'), ['membership_number' => $m->membership_number, 'surname' => 'Wrong'])
             ->assertSee('data-verify-result="not-found"', false)
             ->assertDontSee($m->name);
+    }
+
+    public function test_lookup_accepts_old_style_number_from_earlier_documents(): void
+    {
+        $m = $this->member(['membership_number' => 'HIAB2600012', 'surname' => 'Molefe']);
+
+        $this->post(route('verify.lookup'), ['membership_number' => 'HIAS-2026-0012', 'surname' => 'Molefe'])
+            ->assertSee('data-verify-result="valid"', false)
+            ->assertSee('HIAB2600012');
+    }
+
+    public function test_migration_converts_old_numbers(): void
+    {
+        $a = $this->member(['membership_number' => 'HIAS-2026-0001']);
+        $b = $this->member(['membership_number' => 'HIAS-2025-0137']);
+        $c = $this->member(['membership_number' => null, 'status' => 'pending']);
+
+        $migration = require database_path('migrations/2026_12_13_000100_convert_membership_numbers_to_hiab_format.php');
+        $migration->up();
+
+        $this->assertSame('HIAB2600001', $a->refresh()->membership_number);
+        $this->assertSame('HIAB2500137', $b->refresh()->membership_number);
+        $this->assertNull($c->refresh()->membership_number);
+
+        $migration->down();
+        $this->assertSame('HIAS-2026-0001', $a->refresh()->membership_number);
     }
 
     public function test_unknown_or_unapproved_token_not_found(): void
@@ -292,6 +318,16 @@ class MembershipFeaturesTest extends TestCase
 
         $this->actingAs($this->admin)->post(route('admin.meetings.scan', $meeting), ['code' => $ia->rsvpUrl()])
             ->assertSessionHas('scan.result', 'warning');
+    }
+
+    public function test_desk_accepts_old_style_number(): void
+    {
+        $meeting = $this->meeting();
+        $m = $this->member(['membership_number' => 'HIAB2600031']);
+        $meeting->invitations()->create(['member_id' => $m->id]);
+
+        $this->actingAs($this->admin)->post(route('admin.meetings.scan', $meeting), ['code' => 'HIAS-2026-0031'])
+            ->assertSessionHas('scan.result', 'success');
     }
 
     public function test_desk_rejects_uninvited_member_and_other_meetings_pass(): void

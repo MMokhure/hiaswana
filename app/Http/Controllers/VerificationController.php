@@ -21,7 +21,7 @@ class VerificationController extends Controller
         ]);
 
         $member = Member::approved()
-            ->where('membership_number', strtoupper(trim($data['membership_number'])))
+            ->where('membership_number', Member::normalizeNumber($data['membership_number']))
             ->get()
             ->first(fn (Member $m) => mb_strtolower(trim((string) $m->surname)) === mb_strtolower(trim($data['surname']))
                                    || mb_strtolower(trim($m->name)) === mb_strtolower(trim($data['surname'])));

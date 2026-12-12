@@ -34,7 +34,7 @@ class BroadcastController extends Controller
         // "Send test" goes only to the signed-in admin and isn't logged.
         if ($request->input('action') === 'test') {
             $sample = Member::audience($data['audience'])->first() ?? new Member([
-                'name' => 'Sample', 'surname' => 'Member', 'membership_number' => 'HIAS-0000-0000',
+                'name' => 'Sample', 'surname' => 'Member', 'membership_number' => 'HIAB0000000',
             ]);
             Mail::to($request->user()->email)->send(new BroadcastMail($data['subject'], $data['body'], $sample));
 

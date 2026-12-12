@@ -199,18 +199,37 @@ class Member extends Model
         $this->update(['payment_status' => $status]);
     }
 
+    /** Prefix for membership numbers: HIAB + 2-digit year + 5-digit count, e.g. HIAB2600001. */
+    public const NUMBER_PREFIX = 'HIAB';
+
     public static function generateMembershipNumber(): string
     {
-        $prefix = 'HIAS-' . now()->year . '-';
+        $prefix = self::NUMBER_PREFIX . now()->format('y');
 
         // Use the highest existing number rather than a count, so deleting a
         // member can't cause the next number to repeat an existing one.
         $highest = static::where('membership_number', 'like', $prefix . '%')
                          ->pluck('membership_number')
+                         ->filter(fn ($n) => preg_match('/^' . $prefix . '\d{5}$/', $n))
                          ->map(fn ($n) => (int) substr($n, strlen($prefix)))
                          ->max() ?? 0;
 
-        return $prefix . str_pad($highest + 1, 4, '0', STR_PAD_LEFT);
+        return $prefix . str_pad($highest + 1, 5, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * Normalise a typed or scanned membership number: upper-case, no spaces or
+     * dashes. Numbers in the old HIAS-2026-0001 style (printed on documents
+     * issued before the change) are converted to the current HIAB2600001 style.
+     */
+    public static function normalizeNumber(string $input): string
+    {
+        $n = strtoupper(preg_replace('/[\s\-]+/', '', $input));
+
+        if (preg_match('/^HIAS\d{2}(\d{2})(\d{1,5})$/', $n, $m)) {
+            return self::NUMBER_PREFIX . $m[1] . str_pad($m[2], 5, '0', STR_PAD_LEFT);
+        }
+
+        return $n;
     }
 }
-

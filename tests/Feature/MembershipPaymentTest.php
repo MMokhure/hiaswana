@@ -224,9 +224,25 @@ class MembershipPaymentTest extends TestCase
 
     public function test_membership_numbers_do_not_repeat_after_deletion(): void
     {
-        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIAS-2026-0001', 'approved_at' => now()]);
-        $this->member(['email' => 'b@example.com', 'membership_number' => 'HIAS-2026-0003', 'approved_at' => now()]);
+        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIAB2600001', 'approved_at' => now()]);
+        $this->member(['email' => 'b@example.com', 'membership_number' => 'HIAB2600003', 'approved_at' => now()]);
 
-        $this->assertSame('HIAS-2026-0004', Member::generateMembershipNumber());
+        $this->assertSame('HIAB2600004', Member::generateMembershipNumber());
+    }
+
+    public function test_membership_numbers_use_new_format_and_restart_each_year(): void
+    {
+        $this->assertSame('HIAB2600001', Member::generateMembershipNumber());
+
+        $this->member(['email' => 'a@example.com', 'membership_number' => 'HIAB2600042']);
+        Carbon::setTestNow('2027-01-02');
+        $this->assertSame('HIAB2700001', Member::generateMembershipNumber());
+    }
+
+    public function test_old_style_numbers_are_normalised(): void
+    {
+        $this->assertSame('HIAB2600001', Member::normalizeNumber('HIAS-2026-0001'));
+        $this->assertSame('HIAB2600123', Member::normalizeNumber(' hias-2026-0123 '));
+        $this->assertSame('HIAB2600007', Member::normalizeNumber('hiab 26 00007'));
     }
 }

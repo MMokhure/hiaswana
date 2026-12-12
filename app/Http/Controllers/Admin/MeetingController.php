@@ -169,10 +169,10 @@ class MeetingController extends Controller
         $invitations = $meeting->invitations()->with('member');
         $invitation = (clone $invitations)->where('token', $code)->first()
             ?? (strlen($code) === 8 ? (clone $invitations)->whereRaw('upper(substr(token, 1, 8)) = ?', [strtoupper($code)])->first() : null)
-            ?? (clone $invitations)->whereHas('member', fn ($q) => $q->where('membership_number', strtoupper($code)))->first();
+            ?? (clone $invitations)->whereHas('member', fn ($q) => $q->where('membership_number', Member::normalizeNumber($code)))->first();
 
         if (! $invitation) {
-            $member = Member::where('membership_number', strtoupper($code))->first();
+            $member = Member::where('membership_number', Member::normalizeNumber($code))->first();
             return back()->with('scan', [
                 'result'  => 'error',
                 'message' => $member
