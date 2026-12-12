@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\CommitteeController;
 use App\Http\Controllers\Admin\SlideController;
 use App\Http\Controllers\Admin\MembershipListController;
 use App\Http\Controllers\MembershipController;
+use App\Http\Controllers\OnlinePaymentController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\Admin\MembershipDocumentController;
@@ -79,6 +80,16 @@ Route::post('/membership', [MembershipController::class, 'store'])
     ->name('membership.store');
 
 // Membership verification (QR on cards/letters, or number + surname lookup)
+// Online payments (PayGate PayWeb3)
+Route::get('/pay', [OnlinePaymentController::class, 'form'])->name('pay.form');
+Route::post('/pay', [OnlinePaymentController::class, 'start'])->middleware('throttle:10,1')->name('pay.start');
+Route::match(['get', 'post'], '/pay/return', [OnlinePaymentController::class, 'return'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('pay.return');
+Route::post('/pay/notify', [OnlinePaymentController::class, 'notify'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('pay.notify');
+Route::get('/pay/result/{reference}', [OnlinePaymentController::class, 'result'])
+    ->middleware('throttle:public-lookup')->where('reference', 'HIAS-[A-Z0-9]{12}')->name('pay.result');
+
 Route::get('/verify', [VerificationController::class, 'form'])->name('verify.form');
 Route::post('/verify', [VerificationController::class, 'lookup'])->middleware('throttle:public-lookup')->name('verify.lookup');
 Route::get('/verify/{token}', [VerificationController::class, 'show'])->middleware('throttle:public-lookup')

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Mail\NoticeMail;
 use App\Models\Donation;
 use App\Models\Member;
 use App\Models\MembershipPayment;
@@ -82,14 +81,7 @@ class DonationController extends Controller
 
     private function sendReceipt(Donation $donation): bool
     {
-        return Notifier::send($donation->donor_email, new NoticeMail(
-            subjectLine: "Thank you for your donation (receipt {$donation->receipt_number})",
-            greeting: "Dear {$donation->donor_name},",
-            paragraphs: ['Thank you for your generous donation to the Health Informatics Association of Botswana. Your receipt is attached.'],
-            facts: array_filter(['Receipt number' => $donation->receipt_number, 'Amount' => $donation->currency . ' ' . number_format($donation->amount, 2), 'Purpose' => $donation->purpose]),
-            pdfs: ["HIASWANA-receipt-{$donation->receipt_number}.pdf" => fn () => Receipts::pdf($donation)->output()],
-            kind: 'donation_receipt',
-        ));
+        return Notifier::donationReceipt($donation, force: true);
     }
 
     private function validated(Request $request): array

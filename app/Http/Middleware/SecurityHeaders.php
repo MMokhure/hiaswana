@@ -16,7 +16,7 @@ class SecurityHeaders
         $csp = implode('; ', [
             "default-src 'self'",
             "base-uri 'self'",
-            "form-action 'self'",
+            "form-action 'self'" . ($request->attributes->get('csp_form_action') ? ' ' . $request->attributes->get('csp_form_action') : ''),
             "frame-ancestors 'none'",
             "object-src 'none'",
             "script-src 'self' 'unsafe-inline' https:",

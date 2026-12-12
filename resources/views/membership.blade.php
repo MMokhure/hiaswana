@@ -287,7 +287,7 @@
                 </div>
 
                 <div class="col-12">
-                  <div class="payment-info-box">
+                  <div class="payment-info-box" id="payment">
                     <div class="payment-info-header">
                       <i class="bi bi-credit-card"></i>
                       <strong>Membership Fee Payment</strong>
@@ -296,7 +296,14 @@
                       {{ setting('page_membership_payment_info','After submitting this form, HIASWANA will email you payment details (bank transfer / mobile money) and confirm your membership once payment is received.') }}
                     </p>
 
-                    @if(setting('payment_gateway_enabled', '1') === '1' && setting('payment_gateway_link'))
+                    @if(\App\Support\PayGate::enabled())
+                    <div class="payment-online-section mt-3">
+                      <a href="{{ route('pay.form') }}" class="btn btn-primary" style="background:#264A9D;border-color:#264A9D;">
+                        <i class="bi bi-credit-card"></i> Pay Online Now by Card
+                      </a>
+                      <p class="form-text mt-2 mb-0">Submit your application first, then pay online using the same email address. Your payment is recorded automatically.</p>
+                    </div>
+                    @elseif(setting('payment_gateway_enabled', '1') === '1' && setting('payment_gateway_link'))
                     <div class="payment-online-section mt-3">
                       <a href="#" class="btn btn-primary" style="background:#264A9D;border-color:#264A9D;" data-bs-toggle="modal" data-bs-target="#paymentGatewayModal">
                         <i class="bi bi-credit-card"></i> Pay Online Now via {{ setting('payment_gateway_name', 'Payment Gateway') }}

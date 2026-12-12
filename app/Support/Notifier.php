@@ -140,6 +140,26 @@ class Notifier
         ));
     }
 
+    public static function donationReceipt(\App\Models\Donation $donation, bool $force = false): bool
+    {
+        if ((! $force && ! self::enabled('email_payment_receipt')) || ! $donation->donor_email) {
+            return false;
+        }
+
+        return self::send($donation->donor_email, new NoticeMail(
+            subjectLine: "Thank you for your donation (receipt {$donation->receipt_number})",
+            greeting: "Dear {$donation->donor_name},",
+            paragraphs: ['Thank you for your generous donation to the Health Informatics Association of Botswana. Your receipt is attached.'],
+            facts: array_filter([
+                'Receipt number' => $donation->receipt_number,
+                'Amount'         => $donation->currency . ' ' . number_format($donation->amount, 2),
+                'Purpose'        => $donation->purpose,
+            ]),
+            pdfs: ["HIASWANA-receipt-{$donation->receipt_number}.pdf" => fn () => Receipts::pdf($donation)->output()],
+            kind: 'donation_receipt',
+        ));
+    }
+
     // ── Admins ──────────────────────────────────────────────────────────────
 
     public static function adminNewApplication(Member $member): void
