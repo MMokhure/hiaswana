@@ -13,11 +13,14 @@ class SecurityHeaders
         /** @var Response $response */
         $response = $next($request);
 
+        // A page may opt in to being framed by the site itself (e.g. the letter preview).
+        $sameOriginFrame = (bool) $request->attributes->get('allow_same_origin_frame');
+
         $csp = implode('; ', [
             "default-src 'self'",
             "base-uri 'self'",
             "form-action 'self'" . ($request->attributes->get('csp_form_action') ? ' ' . $request->attributes->get('csp_form_action') : ''),
-            "frame-ancestors 'none'",
+            $sameOriginFrame ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
             "object-src 'none'",
             "script-src 'self' 'unsafe-inline' https:",
             "style-src 'self' 'unsafe-inline' https:",
@@ -29,7 +32,7 @@ class SecurityHeaders
         ]);
 
         $response->headers->set('Content-Security-Policy', $csp);
-        $response->headers->set('X-Frame-Options', 'DENY');
+        $response->headers->set('X-Frame-Options', $sameOriginFrame ? 'SAMEORIGIN' : 'DENY');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');

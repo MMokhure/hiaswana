@@ -97,6 +97,9 @@ Route::post('/pay/notify', [OnlinePaymentController::class, 'notify'])
 Route::get('/pay/result/{reference}', [OnlinePaymentController::class, 'result'])
     ->middleware('throttle:public-lookup')->where('reference', 'HIAS-[A-Z0-9]{12}')->name('pay.result');
 
+Route::get('/letters/verify', [\App\Http\Controllers\LetterVerificationController::class, 'form'])->name('letters.lookup');
+Route::post('/letters/verify', [\App\Http\Controllers\LetterVerificationController::class, 'lookup'])->middleware('throttle:public-lookup')->name('letters.lookup.post');
+Route::get('/letters/verify/{token}', [\App\Http\Controllers\LetterVerificationController::class, 'show'])->middleware('throttle:public-lookup')->where('token', '[A-Za-z0-9]{32}')->name('letters.verify');
 Route::get('/verify', [VerificationController::class, 'form'])->name('verify.form');
 Route::post('/verify', [VerificationController::class, 'lookup'])->middleware('throttle:public-lookup')->name('verify.lookup');
 Route::get('/verify/{token}', [VerificationController::class, 'show'])->middleware('throttle:public-lookup')
@@ -240,6 +243,25 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('users/{user}/reset-2fa', [\App\Http\Controllers\Admin\UserController::class, 'resetTwoFactor'])->name('users.reset-2fa');
         Route::delete('users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
         Route::post('users-security', [\App\Http\Controllers\Admin\UserController::class, 'security'])->name('users.security');
+        // Letters: write on the letterhead, issue with a reference, keep a register
+        Route::get('letters', [\App\Http\Controllers\Admin\LetterController::class, 'index'])->name('letters.index');
+        Route::get('letters/create', [\App\Http\Controllers\Admin\LetterController::class, 'create'])->name('letters.create');
+        Route::post('letters', [\App\Http\Controllers\Admin\LetterController::class, 'store'])->name('letters.store');
+        Route::post('letters/preview', [\App\Http\Controllers\Admin\LetterController::class, 'preview'])->name('letters.preview');
+        Route::get('letters/templates', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'index'])->name('letters.templates.index');
+        Route::post('letters/templates', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'store'])->name('letters.templates.store');
+        Route::put('letters/templates/{template}', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'update'])->name('letters.templates.update');
+        Route::delete('letters/templates/{template}', [\App\Http\Controllers\Admin\LetterTemplateController::class, 'destroy'])->name('letters.templates.destroy');
+        Route::get('letters/{letter}', [\App\Http\Controllers\Admin\LetterController::class, 'show'])->name('letters.show');
+        Route::get('letters/{letter}/edit', [\App\Http\Controllers\Admin\LetterController::class, 'edit'])->name('letters.edit');
+        Route::put('letters/{letter}', [\App\Http\Controllers\Admin\LetterController::class, 'update'])->name('letters.update');
+        Route::delete('letters/{letter}', [\App\Http\Controllers\Admin\LetterController::class, 'destroy'])->name('letters.destroy');
+        Route::post('letters/{letter}/issue', [\App\Http\Controllers\Admin\LetterController::class, 'issue'])->name('letters.issue');
+        Route::get('letters/{letter}/pdf', [\App\Http\Controllers\Admin\LetterController::class, 'pdf'])->name('letters.pdf');
+        Route::post('letters/{letter}/email', [\App\Http\Controllers\Admin\LetterController::class, 'email'])->middleware('throttle:20,1')->name('letters.email');
+        Route::post('letters/{letter}/void', [\App\Http\Controllers\Admin\LetterController::class, 'void'])->name('letters.void');
+        Route::post('letters/{letter}/duplicate', [\App\Http\Controllers\Admin\LetterController::class, 'duplicate'])->name('letters.duplicate');
+
         // Email: compose, sent log and SMTP connection
         Route::get('email', [\App\Http\Controllers\Admin\EmailController::class, 'index'])->name('email.index');
         Route::get('email/compose', [\App\Http\Controllers\Admin\EmailController::class, 'create'])->name('email.create');

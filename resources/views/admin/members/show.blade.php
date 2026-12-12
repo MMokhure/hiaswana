@@ -279,6 +279,35 @@
 </div>
 @endif
 
+<div class="card border-0 shadow-sm mt-4" id="letters">
+  <div class="card-header bg-white fw-semibold d-flex align-items-center">
+    <i class="bi bi-file-earmark-text me-1"></i>Letters
+    <button class="btn btn-sm btn-outline-primary ms-auto" type="button" data-bs-toggle="modal" data-bs-target="#newLetterModal"><i class="bi bi-plus-lg me-1"></i>New letter</button>
+  </div>
+  @php $memberLetters = $member->letters()->with('template')->get(); @endphp
+  @if($memberLetters->isEmpty())
+    <div class="card-body small text-muted">No letters written to {{ $member->name }} yet. Good standing, recommendation and introduction letters fill in their details for you.</div>
+  @else
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light"><tr><th class="ps-3">Reference</th><th>Date</th><th>Subject</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      @foreach($memberLetters as $l)
+        <tr>
+          <td class="ps-3"><a href="{{ route('admin.letters.show', $l) }}">{{ $l->reference ?? 'Draft' }}</a></td>
+          <td class="small text-nowrap">{{ $l->letter_date->format('d M Y') }}</td>
+          <td class="small">{{ \Illuminate\Support\Str::limit($l->isDraft() ? $l->fillPlaceholders($l->subject) : $l->subject, 60) }}</td>
+          <td><span class="badge {{ $l->statusBadge() }}">{{ ucfirst($l->status) }}</span>@if($l->emailed_at) <i class="bi bi-envelope-check text-primary" title="Emailed {{ $l->emailed_at->format('d M Y') }}"></i>@endif</td>
+          <td class="text-end pe-3"><a href="{{ route('admin.letters.pdf', [$l, 'inline' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf"></i></a></td>
+        </tr>
+      @endforeach
+      </tbody>
+    </table>
+  </div>
+  @endif
+</div>
+@include('admin.letters._new-modal', ['templates' => \App\Models\LetterTemplate::active()->get(), 'forMember' => $member])
+
 <div class="card border-0 shadow-sm mt-4" style="max-width:820px" id="data-protection">
   <div class="card-header bg-white fw-semibold"><i class="bi bi-shield-lock me-1"></i>Data protection requests</div>
   <div class="card-body">

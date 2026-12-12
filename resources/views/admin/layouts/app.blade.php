@@ -191,6 +191,9 @@
     <a href="{{ route('admin.broadcasts.index') }}" class="nav-link {{ request()->routeIs('admin.broadcasts*') ? 'active' : '' }}">
       <i class="bi bi-megaphone"></i> Broadcasts
     </a>
+    <a href="{{ route('admin.letters.index') }}" class="nav-link {{ request()->routeIs('admin.letters*') ? 'active' : '' }}">
+      <i class="bi bi-file-earmark-text"></i> Letters
+    </a>
     <a href="{{ route('admin.email.index') }}" class="nav-link {{ request()->routeIs('admin.email.index','admin.email.create','admin.email.send') ? 'active' : '' }}">
       <i class="bi bi-envelope"></i> Email
     </a>

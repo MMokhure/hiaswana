@@ -80,6 +80,11 @@ class Member extends Model
     /** @var array<int,string>|null set while deleting */
     public ?array $filesToDelete = null;
 
+    public function letters()
+    {
+        return $this->hasMany(Letter::class)->latest('letter_date')->latest('id');
+    }
+
     public function getFullNameAttribute(): string
     {
         return trim($this->name . ' ' . $this->surname);
