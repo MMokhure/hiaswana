@@ -268,7 +268,7 @@ class LettersTest extends TestCase
         $this->get(route('admin.letters.index', ['template' => Letter::KIND_CONFIRMATION]))->assertOk()->assertSee('HIA/LTR/2026/001')->assertSee('Membership confirmation');
         $this->get(route('admin.members.show', $this->member))->assertSee('HIA/LTR/2026/001');
         $this->get(route('admin.letters.show', $letter))->assertOk()->assertSee('standard confirmation of membership letter');
-        $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]))->assertOk()->assertSee('CONFIRMATION OF MEMBERSHIP')->assertSee($letter->checkCode());
+        $this->get(route('admin.letters.pdf', [$letter, 'html' => 1]))->assertOk()->assertSee('Confirmation of Membership')->assertSee('lh-ribbon', false)->assertSee($letter->checkCode());
         $this->get($letter->verificationUrl())->assertSee('data-letter-result="valid"', false);
         $this->post(route('admin.letters.duplicate', $letter))->assertForbidden();
 
@@ -316,5 +316,22 @@ class LettersTest extends TestCase
         $this->assertSame('<p>one two</p>', \App\Support\RichText::clean("<p>one\u{00A0}two</p>"));
         // Letters saved before the fix still wrap.
         $this->assertStringNotContainsString("\u{00A0}", (string) Letter::formatBody("<p>a\u{00A0}b</p>"));
+    }
+
+    public function test_agm_invitation_template_and_official_letterhead(): void
+    {
+        $t = LetterTemplate::where('name', 'AGM invitation')->firstOrFail();
+        $this->assertStringContainsString('Annual General Meeting (AGM)', $t->body);
+        $this->assertSame('hiaswana@gmail.com', setting('doc_email'));
+        $this->assertStringContainsString('P O Box 423 AAD', setting('doc_org_address'));
+
+        $letter = Letter::create(['letter_date' => '2026-12-15', 'recipient_name' => 'HIASWANA MEMBER,', 'subject' => $t->subject,
+            'body' => $t->body, 'closing' => 'Yours sincerely,', 'signatory_name' => 'For and on behalf of HIASWANA Leadership.', 'letter_template_id' => $t->id]);
+        $html = $letter->screenHtml();
+        $this->assertStringContainsString('class="lh-ribbon"', $html);
+        $this->assertStringContainsString('hiaswana@gmail.com', $html);
+        $this->assertStringContainsString('15 December, 2026', $html);
+        $this->assertStringContainsString('class="subject">Invitation to the Annual General Meeting (AGM)', $html);
+        $this->assertSame('%PDF', substr($letter->pdf()->output(), 0, 4));
     }
 }

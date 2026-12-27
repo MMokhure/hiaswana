@@ -1,45 +1,35 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Confirmation of Membership</title>
 @include('pdf._styles')
+@include('pdf._letter-styles')
 <style>
-  @page { margin: 16mm 20mm 22mm 20mm; }
-  body { font-size: 10.5pt; line-height: 1.55; }
   .facts td { padding: 3px 10px 3px 0; }
   .facts td:first-child { color: #6b7280; width: 45mm; }
   .verify { margin-top: 18px; border: 1px solid #d6e4f5; background: #f5f9fd; padding: 8px 10px; }
-  .footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 7.5pt; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 4px; }
+  .footer { position: fixed; bottom: -15mm; font-family: Helvetica, Arial, sans-serif; line-height: 1.4; left: 0; right: 0; font-size: 7.5pt; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 4px; }
   .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; font-weight: bold;
                color: #b91c1c; opacity: 0.10; transform: rotate(-30deg); letter-spacing: 6px; }
 </style>
 @include('pdf._screen')
 </head><body>
 @if(isset($letter) && $letter->isVoid())<div class="watermark">VOID</div>@endif
-<table class="brand-bar" width="100%"><tr>
-  <td width="125">@if($logo)<img src="{{ $logo }}" height="50">@endif</td>
-  <td style="padding-left:8px">
-    <h2 style="font-size:13pt">{{ setting('doc_org_name', 'HIASWANA') }}</h2>
-    <div class="muted" style="font-size:8.5pt">{!! nl2br(e(setting('doc_org_address', ''))) !!}</div>
-  </td>
-  <td align="right" class="muted" style="font-size:8.5pt">
-    {{ setting('contact_email', 'info@hiaswana.co.bw') }}<br>{{ setting('contact_phone', '') }}
-  </td>
+@include('pdf._letterhead')
+
+<table width="100%" style="margin-bottom:9mm"><tr>
+  <td style="font-size:8.5pt; color:#6b7280; vertical-align:bottom">Ref: {{ isset($letter) && $letter->reference ? $letter->reference : $member->membership_number . '/CONF/' . now()->format('Y') }}</td>
+  <td align="right">{{ isset($letter) ? $letter->letter_date->format('j F, Y') : now()->format('j F, Y') }}</td>
 </tr></table>
 
-<table width="100%" style="margin-top:6px"><tr>
-  <td>{{ isset($letter) ? $letter->letter_date->format('d F Y') : now()->format('d F Y') }}</td>
-  <td align="right">Ref: <strong>{{ isset($letter) && $letter->reference ? $letter->reference : $member->membership_number . '/CONF/' . now()->format('Y') }}</strong></td>
-</tr></table>
-
-<p>
-  {{ $member->full_name }}<br>
-  @if($member->organization){{ $member->organization }}<br>@endif
-  @if($member->postal_address){!! nl2br(e($member->postal_address)) !!}@elseif($member->residential_address){!! nl2br(e($member->residential_address)) !!}@endif
-</p>
+<div class="recipient">
+  {{ $member->full_name }}
+  <div class="addr">@if($member->organization){{ $member->organization }}<br>@endif
+  @if($member->postal_address){!! nl2br(e($member->postal_address)) !!}@elseif($member->residential_address){!! nl2br(e($member->residential_address)) !!}@endif</div>
+</div>
 
 <p>Dear {{ $member->name }},</p>
-<h3 style="margin:10px 0">CONFIRMATION OF MEMBERSHIP</h3>
+<div class="subject">Confirmation of Membership</div>
 
-<p>{{ setting('doc_letter_body', 'We are pleased to confirm that you are a registered member of the Health Informatics Association of Botswana.') }}</p>
+<p style="text-align:justify">{{ setting('doc_letter_body', 'We are pleased to confirm that you are a registered member of the Health Informatics Association of Botswana.') }}</p>
 
 <table class="facts">
   <tr><td>Membership number</td><td><strong>{{ $member->membership_number }}</strong></td></tr>
