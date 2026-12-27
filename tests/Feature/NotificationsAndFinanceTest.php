@@ -71,7 +71,7 @@ class NotificationsAndFinanceTest extends TestCase
         $this->post('/membership', [
             'name' => 'Neo', 'surname' => 'Kgosi', 'identification_number' => '123456789', 'nationality' => 'Motswana',
             'residential_address' => 'Plot 1', 'email' => 'neo@example.com', 'phone' => '+267 71234567',
-            'category' => 'Professional', 'consent_privacy' => '1', 'consent_terms' => '1',
+            'category' => 'Professional', 'consent_privacy' => '1', 'consent_terms' => '1', 'form_stamp' => \App\Support\SpamGuard::stamp(time() - 60),
             'payment_proof' => UploadedFile::fake()->create('r.pdf', 50, 'application/pdf'),
             'payment_method' => 'bank_transfer', 'payment_reference' => 'NEO',
         ])->assertSessionHasNoErrors();
@@ -90,7 +90,7 @@ class NotificationsAndFinanceTest extends TestCase
         $this->post('/membership', [
             'name' => 'Neo', 'surname' => 'Kgosi', 'identification_number' => '123456789', 'nationality' => 'Motswana',
             'residential_address' => 'Plot 1', 'email' => 'neo@example.com', 'phone' => '+267 71234567',
-            'category' => 'Student', 'consent_privacy' => '1', 'consent_terms' => '1',
+            'category' => 'Student', 'consent_privacy' => '1', 'consent_terms' => '1', 'form_stamp' => \App\Support\SpamGuard::stamp(time() - 60),
         ])->assertSessionHasNoErrors();
 
         Mail::assertNothingSent();

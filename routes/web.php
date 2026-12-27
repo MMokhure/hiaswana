@@ -199,6 +199,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('members/export', [MemberController::class, 'export'])->name('members.export');
         Route::get('members/create', [MemberController::class, 'create'])->name('members.create');
         Route::post('members', [MemberController::class, 'store'])->name('members.store');
+        Route::post('members/delete-spam', [MemberController::class, 'deleteSpam'])->name('members.delete-spam');
         Route::get('members/{member}', [MemberController::class, 'show'])->name('members.show');
         Route::get('members/{member}/edit', [MemberController::class, 'edit'])->name('members.edit');
         Route::put('members/{member}', [MemberController::class, 'update'])->name('members.update');

@@ -46,6 +46,7 @@ class MembershipPaymentTest extends TestCase
             'category'              => 'Professional',
             'consent_privacy'       => '1',
             'consent_terms'         => '1',
+            'form_stamp'            => \App\Support\SpamGuard::stamp(time() - 60),
         ], $overrides);
     }
 

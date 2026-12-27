@@ -54,7 +54,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('membership-submit', function (Request $request) {
-            return Limit::perMinute(10)->by($request->ip());
+            // A person sends this once; a few retries after errors are fine.
+            return [Limit::perMinutes(10, 6)->by('m10:' . $request->ip()), Limit::perDay(20)->by('day:' . $request->ip())];
         });
 
         // Public lookups (membership verification, RSVP replies): enough for a

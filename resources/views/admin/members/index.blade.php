@@ -42,6 +42,20 @@
   </div>
 </div>
 
+@if($counts['spam'] > 0)
+<div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
+  <i class="bi bi-robot fs-5"></i>
+  <div class="flex-grow-1"><strong>{{ $counts['spam'] }} {{ Str::plural('application', $counts['spam']) }} {{ $counts['spam'] === 1 ? 'looks' : 'look' }} like spam</strong> (web links in names, symbols or numbers where words belong, or throwaway email addresses).</div>
+  <a href="{{ route('admin.members.index', ['status' => 'spam']) }}" class="btn btn-sm btn-outline-dark">Review</a>
+  <form method="POST" action="{{ route('admin.members.delete-spam') }}" data-confirm="Delete {{ $counts['spam'] }} {{ Str::plural('application', $counts['spam']) }} that look like spam, with any files they uploaded? Approved members are never included. This cannot be undone." data-confirm-title="Delete spam" data-confirm-ok="Delete spam">
+    @csrf<button class="btn btn-sm btn-danger"><i class="bi bi-trash me-1"></i>Delete all spam</button>
+  </form>
+</div>
+@endif
+@if($counts['blocked'] > 0)
+  <p class="small text-muted mb-3"><i class="bi bi-shield-check text-success me-1"></i>{{ $counts['blocked'] }} bot {{ Str::plural('submission', $counts['blocked']) }} blocked by the application form in the last 30 days.</p>
+@endif
+
 {{-- Filters --}}
 <div class="card border-0 shadow-sm mb-3">
   <div class="card-body py-2 px-3">
@@ -55,6 +69,10 @@
            class="btn {{ $status === 'approved' ? 'btn-success' : 'btn-outline-secondary' }}">Approved</a>
         <a href="{{ route('admin.members.index', array_merge(request()->except('status','page'), ['status' => 'rejected'])) }}"
            class="btn {{ $status === 'rejected' ? 'btn-danger' : 'btn-outline-secondary' }}">Rejected</a>
+        @if($counts['spam'] > 0 || $status === 'spam')
+        <a href="{{ route('admin.members.index', array_merge(request()->except('status','page'), ['status' => 'spam'])) }}"
+           class="btn {{ $status === 'spam' ? 'btn-dark' : 'btn-outline-secondary' }}">Spam <span class="badge bg-secondary">{{ $counts['spam'] }}</span></a>
+        @endif
       </div>
       <input type="hidden" name="status" value="{{ $status }}">
       <div class="input-group input-group-sm ms-auto" style="max-width:280px;">
@@ -87,7 +105,9 @@
         @forelse($members as $m)
         <tr>
           <td class="ps-3">
-            <div class="fw-medium">{{ $m->name }}</div>
+            <div class="fw-medium text-break">{{ Str::limit($m->name . ' ' . $m->surname, 60) }}
+              @if(isset($spamIds[$m->id]))<span class="badge bg-dark ms-1" title="{{ implode('; ', \App\Support\SpamGuard::reasons($m)) }}"><i class="bi bi-robot me-1"></i>Looks like spam</span>@endif
+            </div>
             <small class="text-muted">{{ $m->email }}</small>
           </td>
           <td>

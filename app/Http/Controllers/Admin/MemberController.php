@@ -19,7 +19,13 @@ class MemberController extends Controller
         $search = $request->get('search');
         $query  = Member::latest();
 
-        if ($status !== 'all') {
+        // Applications that look like bot spam (links in names, throwaway emails…).
+        $spamIds = Member::where('status', '!=', 'approved')->get()
+            ->filter(fn (Member $m) => \App\Support\SpamGuard::looksLikeSpam($m))->pluck('id');
+
+        if ($status === 'spam') {
+            $query->whereIn('id', $spamIds);
+        } elseif ($status !== 'all') {
             $query->where('status', $status);
         }
 
@@ -39,9 +45,12 @@ class MemberController extends Controller
             'pending'  => Member::where('status', 'pending')->count(),
             'approved' => Member::where('status', 'approved')->count(),
             'rejected' => Member::where('status', 'rejected')->count(),
+            'spam'     => $spamIds->count(),
+            'blocked'  => \App\Support\SpamGuard::blockedCount(30),
         ];
+        $spamIds = $spamIds->flip();
 
-        return view('admin.members.index', compact('members', 'status', 'search', 'counts'));
+        return view('admin.members.index', compact('members', 'status', 'search', 'counts', 'spamIds'));
     }
 
     public function create()
@@ -256,6 +265,15 @@ class MemberController extends Controller
     {
         $member->delete();
         return redirect()->route('admin.members.index')->with('success', 'Member deleted.');
+    }
+
+    /** Delete every unapproved application that looks like spam, with its uploaded files. */
+    public function deleteSpam()
+    {
+        $spam = Member::where('status', '!=', 'approved')->get()->filter(fn (Member $m) => \App\Support\SpamGuard::looksLikeSpam($m));
+        $spam->each->delete();
+
+        return redirect()->route('admin.members.index')->with('success', $spam->count() . ' spam ' . Str::plural('application', $spam->count()) . ' deleted.');
     }
 
     public function export(): StreamedResponse

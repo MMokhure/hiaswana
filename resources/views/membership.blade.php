@@ -152,6 +152,7 @@
           <div class="membership-form-card">
             <form action="{{ route('membership.store') }}" method="POST" class="membership-form" enctype="multipart/form-data">
               @csrf
+              @include('partials.spam-guard')
 
               <div class="row g-4">
                 {{-- Name & Surname --}}

@@ -4,7 +4,7 @@
 @section('content')
 <div class="d-flex align-items-center gap-2 mb-4">
   <a href="{{ route('admin.members.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
-  <h5 class="mb-0 fw-semibold">{{ $member->name }}</h5>
+  <h5 class="mb-0 fw-semibold text-break">{{ Str::limit($member->name, 80) }}</h5>
   @if($member->membership_number)
     <code class="text-success ms-2">{{ $member->membership_number }}</code>
   @endif
@@ -27,6 +27,15 @@
   </div>
 </div>
 
+@if(\App\Support\SpamGuard::looksLikeSpam($member))
+<div class="alert alert-dark d-flex flex-wrap align-items-center gap-2">
+  <i class="bi bi-robot fs-5"></i>
+  <div class="flex-grow-1"><strong>This application looks like spam:</strong> {{ implode('; ', \App\Support\SpamGuard::reasons($member)) }}.</div>
+  <form method="POST" action="{{ route('admin.members.destroy', $member) }}" data-confirm="Delete this spam application and any file it uploaded? This cannot be undone." data-confirm-title="Delete spam" data-confirm-ok="Delete">
+    @csrf @method('DELETE')<button class="btn btn-sm btn-danger"><i class="bi bi-trash me-1"></i>Delete as spam</button>
+  </form>
+</div>
+@endif
 @if(session('success'))
   <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
 @endif
