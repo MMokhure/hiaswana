@@ -116,7 +116,7 @@
 <div class="modal fade" id="addDeviceModal" tabindex="-1" aria-hidden="true" @if(session('open_add_device') || $errors->has('device_name') || ($errors->has('password') && old('code'))) data-open-on-load @endif>
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header"><h5 class="modal-title">Add another device</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-phone"></i>Add another device</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <p class="small text-muted">Link a second phone, a tablet or a password manager, so you can still sign in if one device is lost or flat. Each device gets its own key and can be removed on its own.</p>
         @include('admin.partials._2fa-setup', ['adding' => true])
@@ -129,7 +129,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.account.2fa.devices.destroy', $d) }}" class="modal-content">
       @csrf @method('DELETE')
-      <div class="modal-header"><h5 class="modal-title text-danger">Remove “{{ $d->name }}”?</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title text-danger"><i class="bi bi-phone"></i>Remove “{{ $d->name }}”?</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <p class="small">Codes from this device will stop working. Do this if it was lost, stolen or replaced.
           @if($devices->count() === 1)
@@ -147,7 +147,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.account.2fa.codes') }}" class="modal-content">
       @csrf
-      <div class="modal-header"><h5 class="modal-title">New recovery codes</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-arrow-repeat"></i>New recovery codes</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <p class="small">Your current recovery codes will stop working. Enter your password to continue.</p>
         <input type="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Password">
@@ -160,7 +160,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.account.2fa.disable') }}" class="modal-content">
       @csrf @method('DELETE')
-      <div class="modal-header"><h5 class="modal-title text-danger">Turn off two-factor?</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title text-danger"><i class="bi bi-shield-x"></i>Turn off two-factor?</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <p class="small">Your account will be protected by your password only. Enter your password to continue.</p>
         <input type="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Password">

@@ -45,7 +45,7 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <form method="POST" action="{{ $t->exists ? route('admin.letters.templates.update', $t) : route('admin.letters.templates.store') }}" class="modal-content">
       @csrf @if($t->exists) @method('PUT') @endif
-      <div class="modal-header"><h5 class="modal-title">{{ $t->exists ? 'Edit ' . $t->name : 'New template' }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-files"></i>{{ $t->exists ? 'Edit ' . $t->name : 'New template' }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <div class="row g-3">
           <div class="col-md-6"><label class="form-label small fw-semibold">Name</label><input name="name" class="form-control" required value="{{ $t->name }}"></div>

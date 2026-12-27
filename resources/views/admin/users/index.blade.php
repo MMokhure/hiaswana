@@ -82,7 +82,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.users.store') }}" class="modal-content">
       @csrf
-      <div class="modal-header"><h5 class="modal-title">Add administrator</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-person-plus"></i>Add administrator</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <div class="mb-3"><label class="form-label small fw-semibold">Name</label>
           <input name="name" class="form-control @error('name') is-invalid @enderror" required value="{{ old('_edit') ? '' : old('name') }}">
@@ -111,7 +111,7 @@
     <form method="POST" action="{{ route('admin.users.update', $u) }}" class="modal-content">
       @csrf @method('PUT')
       <input type="hidden" name="_edit" value="{{ $u->id }}">
-      <div class="modal-header"><h5 class="modal-title">Edit {{ $u->name }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-person-gear"></i>Edit {{ $u->name }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <div class="mb-3"><label class="form-label small fw-semibold">Name</label>
           <input name="name" class="form-control" required value="{{ old('_edit') == $u->id ? old('name') : $u->name }}"></div>

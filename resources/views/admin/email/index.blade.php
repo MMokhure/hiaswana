@@ -47,7 +47,7 @@
               <button type="button" class="badge bg-danger border-0" data-bs-toggle="modal" data-bs-target="#err{{ $log->id }}">Failed <i class="bi bi-info-circle"></i></button>
               <div class="modal fade" id="err{{ $log->id }}" tabindex="-1">
                 <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-                  <div class="modal-header"><h6 class="modal-title">Why this email failed</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                  <div class="modal-header"><h6 class="modal-title"><i class="bi bi-exclamation-circle"></i>Why this email failed</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                   <div class="modal-body small">
                     <p class="mb-2"><strong>To:</strong> {{ $log->recipients }}<br><strong>Subject:</strong> {{ $log->subject }}</p>
                     <div class="bg-light border rounded p-2">{{ \App\Http\Controllers\Admin\EmailController::explain((string) $log->error) }}</div>

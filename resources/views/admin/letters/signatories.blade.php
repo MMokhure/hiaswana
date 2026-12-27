@@ -56,7 +56,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" enctype="multipart/form-data" action="{{ $s->exists ? route('admin.letters.signatories.update', $s) : route('admin.letters.signatories.store') }}" class="modal-content">
       @csrf @if($s->exists) @method('PUT') @endif
-      <div class="modal-header"><h5 class="modal-title">{{ $s->exists ? 'Edit ' . $s->name : 'Add signatory' }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-pen"></i>{{ $s->exists ? 'Edit ' . $s->name : 'Add signatory' }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <div class="mb-3"><label class="form-label small fw-semibold">Full name</label><input name="name" class="form-control" required maxlength="255" value="{{ $s->name }}" placeholder="e.g. Dr Neo Kgosi"></div>
         <div class="mb-3"><label class="form-label small fw-semibold">Title</label><input name="title" class="form-control" maxlength="255" value="{{ $s->title }}" placeholder="e.g. Secretary General, HIASWANA"></div>

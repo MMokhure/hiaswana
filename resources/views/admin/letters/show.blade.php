@@ -111,7 +111,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.letters.email', $letter) }}" class="modal-content">
       @csrf
-      <div class="modal-header"><h5 class="modal-title">Email letter {{ $letter->reference }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-envelope"></i>Email letter {{ $letter->reference }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         @unless(\App\Support\MailConfig::connected())
           <div class="alert alert-warning small py-2">Email is not connected yet, so this will only be written to the log. <a href="{{ route('admin.email.settings') }}">Connect email</a></div>
@@ -130,7 +130,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.letters.void', $letter) }}" class="modal-content">
       @csrf
-      <div class="modal-header"><h5 class="modal-title text-danger">Void letter {{ $letter->reference }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title text-danger"><i class="bi bi-x-octagon"></i>Void letter {{ $letter->reference }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <p class="small">Use this if the letter was issued in error or has been replaced. It stays in the register, the PDF is marked VOID, and the online check tells anyone holding it that it was withdrawn. This cannot be undone.</p>
         <label class="form-label small fw-semibold">Reason</label>

@@ -269,7 +269,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="{{ route('admin.members.reject', $member) }}" class="modal-content">
       @csrf
-      <div class="modal-header"><h5 class="modal-title">Reject application</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header"><h5 class="modal-title text-danger"><i class="bi bi-x-circle"></i>Reject application</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <label class="form-label small fw-semibold" for="reason">Reason (optional, included in the email and saved to admin notes)</label>
         <textarea id="reason" name="reason" rows="4" maxlength="1000" class="form-control mb-3"></textarea>
@@ -343,7 +343,7 @@
   <div class="modal-dialog modal-lg modal-dialog-centered">
       <form method="POST" action="{{ route('admin.members.payments.store', $member) }}" enctype="multipart/form-data" class="modal-content">
         @csrf
-        <div class="modal-header"><h5 class="modal-title">Record payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-header"><h5 class="modal-title"><i class="bi bi-cash-coin"></i>Record payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
         <div class="modal-body row g-3 m-0">
         <div class="col-md-3">
           <label class="form-label small">Amount ({{ \App\Models\Member::feeCurrency() }})</label>

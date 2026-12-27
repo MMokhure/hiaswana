@@ -132,9 +132,8 @@
       .main-content .card-body { padding: .9rem; }
       .main-content .table { font-size: .875rem; }
       .main-content > .d-flex, .main-content form.d-flex, .main-content .card-header.d-flex { flex-wrap: wrap; gap: .5rem; }
-      .main-content .ms-auto.d-flex { margin-left: 0 !important; }
+      .main-content .ms-auto.d-flex { margin-left: 0 !important; flex-wrap: wrap; }
       .main-content .btn-group { flex-wrap: wrap; }
-      .modal-dialog { margin: .5rem; }
       .error-code { font-size: 4rem !important; }
       .error-title { font-size: 1.4rem !important; }
       .error-actions { flex-direction: column; }
@@ -149,6 +148,7 @@
       .main-content { margin: 0; padding: 0; }
     }
   </style>
+  <link href="{{ asset('assets/css/modals.css') }}?v={{ @filemtime(public_path('assets/css/modals.css')) }}" rel="stylesheet">
   @stack('styles')
 </head>
 <body>
@@ -293,6 +293,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @include('partials.confirm-modal')
+<script src="{{ asset('assets/js/modals.js') }}?v={{ @filemtime(public_path('assets/js/modals.js')) }}"></script>
 <script>
 // Sidebar: open/close on small screens, keep the current page's link in view.
 (function () {

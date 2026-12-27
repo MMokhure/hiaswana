@@ -1,15 +1,17 @@
-{{-- Site-wide confirmation dialog. Add data-confirm="Question?" to a form or a
-     submit button (optional: data-confirm-title, data-confirm-ok, data-confirm-variant). --}}
-<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalTitle" aria-hidden="true">
+{{-- Site-wide confirmation dialog. Add data-confirm="Question?" to a form, a submit
+     button or a link. Optional: data-confirm-title, data-confirm-ok, data-confirm-cancel,
+     data-confirm-variant (primary, danger, warning, success) and data-confirm-icon (a Bootstrap icon name). --}}
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalBody" aria-hidden="true" data-variant="primary">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 shadow">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title" id="confirmModalTitle">Please confirm</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-content">
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal-body">
+        <div class="confirm-icon" aria-hidden="true"><i class="bi bi-question-lg" id="confirmModalIcon"></i></div>
+        <div class="confirm-title" id="confirmModalTitle">Please confirm</div>
+        <p class="confirm-text" id="confirmModalBody"></p>
       </div>
-      <div class="modal-body pt-2" id="confirmModalBody"></div>
-      <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal" id="confirmModalCancel">Cancel</button>
         <button type="button" class="btn btn-primary" id="confirmModalOk">Confirm</button>
       </div>
     </div>
@@ -21,19 +23,30 @@
   if (!el || !window.bootstrap) return;
   const modal = bootstrap.Modal.getOrCreateInstance(el);
   const ok = document.getElementById('confirmModalOk');
-  const danger = /delete|remove|reject|deactivate|anonymi|disable|cancel|close voting|reset/i;
+  const cancel = document.getElementById('confirmModalCancel');
+  const icon = document.getElementById('confirmModalIcon');
+  const danger = /delete|remove|reject|deactivate|anonymi|disable|turn off|void|cancel|close voting|reset|withdraw/i;
+  const icons = { danger: 'exclamation-triangle', warning: 'exclamation-circle', success: 'check2-circle', primary: 'question-lg' };
   let pending = null;
 
   function ask(source, onYes) {
     const msg = source.dataset.confirm;
-    document.getElementById('confirmModalTitle').textContent = source.dataset.confirmTitle || 'Please confirm';
+    const variant = source.dataset.confirmVariant || (danger.test(msg + ' ' + (source.dataset.confirmTitle || '')) ? 'danger' : 'primary');
+    el.dataset.variant = variant;
+    icon.className = 'bi bi-' + (source.dataset.confirmIcon || icons[variant] || icons.primary);
+    document.getElementById('confirmModalTitle').textContent = source.dataset.confirmTitle || (variant === 'danger' ? 'Are you sure?' : 'Please confirm');
     document.getElementById('confirmModalBody').textContent = msg;
-    const variant = source.dataset.confirmVariant || (danger.test(msg) ? 'danger' : 'primary');
     ok.className = 'btn btn-' + variant;
     ok.textContent = source.dataset.confirmOk || (variant === 'danger' ? 'Yes, continue' : 'Confirm');
+    cancel.textContent = source.dataset.confirmCancel || 'Cancel';
     pending = onYes;
     modal.show();
   }
+
+  // Safer default for risky actions: the cursor starts on Cancel.
+  el.addEventListener('shown.bs.modal', function () {
+    (el.dataset.variant === 'danger' ? cancel : ok).focus();
+  });
 
   ok.addEventListener('click', function () {
     const run = pending; pending = null; modal.hide();
