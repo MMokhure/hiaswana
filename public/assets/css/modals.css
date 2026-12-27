@@ -160,3 +160,11 @@
 @media (prefers-reduced-motion: reduce) {
   .modal.fade .modal-dialog { transition: none; transform: none; }
 }
+
+/* ── Page numbers under admin lists ───────────────────────────────────── */
+.card-footer nav[role="navigation"] { font-size: .875rem; }
+.card-footer nav[role="navigation"] p.small { margin: 0; color: #64748b; }
+.pagination { margin: 0; flex-wrap: wrap; gap: .25rem; }
+.pagination .page-link { border-radius: 8px !important; min-width: 2.1rem; text-align: center; border-color: #e2e8f0; color: #264A9D; }
+.pagination .page-item.active .page-link { background: #264A9D; border-color: #264A9D; color: #fff; }
+.pagination .page-item.disabled .page-link { color: #94a3b8; }

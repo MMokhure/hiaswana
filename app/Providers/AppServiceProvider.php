@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -33,6 +34,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Page numbers use Bootstrap (the default is Tailwind, whose arrows show huge without it).
+        Paginator::useBootstrapFive();
+
         // SMTP settings saved under Email Settings replace the .env mailer.
         $this->app->afterResolving('mail.manager', fn () => MailConfig::apply());
 
