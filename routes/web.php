@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\EventSponsorController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\PublicationController;
@@ -64,6 +65,11 @@ Route::get('/events', function () {
 
     return view('events', compact('events', 'meetings'));
 });
+Route::get('/events/{event}', function (Event $event) {
+    abort_unless($event->status === 'published', 404);
+
+    return view('event', compact('event'));
+})->whereNumber('event')->name('events.show');
 
 Route::get('/team', function () {
     try {
@@ -151,6 +157,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('partners', PartnerController::class)->except(['show']);
         Route::resource('events', EventController::class)->except(['show']);
         Route::post('events/{event}/toggle', [EventController::class, 'toggle'])->name('events.toggle');
+        Route::post('events/{event}/sponsors', [EventSponsorController::class, 'store'])->name('events.sponsors.store');
+        Route::delete('events/{event}/sponsors/{sponsor}', [EventSponsorController::class, 'destroy'])->scopeBindings()->name('events.sponsors.destroy');
         Route::resource('team', TeamMemberController::class)->except(['show']);
         Route::post('team/{team}/toggle', [TeamMemberController::class, 'toggle'])->name('team.toggle');
         Route::resource('publications', PublicationController::class)->except(['show']);

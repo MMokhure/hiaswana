@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Support\SiteImage;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Collection;
 
 class Event extends Model
 {
@@ -56,14 +59,26 @@ class Event extends Model
         };
     }
 
-    /** Uploaded images live on the public disk; ones shipped with the site start with "assets/". */
     public function imageUrl(): ?string
     {
-        return match (true) {
-            ! $this->image                          => null,
-            str_starts_with($this->image, 'assets/') => asset($this->image),
-            default                                 => Storage::disk('public')->url($this->image),
-        };
+        return SiteImage::url($this->image);
+    }
+
+    public function sponsors(): HasMany
+    {
+        return $this->hasMany(EventSponsor::class);
+    }
+
+    /** Highest level first, then in the order they were added. Empty if the table is not there yet. */
+    public function sponsorsInOrder(): Collection
+    {
+        try {
+            $order = array_flip(array_keys(EventSponsor::LEVELS));
+
+            return $this->sponsors->sortBy(fn ($s) => [$order[$s->level] ?? 99, $s->id])->values();
+        } catch (QueryException $e) {
+            return collect();
+        }
     }
 
     public function categoryLabel(): string

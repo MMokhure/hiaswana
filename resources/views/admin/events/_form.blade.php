@@ -64,7 +64,7 @@
     <label class="form-label fw-semibold" for="event_link">Web link</label>
     <input type="url" id="event_link" name="link_url" maxlength="500" placeholder="https://" class="form-control @error('link_url') is-invalid @enderror"
            value="{{ old('link_url', $event?->link_url) }}">
-    <div class="form-text">Registration or conference page.</div>
+    <div class="form-text">Registration page. It shows as a Register button until the event is over.</div>
     @error('link_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
 </div>

@@ -18,10 +18,11 @@
           @if($event->location)<li><i class="bi bi-geo-alt"></i>{{ $event->location }}</li>@endif
         </ul>
         @if($event->description)<p class="on-note">{{ Str::limit($event->description, 420) }}</p>@endif
-        @if($event->link_url)
-        <div class="on-actions"><a href="{{ $event->link_url }}" target="_blank" rel="noopener" class="btn btn-primary">{{ $event->category === "conference" ? "Visit the conference page" : "Read more" }} <i class="bi bi-box-arrow-up-right ms-1"></i></a></div>
-        @endif
+        <div class="on-actions"><a href="{{ route('events.show', $event) }}" class="btn btn-primary">{{ $event->category === "conference" ? "About the conference" : "Read more" }}</a></div>
       </div>
+      @if($event->sponsorsInOrder()->isNotEmpty())
+      <div class="past-sponsors">@include('partials.event-sponsors')</div>
+      @endif
     </article>
     @endforeach
   </div>

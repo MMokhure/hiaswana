@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Support\SiteImage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -67,14 +67,10 @@ class EventController extends Controller
         $data['show_on_home'] = $request->boolean('show_on_home');
 
         if ($request->hasFile('image')) {
-            if ($event->image) {
-                Storage::disk('public')->delete($event->image);
-            }
+            SiteImage::delete($event->image);
             $data['image'] = $request->file('image')->store('events', 'public');
         } elseif ($request->boolean('remove_image')) {
-            if ($event->image) {
-                Storage::disk('public')->delete($event->image);
-            }
+            SiteImage::delete($event->image);
             $data['image'] = null;
         }
 
@@ -92,9 +88,8 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
-        if ($event->image) {
-            Storage::disk('public')->delete($event->image);
-        }
+        SiteImage::delete($event->image);
+        $event->sponsors->each->delete(); // removes their logo files too
         $event->delete();
         return redirect()->route('admin.events.index')->with('success', 'Event deleted.');
     }
