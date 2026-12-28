@@ -22,7 +22,7 @@ class SlideshowTest extends TestCase
         $this->slide(['title' => 'Switched off', 'is_active' => false]);
 
         $this->get('/')->assertOk()
-            ->assertSeeInOrder(['About the first', 'Show slide 1 of 2: First <b>slide</b>', 'Show slide 2 of 2: Second slide'])
+            ->assertSeeInOrder(['First <b>slide</b>', 'About the first', 'Second slide', 'Pause slideshow'])
             ->assertDontSee('First <b>slide</b>', false)
             ->assertDontSee('Switched off')
             ->assertDontSee('We bring together clinicians');
@@ -34,5 +34,23 @@ class SlideshowTest extends TestCase
 
         $this->slide();
         $this->get('/')->assertOk()->assertSee('assets/img/c2.jpg')->assertDontSee('show-captions', false);
+    }
+
+    public function test_leader_posters_become_widescreen_photos_unless_their_text_was_edited(): void
+    {
+        $poster = fn (string $subtitle) => Slide::create(['title' => 'T', 'subtitle' => $subtitle, 'image_path' => 'assets/img/c2.jpg', 'location' => 'hero', 'is_active' => true]);
+        $original = $poster('Bringing together clinicians, technologists, academics, and policymakers to strengthen health information systems.');
+        $edited = $poster('Our own words');
+
+        $migration = require database_path('migrations/2026_12_28_000800_widescreen_leader_slides.php');
+        \Illuminate\Support\Facades\Schema::table('slides', fn ($table) => $table->dropColumn('focus'));
+        $migration->up();
+
+        $this->assertSame('assets/img/slide-benson-ncube.jpg', $original->fresh()->image_path);
+        $this->assertSame('Dr. Benson Ncube (PhD), Vice President', $original->fresh()->subtitle);
+        $this->assertSame('right', $original->fresh()->focus);
+        $this->assertSame('assets/img/c2.jpg', $edited->fresh()->image_path);
+        $this->assertSame('Our own words', $edited->fresh()->subtitle);
+        $this->get('/')->assertOk()->assertSee('focus-right', false);
     }
 }

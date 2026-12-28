@@ -251,18 +251,15 @@
 })();
 
 /**
- * Photo slideshows (partials/slideshow.blade.php).
- * The progress bar's CSS animation is the timer: when it ends, the next slide
- * shows, so pausing the bar pauses the show.
+ * Slideshows: a new photo every 7 seconds, each time with a different effect
+ * (photo-transitions.js), or a plain fade where effects cannot run.
  */
 document.querySelectorAll('[data-slideshow]').forEach((show) => {
   const slides = [...show.querySelectorAll('.show-slide')];
   const captions = [...show.querySelectorAll('.show-caption')];
-  const bars = [...show.querySelectorAll('.show-bar')];
-  const glows = [...show.querySelectorAll('.show-glow')];
-  const stage = show.classList.contains('show-stage');
-  const toggle = show.querySelector('[data-show="toggle"]');
+  const pause = show.querySelector('.show-pause');
   let index = 0;
+  let timer = 0;
 
   const syncVideos = () => slides.forEach((slide, i) => {
     const video = slide.querySelector('video');
@@ -271,50 +268,55 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
     else video.pause();
   });
 
-  const setPaused = (paused) => {
-    show.classList.toggle('is-paused', paused);
-    if (toggle) {
-      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-      toggle.firstElementChild.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
-    }
-    syncVideos();
+  // The next photo comes after 7 seconds, unless paused or in a hidden tab
+  const wait = () => {
+    clearTimeout(timer);
+    if (slides.length < 2 || show.classList.contains('is-paused')) return;
+    timer = setTimeout(() => (document.hidden ? wait() : go(index + 1)), 7000);
   };
 
+  const setPaused = (paused) => {
+    show.classList.toggle('is-paused', paused);
+    if (pause) pause.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+    syncVideos();
+    wait();
+  };
+
+  const media = (i) => slides[i].querySelector('img, video');
   const go = (to) => {
+    const last = index;
     index = (to + slides.length) % slides.length;
-    [slides, captions, bars, glows].forEach((group) => group.forEach((el, i) => {
+    // Drawn over the slides while they swap underneath; without it they fade
+    show.classList.remove('is-changing');
+    slides[index].classList.remove('is-still');
+    if (effects && index !== last) {
+      slides[index].classList.add('is-still');
+      const current = slides[index];
+      const running = effects.play(media(last), media(index), () => {
+        current.classList.remove('is-still');
+        show.classList.remove('is-changing');
+      });
+      show.classList.toggle('is-changing', running);
+      if (!running) current.classList.remove('is-still');
+    }
+    [slides, captions].forEach((group) => group.forEach((el, i) => {
       el.classList.toggle('is-active', i === index);
-      el.classList.toggle('is-done', i < index);
     }));
-    bars.forEach((bar, i) => i === index ? bar.setAttribute('aria-current', 'true') : bar.removeAttribute('aria-current'));
-    if (stage) slides.forEach((slide, i) => {
-      // Steps from the current slide, the short way round: -1 is on its left, 1 on its right
-      let step = (i - index + slides.length) % slides.length;
-      if (step > slides.length / 2) step -= slides.length;
-      slide.dataset.step = Math.max(-2, Math.min(2, step));
-      slide.setAttribute('aria-hidden', i !== index);
-    });
     // Fetch the next photo early so it never fades in blank.
     const next = slides[(index + 1) % slides.length].querySelector('img');
     if (next) next.loading = 'eager';
     syncVideos();
+    wait();
   };
 
-  // Visitors who ask for less motion get a still slideshow they can start.
+  // Visitors who ask for less motion get plain changes without effects.
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setPaused(calm);
+  setPaused(false);
   if (slides.length < 2) return;
 
+  const effects = calm || !window.photoTransitions ? null : window.photoTransitions(show.querySelector('.show-frame'));
   go(0);
-  show.classList.add('is-ready');
-  bars.forEach((bar, i) => {
-    bar.addEventListener('click', () => go(i));
-    bar.addEventListener('animationend', () => go(index + 1));
-  });
-  if (stage) slides.forEach((slide, i) => slide.addEventListener('click', () => { if (i !== index) go(i); }));
-  show.querySelector('[data-show="prev"]').addEventListener('click', () => go(index - 1));
-  show.querySelector('[data-show="next"]').addEventListener('click', () => go(index + 1));
-  toggle.addEventListener('click', () => setPaused(!show.classList.contains('is-paused')));
+  pause.addEventListener('click', () => setPaused(!show.classList.contains('is-paused')));
 
   // Swipe on touch screens
   const frame = show.querySelector('.show-frame');

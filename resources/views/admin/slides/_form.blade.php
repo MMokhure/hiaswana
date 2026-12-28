@@ -40,6 +40,17 @@
 </div>
 
 <div class="mb-3">
+  <label class="form-label fw-semibold" for="focus">Keep in view</label>
+  <select name="focus" id="focus" class="form-select @error('focus') is-invalid @enderror">
+    @foreach(['' => 'Centre of the photo', 'left' => 'Left side', 'right' => 'Right side'] as $value => $text)
+    <option value="{{ $value }}" @selected((string) old('focus', $slide?->focus) === $value)>{{ $text }}</option>
+    @endforeach
+  </select>
+  <div class="form-text">Screens crop photos to fit. Choose where the person or main subject is.</div>
+  @error('focus')<div class="invalid-feedback">{{ $message }}</div>@enderror
+</div>
+
+<div class="mb-3">
   <label class="form-label fw-semibold">Slide Media @if(!$slide)<span class="text-danger">*</span>@endif</label>
   @if($slide?->image_path)
     <div class="mb-2">
