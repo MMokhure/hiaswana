@@ -5,7 +5,7 @@
           <!-- Image Column with Statistics Overlay -->
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
             <div class="about-image-wrapper-new">
-              @include('partials.slideshow', ['slides' => $aboutSlides, 'fallback' => ['about3.jpeg', 'bg-img.jpeg', 'bgimg.jpeg'], 'label' => 'About HIASWANA in pictures', 'eager' => false])
+              @include('partials.slideshow', ['slides' => $aboutSlides, 'fallback' => ['about3.jpeg', 'bg-img.jpeg', 'bgimg.jpeg'], 'label' => 'About HIASWANA in pictures', 'eager' => false, 'captions' => true])
 
               <!-- Statistics -->
               <div class="statistics-overlay">

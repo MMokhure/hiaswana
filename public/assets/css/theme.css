@@ -107,44 +107,45 @@ main .form-control:focus, main .form-select:focus { border-color: var(--sky); bo
 }
 
 /* ── Home: hero ──────────────────────────────────────────────────────── */
-/* The whole photo shows on the right, untinted. main.js fills the rest of the
-   banner from the photo's own colours and picks dark wording for light posters. */
-section.hero { --shade: 8, 12, 24; padding: var(--header-h) 0 0; background: var(--brand-dark); }
-.hero-split { display: grid; grid-template-columns: min(540px, 50vw - 160px); grid-template-rows: 1fr auto; min-height: 640px; padding-top: 32px; padding-bottom: 32px; }
-.hero-show, .hero .show { display: contents; }
-.hero-cta-cards, .hero .show-foot { position: relative; z-index: 2; }
-.hero .hero-cta-cards { grid-row: 2; margin-top: 1.2rem; }
-.hero .show-foot { grid-row: 1; align-self: end; transition: color .6s; }
-.hero .show-title { font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.6rem); line-height: 1.15; margin-bottom: .6rem; text-wrap: balance; }
-.hero .show-text { color: inherit; font-size: clamp(1rem, .95rem + .2vw, 1.1rem); line-height: 1.6; }
-.hero .show-slide { background: var(--brand-dark) 0 0 / 100% 100%; }
-@media (min-width: 1200px) {
-  .hero .show-frame { position: absolute; inset: var(--header-h) 0 0; }
-  .hero .show-slide img, .hero .show-slide video { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%; }
-  .hero .show-slide:not(.is-plain) img, .hero .show-slide video { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
-  .hero .show-slide::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(var(--shade), .74) 22%, rgba(var(--shade), .52) 38%, rgba(var(--shade), 0) 56%);
-  }
-  .hero .show-slide.is-plain::after { background: linear-gradient(90deg, rgba(255, 255, 255, .8) 24%, rgba(255, 255, 255, .6) 34%, rgba(255, 255, 255, 0) 44%); }
-  .hero.is-light .show { --bar-off: #b9c6dd; --bar-on: var(--brand); }
-  .hero.is-light .show-foot { color: var(--brand-dark); }
-  .hero.is-light .show-text { color: var(--ink); }
-  .hero.is-light .show-btn:hover { color: #fff; }
+/* Photos edge to edge with nothing on them, then a numbered index and quick
+   links. The ratio keeps names printed on the leaders' square posters in view. */
+section.hero { padding: var(--header-h) 0 0; background: #fff; }
+.hero .show-frame { position: relative; aspect-ratio: 16 / 9; max-height: 1080px; background: var(--soft); }
+.show-index { border-bottom: 1px solid var(--line); background: #fff; }
+.show-index .container { display: flex; }
+.show-index .show-bar { position: relative; flex: 1; height: auto; min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px 0; text-align: left; color: var(--muted); line-height: 1.35; }
+.show-index .show-bar span { position: absolute; top: 0; left: 0; right: 20px; height: 3px; border-radius: 0; background: transparent; }
+.show-index .show-bar span::before { border-radius: 0; background: var(--brand); }
+.show-index .show-bar.is-done span::before { transform: scaleX(0); }
+.show-index b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.show-index em { font-style: normal; font-weight: 500; overflow-wrap: anywhere; }
+.show-index .show-bar.is-active, .show-index .show-bar:hover { color: var(--brand-dark); }
+.show-index .show-bar.is-active em { font-weight: 700; }
+.show-index.is-long .show-bar:not(.is-active) { flex: 0 0 56px; }
+.show-index.is-long .show-bar:not(.is-active) em { display: none; }
+.show-buttons { display: flex; flex: none; border-left: 1px solid var(--line); }
+.show-index .show-btn { width: 60px; height: auto; border: 0; border-right: 1px solid var(--line); border-radius: 0; color: var(--brand); }
+.show-index .show-btn:hover { background: var(--brand); color: #fff; }
+.quick-links { background: var(--soft); border-bottom: 1px solid var(--line); }
+.quick-links .container { display: grid; grid-template-columns: 1fr 1.6fr 1fr; }
+.quick-links a { display: flex; flex-direction: column; gap: 2px; padding: 18px 24px; border-left: 1px solid var(--line); color: var(--ink); }
+.quick-links a:first-child { padding-left: 0; border-left: 0; }
+.quick-links span { font-size: .88rem; color: var(--muted); }
+.quick-links strong { font-weight: 600; color: var(--brand); }
+.quick-links a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 991.98px) {
+  .hero .show-frame { aspect-ratio: 4 / 3; }
+  /* One line at a time: the current slide and the buttons */
+  .show-index .show-bar { min-height: 64px; }
+  .show-index .show-bar:not(.is-active) { display: none; }
+  .show-index .show-btn { width: 48px; }
 }
-@media (min-width: 1200px) and (max-width: 1399.98px) {
-  .hero .show-title { font-size: 2.1rem; }
-  .hero-cta-card { gap: .6rem; padding: .7rem; }
-  .hero .cta-card-arrow { display: none; }
+@media (max-width: 767.98px) {
+  .quick-links .container { grid-template-columns: 1fr; }
+  .quick-links a, .quick-links a:first-child { padding: 12px 0; border-left: 0; }
+  .quick-links a + a { border-top: 1px solid var(--line); }
 }
-@media (max-width: 1199.98px) {
-  /* Photo across the top, the headline laid over its lower edge */
-  .hero-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; min-height: 0; padding-top: 0; padding-bottom: 40px; }
-  .hero .show-frame { position: relative; width: 100vw; margin: 0 calc(50% - 50vw); aspect-ratio: 1; max-height: 560px; grid-row: 1; }
-  .hero .show-frame::after { background: linear-gradient(0deg, var(--brand-dark) 0, rgba(20, 40, 92, .75) 14%, rgba(20, 40, 92, 0) 30%); }
-  .hero .show-foot { grid-row: 2; width: 100%; max-width: 640px; margin-top: -72px; }
-  .hero .hero-cta-cards { grid-row: 3; width: 100%; margin-top: 0; }
-}
+@media (max-width: 575.98px) { .hero .show-frame { aspect-ratio: 1; } }
 
 /* ── Slideshow ───────────────────────────────────────────────────────── */
 .show { --bar-off: rgba(255, 255, 255, .42); --bar-on: var(--sky); color: #fff; }
@@ -182,21 +183,6 @@ section.hero { --shade: 8, 12, 24; padding: var(--header-h) 0 0; background: var
 .home-about .show-frame::after { background: linear-gradient(0deg, rgba(8, 12, 24, .8) 0, rgba(8, 12, 24, .58) 120px, rgba(8, 12, 24, 0) 230px); }
 .home-about .show-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 18px; }
 @media (max-width: 575.98px) { .home-about .show-foot { padding: 0 16px 14px; } }
-
-.hero-cta-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; max-width: 640px; }
-.hero-cta-card:nth-child(3):last-child { grid-column: 1 / -1; }
-.hero-cta-card { min-width: 0; max-width: none; padding: 1rem 1.1rem; gap: .9rem; border-radius: 14px; }
-.hero-cta-card:nth-child(3) { animation-delay: 1.3s; }
-.hero-cta-card:hover { transform: translateY(-3px); }
-.cta-card-content { min-width: 0; }
-.cta-card-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--brand); box-shadow: none; }
-.cta-card-icon i { font-size: 19px; }
-.cta-card-label { color: var(--muted); font-size: .7rem; letter-spacing: .6px; }
-.cta-card-value { font-size: .98rem; }
-.cta-card-arrow { width: 30px; height: 30px; }
-.cta-card-arrow i { font-size: 15px; color: var(--brand); }
-@media (min-width: 1200px) { .hero-cta-cards { gap: .75rem; } .hero-cta-card { padding: .8rem .9rem; } }
-@media (max-width: 575.98px) { .hero-cta-cards { grid-template-columns: 1fr; gap: .75rem; } }
 
 /* ── Home: about ─────────────────────────────────────────────────────── */
 .modern-about-section { padding: var(--section-y) 0; }
