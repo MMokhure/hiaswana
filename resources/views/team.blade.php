@@ -14,79 +14,53 @@
   </div>
 </section>
 
+@php $leaders = setting('page_team_section_heading','Leadership & Coordination'); @endphp
 <section class="section light-background">
   <div class="container">
-    <div class="section-header text-center mb-4">
-      <h2>{{ setting('page_team_section_heading','Leadership & Coordination') }}</h2>
+    <div class="section-header text-center mb-5">
+      <h2>{{ $leaders }}</h2>
       <p class="muted">{{ setting('page_team_section_subtitle','Current HIASWANA office bearers.') }}</p>
     </div>
-
-    <div class="row g-4">
-      @forelse($members as $member)
-      <div class="col-md-4 col-lg-3" data-aos="fade-up">
-        <div class="team-card card p-4 text-center h-100">
-          @if($member->photo)
-            <img src="{{ Storage::url($member->photo) }}" class="img-fluid rounded-circle mx-auto mb-3"
-                 alt="{{ $member->name }}" style="width:110px;height:110px;object-fit:cover;">
-          @else
-            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white mx-auto mb-3"
-                 style="width:110px;height:110px;font-size:2rem;">
-              {{ strtoupper(substr($member->name, 0, 1)) }}
-            </div>
-          @endif
-          <h5 class="mb-1">{{ $member->name }}</h5>
-          <small class="muted d-block mb-2">{{ $member->role }}</small>
-          @if($member->bio)
-            <p class="muted mb-0">{{ $member->bio }}</p>
-          @endif
-        </div>
+    {{-- President, then Vice President, then the other office bearers in their sort order --}}
+    <div class="tm-tiers">
+      @forelse($members->groupBy(fn ($m) => $m->tier())->sortKeys() as $tier => $people)
+      <div class="tm-grid">
+        @foreach($people as $member)
+          @include('partials.member-card', ['person' => $member, 'key' => 'team-' . $member->id, 'size' => [1 => 'lead', 2 => 'second'][$tier] ?? ''])
+        @endforeach
       </div>
       @empty
-      <div class="col-12 text-center text-muted py-4">Team information coming soon.</div>
+      <p class="text-center text-muted py-4 mb-0">Team information coming soon.</p>
       @endforelse
     </div>
   </div>
 </section>
 
 {{-- Committees --}}
-@if($committees->isNotEmpty())
-  @foreach($committees as $committee)
-  <section class="section {{ $loop->even ? 'light-background' : '' }}">
-    <div class="container">
-      <div class="section-header text-center mb-4">
-        <h2>{{ $committee->name }}</h2>
-        @if($committee->description)
-          <p class="muted">{{ $committee->description }}</p>
-        @endif
-      </div>
-      <div class="row g-4 justify-content-center">
-        @foreach($committee->members as $cm)
-        <div class="col-md-4 col-lg-3" data-aos="fade-up">
-          <div class="team-card card p-4 text-center h-100">
-            @if($cm->photo)
-              <img src="{{ Storage::url($cm->photo) }}" class="img-fluid rounded-circle mx-auto mb-3"
-                   alt="{{ $cm->name }}" style="width:110px;height:110px;object-fit:cover;">
-            @else
-              <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white mx-auto mb-3"
-                   style="width:110px;height:110px;font-size:2rem;">
-                {{ strtoupper(substr($cm->name, 0, 1)) }}
-              </div>
-            @endif
-            <h5 class="mb-1">{{ $cm->name }}</h5>
-            <small class="muted d-block mb-1">{{ $cm->role }}</small>
-            @if($cm->organization)
-              <small class="text-muted d-block mb-2">{{ $cm->organization }}</small>
-            @endif
-            @if($cm->bio)
-              <p class="muted mb-0 small">{{ $cm->bio }}</p>
-            @endif
-          </div>
-        </div>
-        @endforeach
-      </div>
+@foreach($committees as $committee)
+<section class="section {{ $loop->even ? 'light-background' : '' }}">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2>{{ $committee->name }}</h2>
+      @if($committee->description)<p class="muted">{{ $committee->description }}</p>@endif
     </div>
-  </section>
+    <div class="tm-grid tm-grid-compact">
+      @foreach($committee->members as $cm)
+        @include('partials.member-card', ['person' => $cm, 'key' => 'committee-' . $cm->id, 'size' => 'compact'])
+      @endforeach
+    </div>
+  </div>
+</section>
+@endforeach
+
+{{-- Full profiles, opened from the cards --}}
+@foreach($members->filter(fn ($m) => $m->bio) as $member)
+  @include('partials.member-details', ['person' => $member, 'key' => 'team-' . $member->id, 'group' => $leaders])
+@endforeach
+@foreach($committees as $committee)
+  @foreach($committee->members->filter(fn ($m) => $m->bio) as $cm)
+    @include('partials.member-details', ['person' => $cm, 'key' => 'committee-' . $cm->id, 'group' => $committee->name])
   @endforeach
-@endif
+@endforeach
 
 @endsection
