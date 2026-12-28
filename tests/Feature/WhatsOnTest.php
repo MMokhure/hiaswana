@@ -16,7 +16,9 @@ class WhatsOnTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Event::query()->delete(); // HELINA 2025 is added by a migration
+        // HELINA 2025 and the 2027 AGM are added by migrations
+        Event::query()->delete();
+        Meeting::query()->delete();
         Carbon::setTestNow('2027-03-10 10:00:00');
     }
 
@@ -67,6 +69,28 @@ class WhatsOnTest extends TestCase
         $this->get('/events')->assertSee('assets/img/P1.jpg');
     }
 
+    public function test_agm_2027_is_announced_after_migrating(): void
+    {
+        Carbon::setTestNow('2026-12-28 10:00:00');
+        $file = '2026_12_28_000400_add_participation_and_agm_2027.php';
+        $migrate = function () use ($file) {
+            $migration = require database_path('migrations/' . $file);
+            $migration->down();
+            $migration->up();
+        };
+        $migrate();
+        foreach (['/', '/events'] as $url) {
+            $this->get($url)->assertOk()->assertSee('Friday, 22 January 2027, time to be confirmed')
+                ->assertSee('Hybrid: physical and virtual')->assertDontSee('00:00')->assertDontSee('your invitation email');
+        }
+
+        // Already entered by an admin: their details stay and nothing is added twice.
+        Meeting::query()->update(['title' => 'Our AGM', 'starts_at' => '2027-01-22 09:00:00', 'show_on_site' => false]);
+        $migrate();
+        $this->assertSame(1, Meeting::count());
+        $this->get('/')->assertSee('Our AGM')->assertSee('22 January 2027, 09:00')->assertSee('Hybrid: physical and virtual');
+    }
+
     public function test_admin_can_set_the_new_fields(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
@@ -79,7 +103,8 @@ class WhatsOnTest extends TestCase
         $this->put(route('admin.events.update', Event::first()), array_diff_key($data, ['show_on_home' => 1]));
         $this->assertFalse(Event::first()->show_on_home);
 
-        $this->post(route('admin.meetings.store'), ['title' => 'AGM', 'type' => 'agm', 'status' => 'open', 'starts_at' => '2027-05-01T09:00', 'show_on_site' => '1'])->assertSessionHasNoErrors();
+        $this->post(route('admin.meetings.store'), ['title' => 'AGM', 'type' => 'agm', 'status' => 'open', 'starts_at' => '2027-05-01T09:00', 'show_on_site' => '1', 'participation' => 'hybrid'])->assertSessionHasNoErrors();
         $this->assertTrue(Meeting::first()->show_on_site);
+        $this->assertSame('hybrid', Meeting::first()->participation);
     }
 }

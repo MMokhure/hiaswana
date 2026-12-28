@@ -3,8 +3,9 @@
 <p>Dear {{ $invitation->member->name }},</p>
 <p>You are invited to the <strong>{{ $meeting->title }}</strong>.</p>
 <table cellpadding="0" cellspacing="0" style="margin:12px 0;font-size:14px;">
-  <tr><td style="color:#6b7280;padding-right:16px;">Date &amp; time</td><td><strong>{{ $meeting->starts_at->format('l, d F Y \a\t H:i') }}</strong></td></tr>
+  <tr><td style="color:#6b7280;padding-right:16px;">Date &amp; time</td><td><strong>{{ $meeting->whenLabel() }}</strong></td></tr>
   @if($meeting->venue)<tr><td style="color:#6b7280;padding-right:16px;">Venue</td><td>{{ $meeting->venue }}</td></tr>@endif
+  @if($meeting->participationLabel())<tr><td style="color:#6b7280;padding-right:16px;">Participation</td><td>{{ $meeting->participationLabel() }}</td></tr>@endif
   @if($meeting->rsvp_deadline)<tr><td style="color:#6b7280;padding-right:16px;">Please reply by</td><td>{{ $meeting->rsvp_deadline->format('d F Y H:i') }}</td></tr>@endif
 </table>
 @if($meeting->description)<p>{!! nl2br(e($meeting->description)) !!}</p>@endif

@@ -3,8 +3,9 @@
 <p>Dear {{ $invitation->member->name }},</p>
 <p>Thank you, your attendance at the <strong>{{ $meeting->title }}</strong> is confirmed.</p>
 <table cellpadding="0" cellspacing="0" style="margin:12px 0;font-size:14px;">
-  <tr><td style="color:#6b7280;padding-right:16px;">Date &amp; time</td><td><strong>{{ $meeting->starts_at->format('l, d F Y \a\t H:i') }}</strong></td></tr>
+  <tr><td style="color:#6b7280;padding-right:16px;">Date &amp; time</td><td><strong>{{ $meeting->whenLabel() }}</strong></td></tr>
   @if($meeting->venue)<tr><td style="color:#6b7280;padding-right:16px;">Venue</td><td>{{ $meeting->venue }}</td></tr>@endif
+  @if($meeting->participationLabel())<tr><td style="color:#6b7280;padding-right:16px;">Participation</td><td>{{ $meeting->participationLabel() }}</td></tr>@endif
 </table>
 <div style="text-align:center;border:1px solid #d6e4f5;background:#f5f9fd;border-radius:8px;padding:16px;margin:18px 0;">
   <div style="font-weight:bold;color:#264A9D;margin-bottom:6px;">Your entry pass</div>

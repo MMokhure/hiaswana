@@ -6,7 +6,7 @@
   <a href="{{ route('admin.meetings.show', $meeting) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
   <div>
     <h5 class="mb-0 fw-semibold">Check-in: {{ $meeting->title }}</h5>
-    <small class="text-muted">{{ $meeting->starts_at->format('l, d M Y H:i') }}</small>
+    <small class="text-muted">{{ $meeting->whenLabel('l, d M Y') }}</small>
   </div>
   <div class="ms-auto text-end">
     <div class="fs-3 fw-bold lh-1">{{ $stats['checked_in'] }} <span class="fs-6 text-muted fw-normal">/ {{ $stats['attending'] }} expected</span></div>

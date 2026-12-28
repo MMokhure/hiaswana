@@ -14,7 +14,7 @@
     @endif
   </div>
 </div>
-<p class="text-muted small mb-4">{{ $meeting->typeLabel() }} &middot; {{ $meeting->starts_at->format('d M Y H:i') }}. The PDF adds the agenda, attendance, apologies and closed voting results automatically.</p>
+<p class="text-muted small mb-4">{{ $meeting->typeLabel() }} &middot; {{ $meeting->whenLabel('d M Y') }}. The PDF adds the agenda, attendance, apologies and closed voting results automatically.</p>
 
 <div class="row g-4">
   <div class="col-lg-8">

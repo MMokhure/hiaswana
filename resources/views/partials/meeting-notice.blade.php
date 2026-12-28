@@ -8,12 +8,13 @@
     <span class="on-label">{{ $meeting->typeLabel() }}</span>
     <h3>{{ $meeting->title }}</h3>
     <ul class="on-meta">
-      <li><i class="bi bi-calendar-event"></i>{{ $meeting->starts_at->format('l, d F Y, H:i') }}</li>
+      <li><i class="bi bi-calendar-event"></i>{{ $meeting->whenLabel() }}</li>
       @if($meeting->venue)<li><i class="bi bi-geo-alt"></i>{{ $meeting->venue }}</li>@endif
+      @if($meeting->participationLabel())<li><i class="bi bi-people"></i>{{ $meeting->participationLabel() }}</li>@endif
       @if($meeting->rsvpOpen() && $meeting->rsvp_deadline)<li><i class="bi bi-reply"></i>Reply by {{ $meeting->rsvp_deadline->format('d F Y') }}</li>@endif
     </ul>
     <p class="on-note">
-      @if($meeting->rsvpOpen())Members: reply using the personal link in your invitation email.@endif
+      @if($meeting->rsvpOpen() && $meeting->invitations()->exists())Members: reply using the personal link in your invitation email.@endif
       @if(in_array($meeting->type, ['agm', 'sgm']))Fees must be up to date to vote.@endif
     </p>
     <div class="on-actions">

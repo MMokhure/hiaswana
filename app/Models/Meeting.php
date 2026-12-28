@@ -14,8 +14,14 @@ class Meeting extends Model
         'workshop' => 'Workshop / Event',
     ];
 
+    public const PARTICIPATION = [
+        'in_person' => 'In person',
+        'online'    => 'Virtual',
+        'hybrid'    => 'Hybrid: physical and virtual',
+    ];
+
     protected $fillable = [
-        'title', 'type', 'description', 'venue', 'starts_at', 'rsvp_deadline', 'status',
+        'title', 'type', 'description', 'venue', 'participation', 'starts_at', 'rsvp_deadline', 'status',
         'agenda', 'minutes', 'minutes_status', 'minutes_approved_at', 'max_proxies', 'show_on_site',
     ];
 
@@ -65,6 +71,22 @@ class Meeting extends Model
     public function typeLabel(): string
     {
         return self::TYPES[$this->type] ?? $this->type;
+    }
+
+    public function participationLabel(): ?string
+    {
+        return self::PARTICIPATION[$this->participation] ?? null;
+    }
+
+    /** A start at midnight means the time is not settled yet. */
+    public function timeLabel(): string
+    {
+        return $this->starts_at->format('H:i') === '00:00' ? 'Time to be confirmed' : $this->starts_at->format('H:i');
+    }
+
+    public function whenLabel(string $dateFormat = 'l, d F Y'): string
+    {
+        return $this->starts_at->format($dateFormat) . ', ' . lcfirst($this->timeLabel());
     }
 
     public function rsvpOpen(): bool

@@ -14,8 +14,9 @@
 <h1 style="font-size:17pt;margin-bottom:6px">Agenda: {{ $meeting->title }}</h1>
 <table class="meta">
   <tr><td class="muted">Date</td><td>{{ $meeting->starts_at->format('l, d F Y') }}</td></tr>
-  <tr><td class="muted">Time</td><td>{{ $meeting->starts_at->format('H:i') }}</td></tr>
+  <tr><td class="muted">Time</td><td>{{ $meeting->timeLabel() }}</td></tr>
   @if($meeting->venue)<tr><td class="muted">Venue</td><td>{{ $meeting->venue }}</td></tr>@endif
+  @if($meeting->participationLabel())<tr><td class="muted">Participation</td><td>{{ $meeting->participationLabel() }}</td></tr>@endif
 </table>
 <br>
 @if($meeting->agendaItems())

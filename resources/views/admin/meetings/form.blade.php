@@ -28,6 +28,7 @@
       <div class="col-md-4">
         <label class="form-label" for="starts_at">Starts</label>
         <input type="datetime-local" id="starts_at" name="starts_at" class="form-control" required value="{{ old('starts_at', $meeting->starts_at?->format('Y-m-d\TH:i')) }}">
+        <div class="form-text">Time not settled yet? Set it to 00:00 and it shows as "Time to be confirmed".</div>
       </div>
       <div class="col-md-4">
         <label class="form-label" for="rsvp_deadline">RSVP deadline (optional)</label>
@@ -41,9 +42,18 @@
           @endforeach
         </select>
       </div>
-      <div class="col-12">
+      <div class="col-md-8">
         <label class="form-label" for="venue">Venue</label>
         <input id="venue" name="venue" class="form-control" maxlength="255" value="{{ old('venue', $meeting->venue) }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="participation">Participation</label>
+        <select id="participation" name="participation" class="form-select">
+          <option value="">Not stated</option>
+          @foreach(\App\Models\Meeting::PARTICIPATION as $k => $label)
+            <option value="{{ $k }}" {{ old('participation', $meeting->participation) === $k ? 'selected' : '' }}>{{ $label }}</option>
+          @endforeach
+        </select>
       </div>
       <div class="col-12">
         <label class="form-label" for="agenda">Agenda <small class="text-muted">(one item per line; shown in the invitation, on the RSVP page and in the minutes)</small></label>
@@ -57,7 +67,7 @@
         <div class="form-check">
           <input class="form-check-input" type="checkbox" name="show_on_site" id="show_on_site" value="1" {{ old('show_on_site', $meeting->show_on_site) ? 'checked' : '' }}>
           <label class="form-check-label fw-semibold" for="show_on_site">Announce on the website</label>
-          <div class="form-text mt-0">Shows the title, date, venue and reply deadline to everyone on the home and events pages until the day has passed. The agenda and details stay private. If the venue is an online meeting link, leave this off or keep the link in the details instead.</div>
+          <div class="form-text mt-0">Shows the title, date, venue, participation and reply deadline to everyone on the home and events pages until the day has passed. The agenda and details stay private. If the venue is an online meeting link, leave this off or keep the link in the details instead.</div>
         </div>
       </div>
       <div class="col-12">
