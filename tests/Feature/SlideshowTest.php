@@ -24,7 +24,8 @@ class SlideshowTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSeeInOrder(['First <b>slide</b>', 'About the first', 'Second slide', 'Show slide 2 of 2'])
             ->assertDontSee('First <b>slide</b>', false)
-            ->assertDontSee('Switched off');
+            ->assertDontSee('Switched off')
+            ->assertDontSee('We bring together clinicians');
     }
 
     public function test_home_page_works_with_no_slides_or_an_untitled_one(): void

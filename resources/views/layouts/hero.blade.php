@@ -1,9 +1,7 @@
 <section id="hero" class="hero section dark-background">
   <div class="container hero-split">
-    <div class="hero-copy">
-      <h1>{{ setting('hero_title','Building a Connected, Data-Driven Health System') }}</h1>
-      <p class="hero-lead">{{ setting('hero_description','We bring together clinicians, technologists, academics, and policymakers to strengthen digital health and health information systems across Botswana.') }}</p>
-    </div>
+    {{-- For search engines and screen readers; the slides carry the visible wording --}}
+    <h1 class="visually-hidden">{{ setting('hero_title','Building a Connected, Data-Driven Health System') }}</h1>
     <div class="hero-show">
       @include('partials.slideshow', ['slides' => $heroSlides, 'fallback' => ['bg-img.jpeg', 'P1.jpg', 'about.jpeg'], 'label' => 'HIASWANA in pictures', 'eager' => true])
     </div>
