@@ -25,8 +25,9 @@
 
 <h1 style="font-size:16pt;margin-bottom:6px">{{ $meeting->title }}</h1>
 <table class="meta">
-  <tr><td class="muted">Date</td><td>{{ $meeting->starts_at->format('l, d F Y, H:i') }}</td></tr>
+  <tr><td class="muted">Date</td><td>{{ $meeting->whenLabel() }}</td></tr>
   @if($meeting->venue)<tr><td class="muted">Venue</td><td>{{ $meeting->venue }}</td></tr>@endif
+  @if($meeting->participationLabel())<tr><td class="muted">Participation</td><td>{{ $meeting->participationLabel() }}</td></tr>@endif
   <tr><td class="muted">Members present</td><td>{{ $present->count() }}</td></tr>
   <tr><td class="muted">Apologies</td><td>{{ $apologies->count() }}</td></tr>
 </table>

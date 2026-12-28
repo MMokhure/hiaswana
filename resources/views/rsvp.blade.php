@@ -4,8 +4,9 @@
   <div class="container mt-5 py-5">
     <span class="badge bg-info text-dark mb-2">{{ $meeting->typeLabel() }}</span>
     <h1 class="display-6 fw-bold mb-2">{{ $meeting->title }}</h1>
-    <p class="lead mb-0"><i class="bi bi-calendar-event me-1"></i> {{ $meeting->starts_at->format('l, d F Y \a\t H:i') }}
-      @if($meeting->venue)&nbsp;&middot;&nbsp;<i class="bi bi-geo-alt me-1"></i>{{ $meeting->venue }}@endif</p>
+    <p class="lead mb-0"><i class="bi bi-calendar-event me-1"></i> {{ $meeting->whenLabel() }}
+      @if($meeting->venue)&nbsp;&middot;&nbsp;<i class="bi bi-geo-alt me-1"></i>{{ $meeting->venue }}@endif
+      @if($meeting->participationLabel())&nbsp;&middot;&nbsp;<i class="bi bi-people me-1"></i>{{ $meeting->participationLabel() }}@endif</p>
   </div>
 </section>
 
@@ -25,6 +26,8 @@
               <ol style="margin-top:0">@foreach($meeting->agendaItems() as $item)<li>{{ $item }}</li>@endforeach</ol>
             @endif
             @if($meeting->rsvp_deadline)<p class="text-muted small">Please reply by {{ $meeting->rsvp_deadline->format('d F Y H:i') }}.</p>@endif
+
+            @if($meeting->contactList())<p class="small">For clarification, email @foreach($meeting->contactList() as $c){{ $loop->first ? '' : ' or ' }}{{ $c['name'] }} (<a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>)@endforeach.</p>@endif
 
             <p class="mb-3">Your current reply:
               @if($invitation->rsvp_status === 'attending')<span class="badge bg-success">Attending</span>

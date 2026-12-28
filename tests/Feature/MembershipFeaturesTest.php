@@ -408,7 +408,7 @@ class MembershipFeaturesTest extends TestCase
             'rsvp_deadline' => '2027-02-20T17:00', 'status' => 'open',
         ])->assertSessionHasNoErrors();
 
-        $this->assertSame('AGM 2027', Meeting::firstOrFail()->title);
+        $this->assertSame('AGM 2027', Meeting::latest('id')->firstOrFail()->title);
     }
 
     public function test_admin_pages_render(): void

@@ -55,8 +55,11 @@
   --contrast-color: #ffffff;
 }
 
-/* Smooth scroll */
-:root {
+/* Smooth scroll, switched on by main.js once the page has loaded */
+:root:not(.smooth-scroll) {
+  scroll-behavior: auto; /* Bootstrap turns it on by default */
+}
+:root.smooth-scroll {
   scroll-behavior: smooth;
 }
 
@@ -339,7 +342,7 @@ h6 {
   box-shadow: none;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1199px) {
   .header {
     padding-top: 0;
   }
@@ -1725,40 +1728,6 @@ section,
   color: #ffffff;
 }
 
-/* Hero slideshow - JavaScript-driven */
-.hero .slideshow {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-}
-.hero .slideshow .slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transform: scale(1.08);
-  will-change: opacity, transform;
-  transition: opacity 1.2s ease-in-out, transform 6s ease-out;
-}
-.hero .slideshow .slide.active {
-  opacity: 1;
-  transform: scale(1.00);
-  z-index: 2;
-}
-.hero .slideshow .slide video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.hero .slideshow .slide.leave {
-  opacity: 0;
-  transform: scale(1.08);
-  z-index: 1;
-}
-
 /* Text animations */
 .hero .hero-content .content-box h1 {
   animation: textPop 900ms cubic-bezier(.2,.9,.2,1) both;
@@ -1810,8 +1779,6 @@ section,
 
 /* Respect user's reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .hero .slideshow .slide { transition: none; }
-  .hero .slideshow .slide.active { opacity: 1; transform: none; }
   .hero .hero-content .content-box h1,
   .hero .hero-content .content-box p,
   .hero .hero-content .content-box .hero-description .word-animate { 
@@ -1969,10 +1936,6 @@ section,
 @media (max-width: 768px) {
   .hero .hero-wrapper {
     min-height: 500px;
-  }
-
-  .hero .hero-image::after {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.7) 100%);
   }
 
   .hero .hero-content .content-box h1 {
@@ -7234,11 +7197,6 @@ section,
 /*--------------------------------------------------------------
 # Contact Section
 --------------------------------------------------------------*/
-.contact .container {
-  max-width: 1280px;
-  margin-top:60px;
-}
-
 .contact .contact-wrapper {
   display: grid;
   grid-template-columns: 1fr;

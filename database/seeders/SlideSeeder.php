@@ -13,16 +13,18 @@ class SlideSeeder extends Seeder
             // Hero slides
             [
                 'title'      => 'Advancing Digital Health in Botswana',
-                'subtitle'   => 'Bringing together clinicians, technologists, academics, and policymakers to strengthen health information systems.',
-                'image_path' => 'assets/img/c2.jpg',
+                'subtitle'   => 'Dr. Benson Ncube (PhD), Vice President',
+                'image_path' => 'assets/img/slide-benson-ncube.jpg',
+                'focus'      => 'right',
                 'location'   => 'hero',
                 'sort_order' => 1,
                 'is_active'  => true,
             ],
             [
                 'title'      => 'Join the Health Informatics Community',
-                'subtitle'   => 'Connect with professionals shaping the future of digital health across Botswana and the region.',
-                'image_path' => 'assets/img/c3.jpg',
+                'subtitle'   => 'Dr. Kabelo Leonard Mauco (PhD), Secretary General',
+                'image_path' => 'assets/img/slide-kabelo-mauco.jpg',
+                'focus'      => 'right',
                 'location'   => 'hero',
                 'sort_order' => 2,
                 'is_active'  => true,

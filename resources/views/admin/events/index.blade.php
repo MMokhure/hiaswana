@@ -27,7 +27,7 @@
         <tr>
           <td class="ps-3 fw-medium">{{ $event->title }}</td>
           <td><span class="badge bg-secondary">{{ ucfirst($event->category) }}</span></td>
-          <td>{{ $event->event_date ? $event->event_date->format('M d, Y') : '—' }}</td>
+          <td class="text-nowrap">{{ $event->event_date ? $event->dateLabel() : '—' }}</td>
           <td>{{ $event->location ?: '—' }}</td>
           <td>
             @if($event->status === 'published')
@@ -35,6 +35,7 @@
             @else
               <span class="badge bg-secondary">Draft</span>
             @endif
+            @if($event->show_on_home)<span class="badge bg-info">Home page</span>@endif
           </td>
           <td>
             <a href="{{ route('admin.events.edit', $event) }}" class="btn btn-sm btn-outline-primary">

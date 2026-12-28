@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Slide extends Model
 {
-    protected $fillable = ['title', 'subtitle', 'image_path', 'video_path', 'location', 'sort_order', 'is_active'];
+    protected $fillable = ['title', 'subtitle', 'image_path', 'video_path', 'location', 'focus', 'sort_order', 'is_active'];
 
     protected $casts = ['is_active' => 'boolean'];
 

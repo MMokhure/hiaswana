@@ -32,19 +32,20 @@
   window.addEventListener('load', toggleScrolled);
   
   /**
-   * Animate nav menu items on page load
+   * Links such as /membership#payment: line the target up again once images and
+   * fonts have loaded, because they push the page down after the first jump.
    */
   window.addEventListener('load', () => {
-    const navItems = document.querySelectorAll('.navmenu > ul > li');
-    navItems.forEach((item, index) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(-10px)';
-      setTimeout(() => {
-        item.style.transition = 'all 0.6s ease-out';
-        item.style.opacity = '1';
-        item.style.transform = 'translateY(0)';
-      }, 100 + (index * 100));
-    });
+    const target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    // The scroll-in animation starts blocks lower down, so drop it around the target.
+    for (let el = target; el; el = el.parentElement) {
+      el.style.transition = 'none';
+      el.removeAttribute('data-aos');
+    }
+    setTimeout(() => {
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      document.documentElement.classList.add('smooth-scroll');
+    }, 150);
   });
 
   /**
@@ -250,180 +251,84 @@
 })();
 
 /**
- * Hero Section Slideshow - JavaScript-driven (supports any number of slides)
+ * Slideshows: a new photo every 7 seconds, each time with a different effect
+ * (photo-transitions.js), or a plain fade where effects cannot run.
  */
-(function() {
-  'use strict';
+document.querySelectorAll('[data-slideshow]').forEach((show) => {
+  const slides = [...show.querySelectorAll('.show-slide')];
+  const captions = [...show.querySelectorAll('.show-caption')];
+  const pause = show.querySelector('.show-pause');
+  let index = 0;
+  let timer = 0;
 
-  const heroSlideshow = document.querySelector('#heroSlideshow');
-  if (!heroSlideshow) return;
-
-  const slides = heroSlideshow.querySelectorAll('.slide');
-  if (slides.length === 0) return;
-
-  // Fallback: apply backgrounds from data-bg when not set inline
-  slides.forEach((slide) => {
-    if (slide.style.backgroundImage) return;
-    const bg = slide.getAttribute('data-bg');
-    if (bg) slide.style.backgroundImage = 'url("' + bg + '")';
+  const syncVideos = () => slides.forEach((slide, i) => {
+    const video = slide.querySelector('video');
+    if (!video) return;
+    if (i === index && !show.classList.contains('is-paused')) video.play().catch(() => {});
+    else video.pause();
   });
 
-  if (slides.length < 2) {
-    slides[0].classList.add('active');
-    return;
-  }
+  // The next photo comes after 7 seconds, unless paused or in a hidden tab
+  const wait = () => {
+    clearTimeout(timer);
+    if (slides.length < 2 || show.classList.contains('is-paused')) return;
+    timer = setTimeout(() => (document.hidden ? wait() : go(index + 1)), 7000);
+  };
 
-  let currentSlide = 0;
-  let slideInterval;
+  const setPaused = (paused) => {
+    show.classList.toggle('is-paused', paused);
+    if (pause) pause.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+    syncVideos();
+    wait();
+  };
 
-  function showSlide(index) {
-    slides.forEach((slide) => {
-      slide.classList.remove('active');
-      slide.classList.remove('leave');
-    });
-
-    const current = slides[index];
-    const prev = slides[(index - 1 + slides.length) % slides.length];
-
-    if (current) {
-      current.classList.add('active');
-    }
-    if (prev) {
-      prev.classList.add('leave');
-      // Remove leave class after transition
-      setTimeout(function() {
-        prev.classList.remove('leave');
-      }, 1200);
-    }
-
-    currentSlide = index;
-  }
-
-  function nextSlide() {
-    const next = (currentSlide + 1) % slides.length;
-    showSlide(next);
-  }
-
-  function startSlideshow() {
-    if (slideInterval) clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 6000); // Change slide every 6 seconds
-  }
-
-  function stopSlideshow() {
-    if (slideInterval) {
-      clearInterval(slideInterval);
-      slideInterval = null;
-    }
-  }
-
-  // Initialize
-  showSlide(0);
-  startSlideshow();
-
-  // Pause on hover
-  heroSlideshow.addEventListener('mouseenter', stopSlideshow);
-  heroSlideshow.addEventListener('mouseleave', startSlideshow);
-})();
-
-/* Ensure hero background video auto-plays and loops reliably */
-(function() {
-  try {
-    const heroVideo = document.querySelector('.hero .hero-image video');
-    if (!heroVideo) return;
-    // Ensure muted so autoplay is allowed
-    heroVideo.muted = true;
-    heroVideo.playsInline = true;
-    heroVideo.loop = true;
-
-    const safePlay = () => {
-      // Some browsers may reject autoplay; catch to avoid uncaught promise
-      const p = heroVideo.play();
-      if (p && p.then) p.catch(() => {});
-    };
-
-    // Try to play on load and when visibility changes
-    window.addEventListener('load', safePlay);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) safePlay();
-    });
-
-    // Fallback: if 'ended' fires, restart
-    heroVideo.addEventListener('ended', () => {
-      try { heroVideo.currentTime = 0; heroVideo.play(); } catch (e) {}
-    });
-  } catch (e) {
-    // ignore errors
-  }
-})();
-
-/**
- * About Section Slideshow
- */
-(function() {
-  'use strict';
-
-  const aboutSlideshow = document.querySelector('.about-slideshow');
-  if (!aboutSlideshow) return;
-
-  const slides = aboutSlideshow.querySelectorAll('.about-slide');
-  const indicators = document.querySelectorAll('.slideshow-indicators .indicator');
-  let currentSlide = 0;
-  let slideInterval;
-
-  // Fallback: apply backgrounds from data-bg when not set inline
-  slides.forEach((slide) => {
-    if (slide.style.backgroundImage) return;
-    const bg = slide.getAttribute('data-bg');
-    if (bg) slide.style.backgroundImage = 'url("' + bg + '")';
-  });
-
-  function showSlide(index) {
-    // Remove active class from all slides and indicators
-    slides.forEach((slide) => slide.classList.remove('active'));
-    indicators.forEach((indicator) => indicator.classList.remove('active'));
-
-    // Add active class to current slide and indicator
-    if (slides[index]) {
-      slides[index].classList.add('active');
-    }
-    if (indicators[index]) {
-      indicators[index].classList.add('active');
-    }
-
-    currentSlide = index;
-  }
-
-  function nextSlide() {
-    const next = (currentSlide + 1) % slides.length;
-    showSlide(next);
-  }
-
-  function startSlideshow() {
-    slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
-  }
-
-  function stopSlideshow() {
-    if (slideInterval) {
-      clearInterval(slideInterval);
-    }
-  }
-
-  // Initialize slideshow
-  if (slides.length > 0) {
-    showSlide(0);
-    startSlideshow();
-
-    // Pause on hover
-    aboutSlideshow.addEventListener('mouseenter', stopSlideshow);
-    aboutSlideshow.addEventListener('mouseleave', startSlideshow);
-
-    // Indicator click handlers
-    indicators.forEach((indicator, index) => {
-      indicator.addEventListener('click', () => {
-        stopSlideshow();
-        showSlide(index);
-        setTimeout(startSlideshow, 3000); // Resume after 3 seconds
+  const media = (i) => slides[i].querySelector('img, video');
+  const go = (to) => {
+    const last = index;
+    index = (to + slides.length) % slides.length;
+    // Drawn over the slides while they swap underneath; without it they fade
+    show.classList.remove('is-changing');
+    slides[index].classList.remove('is-still');
+    if (effects && index !== last) {
+      slides[index].classList.add('is-still');
+      const current = slides[index];
+      const running = effects.play(media(last), media(index), () => {
+        current.classList.remove('is-still');
+        show.classList.remove('is-changing');
       });
-    });
-  }
-})();
+      show.classList.toggle('is-changing', running);
+      if (!running) current.classList.remove('is-still');
+    }
+    [slides, captions].forEach((group) => group.forEach((el, i) => {
+      el.classList.toggle('is-active', i === index);
+    }));
+    // Fetch the next photo early so it never fades in blank.
+    const next = slides[(index + 1) % slides.length].querySelector('img');
+    if (next) next.loading = 'eager';
+    syncVideos();
+    wait();
+  };
+
+  // Visitors who ask for less motion get plain changes without effects.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setPaused(false);
+  if (slides.length < 2) return;
+
+  const effects = calm || !window.photoTransitions ? null : window.photoTransitions(show.querySelector('.show-frame'));
+  go(0);
+  pause.addEventListener('click', () => setPaused(!show.classList.contains('is-paused')));
+
+  // Swipe on touch screens
+  const frame = show.querySelector('.show-frame');
+  let startX = 0;
+  let startY = 0;
+  frame.addEventListener('touchstart', (e) => {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  frame.addEventListener('touchend', (e) => {
+    const x = e.changedTouches[0].clientX - startX;
+    const y = e.changedTouches[0].clientY - startY;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) go(index + (x < 0 ? 1 : -1));
+  }, { passive: true });
+});

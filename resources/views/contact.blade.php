@@ -1,5 +1,17 @@
 @extends('layouts.app')
 @section('content')
+
+<section class="page-hero section dark-background">
+  <div class="container mt-5 py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-5 fw-bold mb-3">Contact Us</h1>
+        <p class="lead">Questions about membership, events or working together? We'd like to hear from you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
    <!-- Contact Section -->
     <section id="contact" class="contact section">
 
@@ -56,10 +68,6 @@
                   </div>
                 </div>
             </div>
-
-              <div class="map-embed mt-4">
-                <iframe title="{{ setting('site_name','HIASWANA') }}" src="{{ setting('contact_map_url','https://www.google.com/maps?q=Gaborone,+Botswana') }}&output=embed" style="border:0; width:100%; height:220px; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
-              </div>
           </div>
 
           <div class="contact-form-panel">
@@ -67,7 +75,7 @@
               <h3>Send Us a Message</h3>
               <p>If you have questions or need support, contact us directly and our team will reply as soon as possible.</p>
 
-              <div class="d-grid gap-3">
+              <div class="contact-actions">
                 <a href="mailto:{{ setting('contact_email','info@hiaswana.co.bw') }}" class="btn-submit text-center">
                   Email Us <i class="bi bi-envelope-fill ms-2"></i>
                 </a>
@@ -83,6 +91,10 @@
                 </a>
                 @endif
               </div>
+            </div>
+
+            <div class="map-container">
+              <iframe title="{{ setting('site_name','HIASWANA') }}" src="{{ setting('contact_map_url','https://www.google.com/maps?q=Gaborone,+Botswana') }}&output=embed" allowfullscreen="" loading="lazy"></iframe>
             </div>
           </div>
 

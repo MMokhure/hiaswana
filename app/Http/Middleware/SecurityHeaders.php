@@ -27,7 +27,7 @@ class SecurityHeaders
             "img-src 'self' data: blob: https:",
             "font-src 'self' data: https:",
             "connect-src 'self' https:",
-            "frame-src 'self' https://www.facebook.com https://web.facebook.com",
+            "frame-src 'self' https://www.facebook.com https://web.facebook.com https://www.google.com https://maps.google.com",
             "upgrade-insecure-requests",
         ]);
 

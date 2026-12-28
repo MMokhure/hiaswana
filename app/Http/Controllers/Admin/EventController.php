@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Support\SiteImage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -26,11 +26,15 @@ class EventController extends Controller
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category'    => ['required', 'in:workshops,conference,webinars,forums'],
-            'event_date'  => ['nullable', 'date'],
+            'theme'       => ['nullable', 'string', 'max:255'],
+            'event_date'  => ['nullable', 'required_with:end_date', 'date'],
+            'end_date'    => ['nullable', 'date', 'after_or_equal:event_date'],
+            'link_url'    => ['nullable', 'url:http,https', 'max:500'],
             'location'    => ['nullable', 'string', 'max:255'],
             'image'       => ['nullable', 'image', 'max:2048'],
             'status'      => ['required', 'in:draft,published'],
         ]);
+        $data['show_on_home'] = $request->boolean('show_on_home');
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('events', 'public');
@@ -52,21 +56,21 @@ class EventController extends Controller
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category'    => ['required', 'in:workshops,conference,webinars,forums'],
-            'event_date'  => ['nullable', 'date'],
+            'theme'       => ['nullable', 'string', 'max:255'],
+            'event_date'  => ['nullable', 'required_with:end_date', 'date'],
+            'end_date'    => ['nullable', 'date', 'after_or_equal:event_date'],
+            'link_url'    => ['nullable', 'url:http,https', 'max:500'],
             'location'    => ['nullable', 'string', 'max:255'],
             'image'       => ['nullable', 'image', 'max:2048'],
             'status'      => ['required', 'in:draft,published'],
         ]);
+        $data['show_on_home'] = $request->boolean('show_on_home');
 
         if ($request->hasFile('image')) {
-            if ($event->image) {
-                Storage::disk('public')->delete($event->image);
-            }
+            SiteImage::delete($event->image);
             $data['image'] = $request->file('image')->store('events', 'public');
         } elseif ($request->boolean('remove_image')) {
-            if ($event->image) {
-                Storage::disk('public')->delete($event->image);
-            }
+            SiteImage::delete($event->image);
             $data['image'] = null;
         }
 
@@ -84,9 +88,8 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
-        if ($event->image) {
-            Storage::disk('public')->delete($event->image);
-        }
+        SiteImage::delete($event->image);
+        $event->sponsors->each->delete(); // removes their logo files too
         $event->delete();
         return redirect()->route('admin.events.index')->with('success', 'Event deleted.');
     }

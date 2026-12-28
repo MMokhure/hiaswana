@@ -13,7 +13,7 @@
 </section>
 
 <section class="section newsletter-section">
-  <div class="container-fluid newsletter-container">
+  <div class="container">
     <div class="row g-4 align-items-start newsletter-layout">
       <div class="col-12 col-xl-8" data-aos="fade-up">
         <div class="newsletter-facebook-card">

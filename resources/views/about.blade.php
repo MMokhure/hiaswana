@@ -8,9 +8,9 @@
       <div class="col-lg-7">
         <h1 class="display-5">{{ setting('page_about_title','HIASWANA') }}</h1>
         <p class="lead">{{ setting('page_about_subtitle','First Health Informatics Association in Botswana.') }}</p>
-        <div class="mt-4">
-          <a href="{{ url('/membership') }}" class="btn me-2 rounded-pill">{{ setting('join_cta_label','Join HIASWANA') }}</a>
-          <a href="{{ url('/contact') }}" class="btn btn-outline rounded-pill">Contact Us</a>
+        <div class="page-hero-actions">
+          <a href="{{ url('/membership') }}" class="btn btn-accent">{{ setting('join_cta_label','Join HIASWANA') }}</a>
+          <a href="{{ url('/contact') }}" class="btn btn-ghost">Contact Us</a>
         </div>
       </div>
       <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
@@ -60,10 +60,10 @@
 <!-- Call to Action -->
 <section class="section">
   <div class="container">
-    <div class="text-center" data-aos="fade-up">
+    <div class="about-cta-band text-center" data-aos="fade-up">
       <h2>Call to Action</h2>
       <p class="lead mb-4">Join us in transforming Botswana's healthcare through inclusive digital health technology.</p>
-      <a href="{{ url('/membership') }}" class="btn rounded-pill">Join Us</a>
+      <a href="{{ url('/membership') }}" class="btn btn-accent">Join Us</a>
     </div>
   </div>
 </section>

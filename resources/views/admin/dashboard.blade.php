@@ -4,7 +4,7 @@
 @section('content')
 <div class="row g-4 mb-4">
   <div class="col-sm-6 col-xl-3">
-    <div class="card border-0 shadow-sm">
+    <a href="{{ route('admin.events.index') }}" class="card border-0 shadow-sm h-100 stat-link">
       <div class="card-body d-flex align-items-center gap-3">
         <div class="rounded-3 p-3" style="background:#e8f4fd;">
           <i class="bi bi-calendar-event fs-4 text-primary"></i>
@@ -14,10 +14,10 @@
           <div class="fs-3 fw-bold">{{ $stats['events'] }}</div>
         </div>
       </div>
-    </div>
+    </a>
   </div>
   <div class="col-sm-6 col-xl-3">
-    <div class="card border-0 shadow-sm">
+    <a href="{{ route('admin.team.index') }}" class="card border-0 shadow-sm h-100 stat-link">
       <div class="card-body d-flex align-items-center gap-3">
         <div class="rounded-3 p-3" style="background:#e8fdf0;">
           <i class="bi bi-people fs-4 text-success"></i>
@@ -27,10 +27,10 @@
           <div class="fs-3 fw-bold">{{ $stats['team_members'] }}</div>
         </div>
       </div>
-    </div>
+    </a>
   </div>
   <div class="col-sm-6 col-xl-3">
-    <div class="card border-0 shadow-sm">
+    <a href="{{ route('admin.publications.index') }}" class="card border-0 shadow-sm h-100 stat-link">
       <div class="card-body d-flex align-items-center gap-3">
         <div class="rounded-3 p-3" style="background:#fdf4e8;">
           <i class="bi bi-journal-text fs-4 text-warning"></i>
@@ -40,10 +40,10 @@
           <div class="fs-3 fw-bold">{{ $stats['publications'] }}</div>
         </div>
       </div>
-    </div>
+    </a>
   </div>
   <div class="col-sm-6 col-xl-3">
-    <div class="card border-0 shadow-sm">
+    <a href="{{ route('admin.members.index') }}" class="card border-0 shadow-sm h-100 stat-link">
       <div class="card-body d-flex align-items-center gap-3">
         <div class="rounded-3 p-3" style="background:#fde8e8;">
           <i class="bi bi-person-check fs-4 text-danger"></i>
@@ -53,7 +53,7 @@
           <div class="fs-3 fw-bold">{{ $stats['members'] }}</div>
         </div>
       </div>
-    </div>
+    </a>
   </div>
 </div>
 
@@ -76,7 +76,7 @@
       <tbody>
         @forelse($latestMembers as $m)
         <tr>
-          <td class="ps-3">{{ $m->name }}</td>
+          <td class="ps-3">{{ trim($m->name . ' ' . $m->surname) }}</td>
           <td>{{ $m->email }}</td>
           <td>{{ $m->category }}</td>
           <td>
@@ -88,7 +88,7 @@
               <span class="badge bg-danger">Rejected</span>
             @endif
           </td>
-          <td>{{ $m->created_at->format('M d, Y') }}</td>
+          <td class="text-nowrap">{{ $m->created_at->format('M d, Y') }}</td>
         </tr>
         @empty
         <tr><td colspan="5" class="text-center py-4 text-muted">No applications yet.</td></tr>

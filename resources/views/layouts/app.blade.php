@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>{{ setting('site_name','HIASWANA') }} - {{ setting('site_tagline','Health Informatics Association of Botswana') }}</title>
+  <title>@hasSection('title')@yield('title') - {{ setting('site_name','HIASWANA') }}@else{{ setting('site_name','HIASWANA') }} - {{ setting('site_tagline','Health Informatics Association of Botswana') }}@endif</title>
   <meta name="description" content="{{ setting('site_description') }}">
   <meta name="keywords" content="{{ setting('site_keywords','health informatics, digital health, Botswana') }}">
 
@@ -27,7 +27,8 @@
   <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
   <link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
   <!-- Main CSS File -->
-  <link href="{{ asset('assets/css/main.css') }}?v={{ filemtime(public_path('assets/css/main.css')) }}&t={{ now()->timestamp }}" rel="stylesheet">
+  <link href="{{ asset('assets/css/main.css') }}?v={{ filemtime(public_path('assets/css/main.css')) }}" rel="stylesheet">
+  <link href="{{ asset('assets/css/theme.css') }}?v={{ @filemtime(public_path('assets/css/theme.css')) }}" rel="stylesheet">
 
 </head>
 

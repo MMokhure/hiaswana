@@ -25,7 +25,8 @@
   </div>
 </div>
 <p class="text-muted small mb-4">
-  {{ $meeting->typeLabel() }} &middot; {{ $meeting->starts_at->format('l, d M Y H:i') }}@if($meeting->venue) &middot; {{ $meeting->venue }}@endif
+  {{ $meeting->typeLabel() }} &middot; {{ $meeting->whenLabel('l, d M Y') }}@if($meeting->venue) &middot; {{ $meeting->venue }}@endif
+  @if($meeting->participationLabel()) &middot; {{ $meeting->participationLabel() }}@endif
   @if($meeting->rsvp_deadline) &middot; RSVP by {{ $meeting->rsvp_deadline->format('d M Y H:i') }}@endif
   &middot; <span class="badge {{ $meeting->rsvpOpen() ? 'bg-success' : 'bg-secondary' }}">{{ $meeting->rsvpOpen() ? 'Replies open' : 'Replies closed' }}</span>
 </p>
@@ -98,7 +99,7 @@
             <code>{{ $mem->membership_number ?? '—' }}</code>
             <div>@if($mem->isInGoodStanding())<span class="badge bg-success">Good standing</span>@else<span class="badge bg-danger">Not current</span>@endif</div>
           </td>
-          <td class="small">{{ $inv->invited_at?->format('M d, H:i') ?? 'Not emailed' }}</td>
+          <td class="text-nowrap small">{{ $inv->invited_at?->format('M d, H:i') ?? 'Not emailed' }}</td>
           <td>
             <form method="POST" action="{{ route('admin.meetings.rsvp', [$meeting, $inv]) }}">
               @csrf
