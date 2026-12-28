@@ -22,6 +22,8 @@
     </div>
     @endforeach
   </div>
+  @if($hasCaptions || $items->count() > 1)
+  <div class="show-foot">
   @if($hasCaptions)
   <div class="show-captions">
     @foreach($items as $item)
@@ -42,6 +44,8 @@
     <button type="button" class="show-btn" data-show="toggle" aria-label="Pause slideshow"><i class="bi bi-pause-fill"></i></button>
     <button type="button" class="show-btn" data-show="prev" aria-label="Previous slide"><i class="bi bi-arrow-left"></i></button>
     <button type="button" class="show-btn" data-show="next" aria-label="Next slide"><i class="bi bi-arrow-right"></i></button>
+  </div>
+  @endif
   </div>
   @endif
 </div>

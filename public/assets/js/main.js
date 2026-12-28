@@ -262,6 +262,15 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
   const toggle = show.querySelector('[data-show="toggle"]');
   let index = 0;
 
+  // Wide photos and videos are laid out differently from square posters (theme.css)
+  slides.forEach((slide) => {
+    const img = slide.querySelector('img');
+    if (!img) { slide.classList.add('is-wide'); return; }
+    const check = () => slide.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight * 1.2);
+    if (img.complete) check();
+    img.addEventListener('load', check);
+  });
+
   const syncVideos = () => slides.forEach((slide, i) => {
     const video = slide.querySelector('video');
     if (!video) return;
