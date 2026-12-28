@@ -308,3 +308,17 @@ main .list-group-item-action:hover { background: var(--soft); }
   .on-date-day { font-size: 1.4rem; }
   .on-date-month { margin: 0; }
 }
+
+/* ── Partners ────────────────────────────────────────────────────────── */
+.past-events + .partners { padding-top: 0; }
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; }
+.partner-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.partner-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.partner-body { flex: 1; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 36px); }
+.partner-body h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 8px; overflow-wrap: anywhere; }
+.partner-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); }
+.partner-foot a { color: var(--sky-ink); font-weight: 600; }
+@media (min-width: 768px) {
+  .partner-grid.is-single .has-photo { display: grid; grid-template-columns: 1fr 1fr; }
+  .partner-grid.is-single .has-photo > img { height: 100%; aspect-ratio: auto; min-height: 280px; }
+}

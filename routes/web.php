@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\MemberController;
@@ -41,7 +42,9 @@ Route::get('/', function () {
     }
     $whatsOn = \App\Support\WhatsOn::forHome();
 
-    return view('index', compact('heroSlides', 'aboutSlides', 'whatsOn'));
+    $partners = \App\Models\Partner::forHome();
+
+    return view('index', compact('heroSlides', 'aboutSlides', 'whatsOn', 'partners'));
 });
 Route::view('/about', 'about');
 Route::view('/contact', 'contact');
@@ -145,6 +148,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+        Route::resource('partners', PartnerController::class)->except(['show']);
         Route::resource('events', EventController::class)->except(['show']);
         Route::post('events/{event}/toggle', [EventController::class, 'toggle'])->name('events.toggle');
         Route::resource('team', TeamMemberController::class)->except(['show']);
