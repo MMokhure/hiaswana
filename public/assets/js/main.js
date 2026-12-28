@@ -259,6 +259,8 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
   const slides = [...show.querySelectorAll('.show-slide')];
   const captions = [...show.querySelectorAll('.show-caption')];
   const bars = [...show.querySelectorAll('.show-bar')];
+  const glows = [...show.querySelectorAll('.show-glow')];
+  const stage = show.classList.contains('show-stage');
   const toggle = show.querySelector('[data-show="toggle"]');
   let index = 0;
 
@@ -280,11 +282,18 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
 
   const go = (to) => {
     index = (to + slides.length) % slides.length;
-    [slides, captions, bars].forEach((group) => group.forEach((el, i) => {
+    [slides, captions, bars, glows].forEach((group) => group.forEach((el, i) => {
       el.classList.toggle('is-active', i === index);
       el.classList.toggle('is-done', i < index);
     }));
     bars.forEach((bar, i) => i === index ? bar.setAttribute('aria-current', 'true') : bar.removeAttribute('aria-current'));
+    if (stage) slides.forEach((slide, i) => {
+      // Steps from the current slide, the short way round: -1 is on its left, 1 on its right
+      let step = (i - index + slides.length) % slides.length;
+      if (step > slides.length / 2) step -= slides.length;
+      slide.dataset.step = Math.max(-2, Math.min(2, step));
+      slide.setAttribute('aria-hidden', i !== index);
+    });
     // Fetch the next photo early so it never fades in blank.
     const next = slides[(index + 1) % slides.length].querySelector('img');
     if (next) next.loading = 'eager';
@@ -302,6 +311,7 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
     bar.addEventListener('click', () => go(i));
     bar.addEventListener('animationend', () => go(index + 1));
   });
+  if (stage) slides.forEach((slide, i) => slide.addEventListener('click', () => { if (i !== index) go(i); }));
   show.querySelector('[data-show="prev"]').addEventListener('click', () => go(index - 1));
   show.querySelector('[data-show="next"]').addEventListener('click', () => go(index + 1));
   toggle.addEventListener('click', () => setPaused(!show.classList.contains('is-paused')));
