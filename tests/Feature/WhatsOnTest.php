@@ -91,6 +91,20 @@ class WhatsOnTest extends TestCase
         $this->get('/')->assertSee('Our AGM')->assertSee('22 January 2027, 09:00')->assertSee('Hybrid: physical and virtual');
     }
 
+    public function test_agm_2027_contacts_are_added_once(): void
+    {
+        $migration = require database_path('migrations/2026_12_28_000600_add_agm_2027_contacts.php');
+        $agm = $this->meeting(['starts_at' => '2027-01-22']);
+        $other = $this->meeting(['starts_at' => '2027-04-01']);
+        $migration->up();
+        $this->assertSame(['Fioana Kesalefa', 'Ogone Ganetsang'], array_column($agm->fresh()->contactList(), 'name'));
+        $this->assertNull($other->fresh()->contacts);
+
+        $agm->update(['contacts' => 'Someone Else; else@example.org']);
+        $migration->up();
+        $this->assertSame('Someone Else; else@example.org', $agm->fresh()->contacts);
+    }
+
     public function test_meeting_contacts_are_shown_and_checked(): void
     {
         $this->meeting(['contacts' => "First Contact; first@example.org\nSecond Contact; second@example.org"]);
