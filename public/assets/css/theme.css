@@ -325,6 +325,12 @@ main .list-group-item-action:hover { background: var(--soft); }
 .on-meta li { display: flex; gap: 10px; }
 .on-meta i { color: var(--sky-ink); }
 .on-note { color: var(--muted); margin-bottom: 18px; line-height: 1.65; }
+.on-contacts { margin-bottom: 18px; font-size: .95rem; }
+.on-contacts p { margin: 0 0 .25rem; font-weight: 600; }
+.on-contacts ul { list-style: none; margin: 0; padding: 0; }
+.on-contacts li { display: flex; flex-wrap: wrap; column-gap: .75rem; padding: .2rem 0; }
+.on-card .on-contacts li a:not(.btn) { color: #9fe0fa; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.on-card .on-contacts li a:not(.btn):hover { color: #fff; }
 .on-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 .on-card-meeting { background: linear-gradient(130deg, var(--brand-dark), var(--brand)); border: 0; color: #fff; }
 .on-card-meeting h3 { color: #fff; }

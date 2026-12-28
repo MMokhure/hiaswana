@@ -27,6 +27,8 @@
             @endif
             @if($meeting->rsvp_deadline)<p class="text-muted small">Please reply by {{ $meeting->rsvp_deadline->format('d F Y H:i') }}.</p>@endif
 
+            @if($meeting->contactList())<p class="small">For clarification, email @foreach($meeting->contactList() as $c){{ $loop->first ? '' : ' or ' }}{{ $c['name'] }} (<a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>)@endforeach.</p>@endif
+
             <p class="mb-3">Your current reply:
               @if($invitation->rsvp_status === 'attending')<span class="badge bg-success">Attending</span>
               @elseif($invitation->rsvp_status === 'declined')<span class="badge bg-secondary">Not attending</span>

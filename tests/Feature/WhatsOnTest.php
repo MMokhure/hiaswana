@@ -91,6 +91,18 @@ class WhatsOnTest extends TestCase
         $this->get('/')->assertSee('Our AGM')->assertSee('22 January 2027, 09:00')->assertSee('Hybrid: physical and virtual');
     }
 
+    public function test_meeting_contacts_are_shown_and_checked(): void
+    {
+        $this->meeting(['contacts' => "First Contact; first@example.org\nSecond Contact; second@example.org"]);
+        $this->get('/')->assertSee('First Contact')->assertSee('mailto:second@example.org', false)->assertDontSee('Ask a question');
+
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $data = ['title' => 'AGM', 'type' => 'agm', 'status' => 'open', 'starts_at' => '2027-05-01T09:00'];
+        $this->post(route('admin.meetings.store'), $data + ['contacts' => 'No address here'])->assertSessionHasErrors('contacts');
+        $this->post(route('admin.meetings.store'), $data + ['contacts' => "A Person; a@example.org\r\n\r\nB Person; b@example.org"])->assertSessionHasNoErrors();
+        $this->assertCount(2, Meeting::latest('id')->first()->contactList());
+    }
+
     public function test_admin_can_set_the_new_fields(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));

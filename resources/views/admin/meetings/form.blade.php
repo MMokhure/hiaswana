@@ -56,6 +56,11 @@
         </select>
       </div>
       <div class="col-12">
+        <label class="form-label" for="contacts">Contacts for questions <small class="text-muted">(one per line, as Name; email)</small></label>
+        <textarea id="contacts" name="contacts" rows="2" maxlength="1000" class="form-control">{{ old('contacts', $meeting->contacts) }}</textarea>
+        <div class="form-text">If the meeting is announced on the website, these names and addresses are public.</div>
+      </div>
+      <div class="col-12">
         <label class="form-label" for="agenda">Agenda <small class="text-muted">(one item per line; shown in the invitation, on the RSVP page and in the minutes)</small></label>
         <textarea id="agenda" name="agenda" rows="7" class="form-control" placeholder="Welcome and apologies&#10;Minutes of the previous AGM&#10;President's report&#10;Treasurer's report and financial statements&#10;Election of the Executive Committee&#10;Any other business">{{ old('agenda', $meeting->agenda) }}</textarea>
       </div>
@@ -67,7 +72,7 @@
         <div class="form-check">
           <input class="form-check-input" type="checkbox" name="show_on_site" id="show_on_site" value="1" {{ old('show_on_site', $meeting->show_on_site) ? 'checked' : '' }}>
           <label class="form-check-label fw-semibold" for="show_on_site">Announce on the website</label>
-          <div class="form-text mt-0">Shows the title, date, venue, participation and reply deadline to everyone on the home and events pages until the day has passed. The agenda and details stay private. If the venue is an online meeting link, leave this off or keep the link in the details instead.</div>
+          <div class="form-text mt-0">Shows the title, date, venue, participation, contacts and reply deadline to everyone on the home and events pages until the day has passed. The agenda and details stay private. If the venue is an online meeting link, leave this off or keep the link in the details instead.</div>
         </div>
       </div>
       <div class="col-12">

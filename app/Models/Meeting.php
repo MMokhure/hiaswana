@@ -21,7 +21,7 @@ class Meeting extends Model
     ];
 
     protected $fillable = [
-        'title', 'type', 'description', 'venue', 'participation', 'starts_at', 'rsvp_deadline', 'status',
+        'title', 'type', 'description', 'venue', 'participation', 'contacts', 'starts_at', 'rsvp_deadline', 'status',
         'agenda', 'minutes', 'minutes_status', 'minutes_approved_at', 'max_proxies', 'show_on_site',
     ];
 
@@ -76,6 +76,19 @@ class Meeting extends Model
     public function participationLabel(): ?string
     {
         return self::PARTICIPATION[$this->participation] ?? null;
+    }
+
+    /** @return array<int,array{name:string,email:string}> from one "Name; email" per line */
+    public function contactList(): array
+    {
+        return collect(preg_split('/\r?\n/', (string) $this->contacts))
+            ->map(function ($line) {
+                [$name, $email] = array_pad(array_map('trim', explode(';', $line, 2)), 2, '');
+
+                return ['name' => $name, 'email' => $email];
+            })
+            ->filter(fn ($c) => $c['name'] !== '' && filter_var($c['email'], FILTER_VALIDATE_EMAIL))
+            ->values()->all();
     }
 
     /** A start at midnight means the time is not settled yet. */

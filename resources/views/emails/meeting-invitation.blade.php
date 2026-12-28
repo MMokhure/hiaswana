@@ -16,5 +16,6 @@
 <p style="margin:24px 0;">
   <a href="{{ $invitation->rsvpUrl() }}" style="background:#264A9D;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold;">Reply to this invitation</a>
 </p>
+@if($meeting->contactList())<p style="font-size:13px;">For clarification, email @foreach($meeting->contactList() as $c){{ $loop->first ? '' : ' or ' }}{{ $c['name'] }} (<a href="mailto:{{ $c['email'] }}" style="color:#264A9D;">{{ $c['email'] }}</a>)@endforeach.</p>@endif
 <p style="font-size:13px;color:#6b7280;">Once you confirm, you'll receive an entry pass with a QR code to show at check-in.</p>
 @endsection

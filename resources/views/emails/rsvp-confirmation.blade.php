@@ -16,5 +16,6 @@
   @endif
   <div style="font-size:13px;margin-top:6px;">Check-in code: <strong style="letter-spacing:2px;">{{ $invitation->shortCode() }}</strong></div>
 </div>
+@if($meeting->contactList())<p style="font-size:13px;">For clarification, email @foreach($meeting->contactList() as $c){{ $loop->first ? '' : ' or ' }}{{ $c['name'] }} (<a href="mailto:{{ $c['email'] }}" style="color:#264A9D;">{{ $c['email'] }}</a>)@endforeach.</p>@endif
 <p style="font-size:13px;">Can't make it any more? <a href="{{ $invitation->rsvpUrl() }}" style="color:#264A9D;">Update your reply</a>.</p>
 @endsection

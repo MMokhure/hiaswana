@@ -17,9 +17,17 @@
       @if($meeting->rsvpOpen() && $meeting->invitations()->exists())Members: reply using the personal link in your invitation email.@endif
       @if(in_array($meeting->type, ['agm', 'sgm']))Fees must be up to date to vote.@endif
     </p>
+    @if($meeting->contactList())
+    <div class="on-contacts">
+      <p>For clarification, email:</p>
+      <ul>
+        @foreach($meeting->contactList() as $c)<li>{{ $c['name'] }} <a href="mailto:{{ $c['email'] }}?subject={{ rawurlencode($meeting->title) }}">{{ $c['email'] }}</a></li>@endforeach
+      </ul>
+    </div>
+    @endif
     <div class="on-actions">
       <a href="{{ url('/membership') }}#payment" class="btn btn-accent">Pay membership fees</a>
-      <a href="{{ url('/contact') }}" class="btn btn-ghost">Ask a question</a>
+      @if(! $meeting->contactList())<a href="{{ url('/contact') }}" class="btn btn-ghost">Ask a question</a>@endif
     </div>
   </div>
 </article>
