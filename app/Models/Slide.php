@@ -7,9 +7,11 @@ use Illuminate\Support\Facades\Storage;
 
 class Slide extends Model
 {
-    protected $fillable = ['title', 'subtitle', 'image_path', 'video_path', 'location', 'focus', 'sort_order', 'is_active'];
+    protected $fillable = ['title', 'subtitle', 'image_path', 'video_path', 'location', 'position_x', 'position_y', 'zoom', 'sort_order', 'is_active'];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'position_x' => 'integer', 'position_y' => 'integer', 'zoom' => 'integer'];
+
+    protected $attributes = ['position_x' => 50, 'position_y' => 0, 'zoom' => 100];
 
     protected function resolvePublicMediaUrl(?string $path, string $fallback = 'assets/img/bg-img.jpeg'): string
     {
@@ -45,6 +47,12 @@ class Slide extends Model
     public function getImageUrlAttribute(): string
     {
         return $this->resolvePublicMediaUrl($this->image_path, 'assets/img/bg-img.jpeg');
+    }
+
+    /** Where the photo sits in its frame, as CSS variables (used by theme.css). */
+    public function getFramingAttribute(): string
+    {
+        return sprintf('--x: %d%%; --y: %d%%; --zoom: %s', $this->position_x, $this->position_y, $this->zoom / 100);
     }
 
     public function getTypeAttribute(): string

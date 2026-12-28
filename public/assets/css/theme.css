@@ -149,15 +149,13 @@ section.hero { padding: var(--header-h) 0 0; background: linear-gradient(#0a0f1c
 .show-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .show-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
 .show-slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s ease; }
-.show-slide img, .show-slide video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
-/* The part of the photo to keep in view, chosen in the admin */
-.show-slide.focus-left :is(img, video) { object-position: 16% 0; }
-.show-slide.focus-right :is(img, video) { object-position: 82% 0; }
-/* A slow drift while a photo rests */
-.show-slide img { transform-origin: 0 0; }
+.show-slide img, .show-slide video { width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) var(--y, 0%); transform: scale(var(--zoom, 1)); transform-origin: var(--x, 50%) var(--y, 0%); display: block; }
+/* Position and zoom (--x, --y, --zoom) are set in the admin by dragging the photo.
+   The photo drifts slowly closer while it rests. */
 .show-slide.is-active:not(.is-still) img { animation: show-drift 9s linear both; }
 .show.is-paused .show-slide img { animation-play-state: paused; }
-@keyframes show-drift { to { transform: scale(1.06); } }
+@keyframes show-drift { to { transform: scale(calc(var(--zoom, 1) * 1.06)); } }
+@media (prefers-reduced-motion: reduce) { .show-slide.is-active:not(.is-still) img { animation: none; } }
 /* Transitions are drawn here (photo-transitions.js) */
 .show-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; visibility: hidden; }
 .show-canvas.is-on { visibility: visible; }

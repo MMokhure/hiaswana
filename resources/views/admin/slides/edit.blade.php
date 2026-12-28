@@ -13,7 +13,7 @@
   <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
 @endif
 
-<div class="card border-0 shadow-sm" style="max-width:760px">
+<div class="card border-0 shadow-sm" style="max-width:1040px">
   <div class="card-body p-4">
     <form method="POST" action="{{ route('admin.slides.update', $slide) }}" enctype="multipart/form-data">
       @csrf @method('PUT')

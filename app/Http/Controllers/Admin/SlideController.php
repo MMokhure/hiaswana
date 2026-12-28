@@ -28,7 +28,9 @@ class SlideController extends Controller
             'image'      => ['nullable', 'image', 'max:4096'],
             'video'      => ['nullable', 'file', 'mimes:mp4,mov,webm,ogg', 'max:20480'],
             'location'   => ['required', 'in:hero,about'],
-            'focus'      => ['nullable', 'in:left,right'],
+            'position_x' => ['sometimes', 'required', 'integer', 'between:0,100'],
+            'position_y' => ['sometimes', 'required', 'integer', 'between:0,100'],
+            'zoom'       => ['sometimes', 'required', 'integer', 'between:100,250'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active'  => ['nullable', 'boolean'],
         ]);
@@ -71,7 +73,9 @@ class SlideController extends Controller
             'image'      => ['nullable', 'image', 'max:4096'],
             'video'      => ['nullable', 'file', 'mimes:mp4,mov,webm,ogg', 'max:20480'],
             'location'   => ['required', 'in:hero,about'],
-            'focus'      => ['nullable', 'in:left,right'],
+            'position_x' => ['sometimes', 'required', 'integer', 'between:0,100'],
+            'position_y' => ['sometimes', 'required', 'integer', 'between:0,100'],
+            'zoom'       => ['sometimes', 'required', 'integer', 'between:100,250'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active'  => ['nullable', 'boolean'],
         ]);
