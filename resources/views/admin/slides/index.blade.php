@@ -36,7 +36,7 @@
         @forelse($slides->where('location','hero') as $slide)
         <tr>
           <td class="ps-3">
-            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" style="width:70px;height:45px;object-fit:cover;border-radius:4px;">
+            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" style="width:70px;height:45px;object-fit:cover;object-position:{{ $slide->position_x }}% {{ $slide->position_y }}%;border-radius:4px;">
           </td>
           <td class="fw-medium">{{ $slide->title ?: '—' }}</td>
           <td class="text-muted small">{{ Str::limit($slide->subtitle, 60) ?: '—' }}</td>
@@ -94,7 +94,7 @@
         @forelse($slides->where('location','about') as $slide)
         <tr>
           <td class="ps-3">
-            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" style="width:70px;height:45px;object-fit:cover;border-radius:4px;">
+            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" style="width:70px;height:45px;object-fit:cover;object-position:{{ $slide->position_x }}% {{ $slide->position_y }}%;border-radius:4px;">
           </td>
           <td class="fw-medium">{{ $slide->title ?: '—' }}</td>
           <td>{{ $slide->sort_order }}</td>

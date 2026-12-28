@@ -10,15 +10,15 @@
   $items = $slides->isNotEmpty()
       ? $slides->values()->map(fn ($s) => [
           'video' => $s->type === 'video' ? $local($s->media_url) : null,
-          'image' => $local($s->image_url), 'focus' => $s->focus, 'title' => $s->title, 'text' => $s->subtitle,
+          'image' => $local($s->image_url), 'framing' => $s->framing, 'title' => $s->title, 'text' => $s->subtitle,
       ])
-      : collect($fallback)->map(fn ($f) => ['video' => null, 'image' => asset('assets/img/' . $f), 'focus' => null, 'title' => null, 'text' => null]);
+      : collect($fallback)->map(fn ($f) => ['video' => null, 'image' => asset('assets/img/' . $f), 'framing' => null, 'title' => null, 'text' => null]);
   $hasCaptions = $items->contains(fn ($i) => $i['title'] || $i['text']);
 @endphp
 <div class="show {{ $full ? 'show-full' : '' }}" data-slideshow role="region" aria-roledescription="carousel" aria-label="{{ $label }}">
   <div class="show-frame">
     @foreach($items as $item)
-    <div class="show-slide {{ $loop->first ? 'is-active' : '' }} {{ $item['focus'] ? 'focus-' . $item['focus'] : '' }}">
+    <div class="show-slide {{ $loop->first ? 'is-active' : '' }}" @if($item['framing']) style="{{ $item['framing'] }}" @endif>
       @if($item['video'])
         <video muted loop playsinline preload="metadata" poster="{{ $item['image'] }}" src="{{ $item['video'] }}" aria-label="{{ $item['title'] ?: 'Video' }}"></video>
       @else

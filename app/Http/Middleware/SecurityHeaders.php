@@ -25,6 +25,7 @@ class SecurityHeaders
             "script-src 'self' 'unsafe-inline' https:",
             "style-src 'self' 'unsafe-inline' https:",
             "img-src 'self' data: blob: https:",
+            "media-src 'self' blob:",
             "font-src 'self' data: https:",
             "connect-src 'self' https:",
             "frame-src 'self' https://www.facebook.com https://web.facebook.com https://www.google.com https://maps.google.com",

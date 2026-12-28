@@ -9,7 +9,7 @@
   <h5 class="mb-0 fw-semibold">Add New Slide</h5>
 </div>
 
-<div class="card border-0 shadow-sm" style="max-width:760px">
+<div class="card border-0 shadow-sm" style="max-width:1040px">
   <div class="card-body p-4">
     <form method="POST" action="{{ route('admin.slides.store') }}" enctype="multipart/form-data">
       @csrf
