@@ -88,6 +88,19 @@ Route::get('/publications', function () {
     return view('publications', compact('publications'));
 });
 
+Route::get('/publications/helina-2025', function () {
+    return view('helina.index', [
+        'abstracts' => \App\Support\HelinaAbstracts::all(),
+        'countries' => \App\Support\HelinaAbstracts::countries(),
+    ]);
+})->name('helina.index');
+Route::get('/publications/helina-2025/{number}', function (int $number) {
+    $abstract = \App\Support\HelinaAbstracts::find($number) ?? abort(404);
+    [$prev, $next] = \App\Support\HelinaAbstracts::neighbours($number);
+
+    return view('helina.show', compact('abstract', 'prev', 'next'));
+})->whereNumber('number')->name('helina.show');
+
 Route::get('/membership', function () {
     return view('membership');
 });

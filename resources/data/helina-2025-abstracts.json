@@ -1,0 +1,900 @@
+[
+ {
+  "number": 1,
+  "title": "The Role of mHealth and Virtual Care in Enhancing Diabetes Self-Care: A Meta-Analysis",
+  "authors": "Kenni Wojujutari Ajele and Erhabor Sunday Idemudia",
+  "affiliation": "Faculty of Humanities, North-West University, South Africa",
+  "country": "South Africa",
+  "keywords": [
+   "Mobile Health",
+   "Virtual Care",
+   "Diabetes Self-Management",
+   "Glycemic Control",
+   "Digital Health Interventions"
+  ],
+  "abstract": "Aim: Mobile health (mHealth) and virtual care technologies are increasingly used to improve diabetes self-management and glycemic control. However, the effectiveness of these interventions remains unclear. This meta-analysis evaluates the effect of mHealth and virtual care solutions on diabetes self-care behaviours and glycemic control among adults with type 1 (T1DM) and type 2 diabetes (T2DM). Methods: A systematic search of Google Scholar, Web of Science, Scopus, ScienceDirect, EBSCOhost, and PubMed identified 23 RCTs involving 9,526 participants published between 2001 and 2024. Data were analysed using random-effects models, and heterogeneity was assessed with I² statistics. Funnel plots and Egger’s test were used to evaluate publication bias. Results: mHealth interventions were significantly associated with improved self-care (SMD = 0.45, 95% CI [0.24–0.46], p < 0.0001) and moderate improvements in glycemic control (SMD = −0.28, 95% CI [−0.40 to −0.16], p < 0.0001). Specific self-care behaviours included medication adherence (SMD = 0.42, 95% CI [0.30–0.54]), dietary management (SMD = 0.36, 95% CI [0.24–0.48]), physical activity (SMD = 0.33, 95% CI [0.21–0.45]), and glucose monitoring (SMD = 0.38, 95% CI [0.26–0.50]). Despite high heterogeneity (I² = 97.4%), indicated minimal publication bias. Conclusions: mHealth and virtual care technologies can improve diabetes self-care and glycemic outcomes. Future research should focus on standardization, long-term effects, and cultural adaptations to optimize these interventions."
+ },
+ {
+  "number": 2,
+  "title": "Experience of Establishing Telemedicine Services in Tanzania",
+  "authors": "Sosthenes Bagumhe and Silvanus Ilomo",
+  "affiliation": "Tanzania Health Informatics Association (TAHIA) and Ministry of Health in Tanzania",
+  "country": "Tanzania",
+  "keywords": [
+   "Access to Specialized Services",
+   "Telemedicine for Patient convenience",
+   "Paving the way for archiving Universal Health Coverage",
+   "Telemedicine for lowering medical costs"
+  ],
+  "abstract": "The United Republic of Tanzania (URT) through HSSPV has been in constant efforts of attaining a sustainable level of quality health provision in the country. Regional Referral Hospitals (RRH) in Tanzania is one of the top levels in the hierarchy of providing health services in the country. However, the human resources for health remains a challenge in Tanzania with the actual number of health workers available estimated to be 63,447 thus producing a gap of 82,007 which is about 56.38% (HRH Strategic Plan 2014-2019) of the needs. The country also observes inequitable distribution of health facilities and health staff with most staff preferring to work in the urban rather than rural areas due to poor working and living environment. This shortage of staff affects the provision of quality healthcare services at the health facilities and sometimes leads to irrational referrals to other healthcare facilities. In this regard, the Ministry of Health (MOH) through its Directorate of Curative Services (DCS) and Directorate of Information and Technology (DICT) pondered the potential of ICT in increasing access to specialized healthcare services to rural communities through the use of Telemedicine. Some of the notable Telemedicine initiatives in the country include: • National Telemedicine Pilot Project coordinated by Muhimbili National Hospital and implemented by DIT • World Bank Telemedicine Project previously coordinated by President’s Office Public Service Management and Good Governance (RCIP) • UNESCO Telemedicine Project at Ololosokwani coordinated by MUHAS • Tanzania Telemedicine Network coordinated by the Health Department of Evangelical Lutheran Church of Tanzania."
+ },
+ {
+  "number": 3,
+  "title": "Systematic Review of Barriers and Facilitators to Digital Health Technology Interventions for Chronic Disease Management in Ethiopia: Insights for Implementing Digital Health in Developing Countries",
+  "authors": "Jibril Bashir Adem, Tewodros Desalegn Nebi, Legesse Tadesse Wodajo and Siraj Muhidin Degefa",
+  "affiliation": "Department of Public Health, College of Health Science, Arsi University, Asella, Ethiopia",
+  "country": "Ethiopia",
+  "keywords": [
+   "Digital Health Technology",
+   "Barriers and Facilitators",
+   "Chronic Diseases",
+   "Systematic Review"
+  ],
+  "abstract": "Introduction: Non-communicable diseases (NCDs) are a global health crisis that is becoming more widespread and pose a serious threat to public health, threatening economic and social advancement all over the world. The potential application of digital health technology (DHT) has been recognized by the WHO as a unique capacity to solve the challenges of NCDs management, especially for middle- and low-income countries. Although Ethiopia's healthcare delivery system has seen tremendous advancements and initiatives in the use of DHTs for chronic disease management, no major changes have been made, and no comprehensive investigation has been conducted to date to evaluate the barriers and facilitators for the use of DHTs in this regard. Therefore, this study aims to assess the barriers to and facilitators of DHT utilization for chronic disease management in Ethiopia. Methods: A systematic review of the literature was conducted following PRISMA guidelines and using the PICOS approach to develop research questions and search strategies. Studies were identified through PubMed, Cochrane, HINARI search and other gray literature between March and April 2024. Data was extracted and organized using a standardized Excel sheet, and a descriptive thematic analysis was performed to categorize and summarize the findings. Results were presented in tables and diagrams, offering a comprehensive overview of the evidence. Results: This review included 16 articles that fulfilled inclusion criteria and identified key barriers to using DHTs for chronic disease management, including a lack of technological understanding, negative attitudes, and limited access to necessary resources. Facilitators for DHT use included perceived usefulness and ease of use, positive attitudes towards e-health and telemedicine, and better access to digital tools and internet connectivity. Conclusions and recommendations: This review highlights the need for the health system to effectively address both barriers and facilitators throughout DHTs initiatives. Promoting facilitators and addressing barriers with targeted strategies is crucial for improving the design, implementation, scaling, and sustainability of DHTs. Developing strategies to enhance the future effectiveness and sustainability of DHTs is essential."
+ },
+ {
+  "number": 5,
+  "title": "Building Sustainable Community Health Information Systems for Health Equity in Africa",
+  "authors": "Tabrez Maner and Dhanraj Bhosale",
+  "affiliation": "Flexrad",
+  "country": "India",
+  "keywords": [
+   "Community Health Information Systems (CHIS)",
+   "Health Equity in Africa",
+   "Teleradiology",
+   "Digital Health Infrastructure",
+   "Mobile Health (mHealth)",
+   "Data-Driven Decision-Making",
+   "Health Data and Analytics",
+   "Sustainable Healthcare Systems",
+   "Diagnostic Innovation",
+   "Resource-Constrained Settings"
+  ],
+  "abstract": "Community Health Information Systems (CHIS) serve as a cornerstone for advancing health equity by enabling communities to access precise and timely health-related information. These systems empower decision-makers, healthcare providers, and community members to identify health needs, allocate resources effectively, and implement interventions that address disparities. This study provides a comprehensive analysis of the state of CHIS in Africa, with a specific focus on the challenges, innovative advancements, and successful practices that define their implementation and use. Employing a robust mixed-methods approach, this research integrates findings from case studies, survey data, and an extensive review of existing literature. The study identifies key barriers impeding the effectiveness of CHIS, including inadequate infrastructure, fragmented and inconsistent data systems, limited technical expertise, and workforce shortages. These challenges often result in inefficiencies and hinder the potential of CHIS to drive meaningful improvements in health outcomes. Despite these obstacles, the research highlights notable innovations that have emerged across the continent. Among these are the integration of mobile health (mHealth) technologies, participatory community data collection models, and the emerging role of Teleradiology, which leverages digital technologies to enhance diagnostic capabilities in underserved areas. Teleradiology, a subset of telemedicine, is identified as a pivotal tool within CHIS, particularly for addressing diagnostic gaps in radiological services across remote and rural settings. It facilitates the transmission of medical imaging data to specialized radiologists for interpretation, enabling timely diagnosis and management of conditions such as tuberculosis, cancer, and trauma-related injuries. By integrating Teleradiology into CHIS, health systems can reduce diagnostic delays, improve patient outcomes, and optimize the utilization of scarce radiological expertise. Additionally, the study underscores the importance of scalable Teleradiology platforms that are interoperable with existing CHIS infrastructure, ensuring seamless data flow and comprehensive patient records. The findings emphasize the critical role of CHIS in improving healthcare delivery, particularly in resource-limited settings, by enabling better planning, resource allocation, and monitoring of health programs. The study concludes with actionable recommendations for strengthening CHIS in Africa. These include investing in scalable and interoperable data systems, expanding Teleradiology networks to bridge diagnostic inequities, building the capacity of the health workforce through training and development, and enacting supportive policies to ensure the sustainability of these systems. Emphasis is placed on fostering partnerships among governments, non-governmental organizations, and private sector stakeholders to drive coordinated efforts. By addressing the sub-theme of \"Health Data and Analytics,\" this research contributes to the broader discourse on developing sustainable health systems in Africa. It emphasizes the transformative potential of CHIS, augmented by innovations like Teleradiology, to bridge health inequities, enhance healthcare accessibility, and build resilient health systems capable of meeting the diverse needs of communities across the continent."
+ },
+ {
+  "number": 6,
+  "title": "Building Sustainable and Resilient Client-Centered Health Informatics Systems for Health Equity in Africa: A Case of Patient-Centered Care",
+  "authors": "Ndabaka Kenosi and Dr Kanos Matyokurehwa",
+  "affiliation": "Botho University",
+  "country": "Botswana",
+  "keywords": [
+   "Patient Centered Care",
+   "Health Informatics",
+   "Health Equity",
+   "Sustainability"
+  ],
+  "abstract": "Health equity is an urgent issue throughout Africa, characterized by disparities in healthcare access, outcomes, and resource distribution. This paper investigates how the principles of patient-centered care can be integrated into health informatics systems to develop sustainable and resilient healthcare frameworks. By analyzing significant challenges and proposing innovative solutions tailored to the African context, this paper illustrates how health informatics can help close equity gaps, enhance patient outcomes, and empower local communities. This paper uses a qualitative methodology, gathering information from peer-reviewed journals, case studies, and reports concerning health informatics and patient-centered care in Africa. The approach encompasses - Analyzing both academic and gray literature to pinpoint best practices, obstacles, and emerging trends within patient-centered health informatics, showcasing effective implementations of health informatics systems in Africa, emphasizing their outcomes centered on patients and utilizing frameworks such as the Donabedian quality model (conceptual framework used to evaluate the quality of healthcare services) to assess how well informatics systems improve patient care. The results emphasize strategies for creating adaptable systems that fit diverse cultural, infrastructural, and resource needs, ultimately promoting a healthier and more equitable future for the African continent."
+ },
+ {
+  "number": 8,
+  "title": "An Artificial Intelligence-Based Chatbot for Nutrition Advice and Education: A Potential Tool for Community Awareness (Lishe Yetu AI Chatbot)",
+  "authors": "Rajabu Simba and Augustino Mwogosi",
+  "affiliation": "University of Dodoma",
+  "country": "Tanzania",
+  "keywords": [
+   "Artificial Intelligence",
+   "Nutrition Chatbot",
+   "Personalized Dietary Advice"
+  ],
+  "abstract": "Introduction Malnutrition, including undernutrition and overnutrition, remains a global health concern. Effective community awareness and education are crucial to combating these issues. However, access to reliable, personalized, and timely nutrition advice is limited, especially in underserved areas specifically in Tanzania. Artificial intelligence (AI) is increasingly used in healthcare. AI-based chatbots can act as automated conversational agents, capable of promoting health and providing education at any time. The Lishe Yetu AI chatbot was developed as an innovative solution to bridge this gap by providing accurate and interactive nutrition advice and education. The objective of this study was to develop and evaluate a user-friendly nutrition chatbot, Lishe Yetu, aimed at addressing the challenges of malnutrition and providing personalized, culturally relevant dietary guidance in underserved areas of Tanzania. Methods. The chatbot was developed using advanced natural language processing (NLP) algorithms and trained on extensive datasets encompassing nutritional science, dietary guidelines, and culturally specific food practices. To evaluate its effectiveness, usability studies were conducted focusing on user engagement, accuracy, and the impact on knowledge retention in Tanzania. A total of 200 participants, representing diverse demographics and socio-economic backgrounds, were enrolled in the study. Data collection involved surveys and feedback mechanisms to measure interaction satisfaction, learning outcomes, and the intent to adopt healthier behaviors. The study employed a mixed-methods approach, combining quantitative knowledge assessments with qualitative feedback to comprehensively evaluate the chatbot's usability and overall impact Results The Lishe Yetu AI chatbot demonstrated a high level of user engagement, with over 85% of participants rating the interaction as informative and easy to use. Knowledge retention tests showed a 40% improvement in understanding basic nutritional concepts. Furthermore, 65% of users reported intentions to adopt healthier dietary practices after using the chatbot. The findings highlighted the tool's potential in promoting nutrition literacy and fostering positive behavior change. Conclusions The Lishe Yetu AI chatbot presents a scalable and accessible approach to delivering nutrition education and advice, especially in resource-constrained settings in Tanzania. Its use of AI technology enables personalized, culturally relevant interactions, making it a valuable tool for community awareness. Our study revealed that such chatbots hold great potential in raising awareness and fostering healthier behaviors. Future iterations aim to integrate advanced features, such as dietary tracking and integration with local health services, to further enhance its impact."
+ },
+ {
+  "number": 10,
+  "title": "Barriers and Facilitators to Big Data Adoption in African Health Systems:A Systematic Review",
+  "authors": "Panashe Nyengera",
+  "affiliation": "Midlands State University",
+  "country": "Zimbabwe",
+  "keywords": [
+   "Big data analytics",
+   "Health informatics",
+   "Data governance"
+  ],
+  "abstract": "The adoption of big data analytics in African health systems holds transformative potential to enhance health outcomes, optimize resource allocation, and inform data-driven decision making. However, the integration of these technologies faces significant barriers, including inadequate infrastructure, fragmented data governance, and a shortage of skilled professionals. This systematic review adheres to the Preferred Reporting Items for Systematic Reviews and Meta-Analyses guidelines and it aims to outline the barriers and facilitators affecting the adoption of big data within the healthcare systems of Africa. The research is examining peer-reviewed articles, conference proceedings and grey literature from databases such as PubMed in the last 15 years. Thematic analysis, so far, has uncovered key barriers, including systemic issues like limited financial resources, poor technical expertise, and inconsistent data governance policies. Conversely, notable facilitators are emerging, such as investments in capacity building, and the establishment of robust digital infrastructures. Contextual factors unique to diverse African regions will also be examined to identify localized challenges and opportunities. The findings of this study will provide actionable insights for policymakers, healthcare professionals, and technology stakeholders, offering practical recommendations to address barriers and increase facilitators. By focusing on the unique challenges within African health systems, this research aims to support the development of more equitable, efficient, and data-driven healthcare frameworks across the continent. This study also aims to highlight the urgent need for coordinated efforts to embrace the transformative power of big data in healthcare, paving the way for improved population health outcomes and strengthened health systems."
+ },
+ {
+  "number": 11,
+  "title": "Leveraging mHealth Applications to Enhance Adolescent and Youth Sexual and Reproductive Health and Rights in Lodwar’s Youth-Friendly Clinics, Kenya",
+  "authors": "Brian Odenyo and Joice Kiarie",
+  "affiliation": "Kenya Malaria Youth Corps (KeMYC)",
+  "country": "Kenya",
+  "keywords": [
+   "m-health",
+   "telehealth",
+   "innovation",
+   "Adolescents",
+   "youths"
+  ],
+  "abstract": "Background: Adolescents and youth in Lodwar face significant barriers to accessing Sexual and Reproductive Health and Rights (SRHR) services, including stigma, limited healthcare resources, and geographical challenges. Youth-friendly clinics have been established to address these issues, but gaps in service delivery remain. Mobile health (mHealth) applications such as Nivi and SMS offer a promising solution to enhance SRHR by providing discreet, accessible, and youth-centered information and services. This study investigates the role of mHealth applications in improving SRHR outcomes among adolescents and youth in Lodwar. Methodology: A mixed-methods approach was used, combining quantitative and qualitative data. Surveys were conducted with 300 adolescents and youth attending youth-friendly clinics to measure mHealth app usage and impact on SRHR knowledge and behaviors. Focus group discussions and interviews with healthcare providers explored the perceived benefits and challenges of integrating mHealth into SRHR service delivery. Usability testing evaluated app design and user experience. Results: Preliminary findings show that mHealth applications have increased SRHR service utilization by 40%, particularly in contraceptive access and STI prevention education. Key features valued by users include confidentiality, localized content, and ease of access. Barriers include limited internet connectivity, digital literacy gaps, and cultural stigmas surrounding SRHR topics. Knowledge Contribution: The study highlights mHealth applications as effective tools for bridging SRHR service gaps among adolescents and youth in resource-constrained settings like Lodwar. Recommendations include incorporating offline functionality, expanding digital literacy programs, and fostering community acceptance of technology-driven SRHR interventions. These findings provide a foundation for scaling up mHealth innovations in similar contexts."
+ },
+ {
+  "number": 12,
+  "title": "Interoperability of Electronic Health Records for Health Information Exchange among private practicing physicians in the Harare and Bulawayo Metropolitan provinces",
+  "authors": "Mehluli Masuku",
+  "affiliation": "Sorbonne University - Abu Dhabi",
+  "country": "United Arab Emirates",
+  "keywords": [
+   "Electronic Health Records",
+   "Interoperability",
+   "Private practicing physicians"
+  ],
+  "abstract": "Interoperability between healthcare systems promotes health information exchange (HIE) between healthcare facilities, improving the national health information system of a country, which in turn, results in better health outcomes in a country. Interoperability standards include two broad categories, namely content standards such as Health Level Seven (HL7), Consolidated Clinical Document Architecture (C-CDA) standard, Digital Imaging Communications in Medicine (DIMCOM) and many others, and nomenclature standards such as the International Classification of Diseases (ICD), Logical Observation Identifiers Names and Codes (LOINC) and many others. There are administrative standards as well, that cover administrative issues such as privacy and confidentiality considerations. In 2016, Zimbabwe’s Ministry of Health and Child Care (MoHCC) rolled out a national electronic record known as ImpiloEHR which is meant to facilitate HIE and create a single health record for each patient that is accessible from any public healthcare facility in the country. This means that patient health data will be accessible from any public healthcare facility across the country. However, ImpiloEHR is limited to public healthcare facilities, leaving private healthcare facilities off the “interoperability and information grid”. This implies that the extent of, and barriers to interoperability between EHRs in private healthcare facilities in the country remains unknown. Furthermore, most documented studies have focused on public healthcare facilities, leaving the status quo, experiences and challenges of private healthcare facilities unamplified. Patients move between different private healthcare facilities seeking alternative opinions. It will be ideal for such private healthcare facilities to be able to seamlessly share patient records or data through HIE. This calls for interoperability between private healthcare facilities in the country. The study investigates the barriers and/or challenges associated with interoperability between EHRs systems for private practicing physicians in the Bulawayo and Harare metropolitan provinces. The study employs interviews and questionnaires to explore the nature and type of EHRs interoperability (if any), the interoperability standards that EHRs operate on (if any), and the barriers to EHRs interoperability between EHRs systems at private practicing physicians in the Harare and Bulawayo Metropolitan provinces. A list of registered private practicing physicians will be obtained from the Medical and Dental Practitioners Council of Zimbabwe in order to target the bona fide private practicing physicians in the country. Findings: Pending. Recommendations: Pending"
+ },
+ {
+  "number": 13,
+  "title": "Evaluating the Performance of AI-Powered Diagnostic Tools for Mpox Detection in Low-Resource Settings: A Focus on Lesion-Based Diagnosis",
+  "authors": "Oluwatobi Adewumi, Ismail Tijani, Liu Chiko, Shamsudeen Yusuf, Raphael Oyeniji, David Okello, Million Molla and Joseph Ajibodu",
+  "affiliation": "InnovateHealth Africa",
+  "country": "United Kingdom",
+  "keywords": [
+   "Mpox",
+   "Artificial Intelligence",
+   "YOLO11",
+   "Low-Resource Setting"
+  ],
+  "abstract": "This study aimed to develop and evaluate an artificial intelligence (AI)–powered lesion detection model for mpox diagnosis, with a particular emphasis on its applicability in low-resource environments. The overarching goal was to determine the model’s accuracy in identifying and localizing mpox skin lesions using publicly available datasets. A YOLO11-based object detection methodology within the ultralytic framework was employed to train and validate the AI tool using open-source mpox lesion image sets obtained from HeHealth and Aagee AI. Lesion regions were manually annotated to establish a comprehensive ground truth for training. Transfer learning techniques, combined with image augmentation (e.g., random resizing, color jitter), were applied to enhance model robustness. Performance was measured via standard detection metrics, including mean Average Precision (mAP). The YOLO11 model achieved a mean Average Precision (mAP) of 75% on the validation subset, indicating a promising balance between computational efficiency, detection accuracy and strong localization capability for mpox lesions. Image augmentation strategies (e.g., random resizing and color jitter) and transfer learning further improved model detection accuracy and robustness to varied imaging conditions such as image quality, lighting, and background conditions. Our findings demonstrate the feasibility of using advanced AI-based detection to support mpox screening and diagnosis, particularly in low resource settings and clinical workflows where rapid assessment can be crucial. Further field studies are needed to assess real-world performance, usability among frontline healthcare workers, and integration into clinical workflows. Ultimately, refining and validating such tools may improve mpox surveillance, expedite patient triage, and strengthen outbreak response efforts."
+ },
+ {
+  "number": 14,
+  "title": "Transitioning to FHIR: The SPICE Digital Platform Experience",
+  "authors": "Samuel Kanga",
+  "affiliation": "Medtronic Labs",
+  "country": "Kenya",
+  "keywords": [
+   "FHIR",
+   "Mapping",
+   "Migration"
+  ],
+  "abstract": "Introduction SPICE is a digital health platform used by Ministries of Health at community and health facilities, in the screening and care of patients confirmed to have non communicable diseases (NCD). SPICE is open-source and global-good that is used in countries across Africa, Asia and the USA. In a compliance effort to global digital health trends and requirements by MOHs, Medtronic LABS who develop and maintain SPICE, moved to upgrade it to be FHIR compliant. The platform upgrade necessitated migration of the non-FHIR data in SPICE version 1 and its conversion to FHIR resources in SPICE version 2. Process The migration involved: mapping the data elements in version 1 to the data elements in version 2, mapping data elements in version 1 to FHIR resources, FHIR property and terminology coding, developing and testing a script to convert data elements in version 1 to FHIR resources and move them to a HAPI FHIR instance, initiation of the migration to version 2, and migration of the version 1 codebase to the FHIR codebase. Lessons FHIR resources are intensive on computing resources. This calls for optimization of the digital health solution to reduce cases of system sluggishness. It includes processing the FHIR resources into parquet formatted files, which are enhanced for analysis. End user's sensitization is critical to ensure that all data held in offline mode is synced to the server before the migration commences, to avoid data loss. The migration involves taking the production servers offline and such advance planning with the end-users and health managers is key to ensure identification of time with least disruption. Conclusion FHIR adoption in digital health systems presents extensive opportunities in patient data exchange. Case studies from different players provide learnings and insights on the different FHIR adoption approaches. Additional studies will be conducted on the effect of the migration to the patient outcomes over time."
+ },
+ {
+  "number": 15,
+  "title": "Implementing Interoperability Layer to Support Health Information Exchange in Tanzania",
+  "authors": "Sosthenes Bagumhe, Silvanus Ilomo and Fidelis Rongino",
+  "affiliation": "Tanzania Health Informatics Association (TAHIA) and Ministry of Health in Tanzania",
+  "country": "Tanzania",
+  "keywords": [
+   "Interoperability",
+   "Open HIM",
+   "Open HIM Architecture",
+   "Health eLink Technology",
+   "Health Information Exchange",
+   "Health Information Systems Architecture",
+   "eLMIS",
+   "DHIS2"
+  ],
+  "abstract": "In the health sector, achieving Sustainable Development Goals (SDGs), universal health care, improving accountability and improving health outcomes are all dependent on improved decision making and a harmonized national information system across health and related sectors. A National Health Information Systems Architecture is essential to identify data needs and interoperability between multiple systems to make efficient use of resources. Implementation of Health Information Exchange through health information Mediator is one such approach. The Ministry of Health, Tanzania has made some progress in leveraging ICT to improve some key aspects of the health system; however the current ICT initiatives and innovations have been driven by needs within a particular domain of the health system, making it difficult to address crosscutting needs. Thus the Ministry of Health, Tanzania formulated its health information system application architecture and prioritized a need for an interoperable health information system to improve provision of integrated care across the continuum of service delivery based on enterprise architecture. Interoperability between various health information systems intends to increase ability to triangulate and compare data across domains/tiers/functions and resources; increase citizen access to health information; better continuity of care across program / facilities/ health needs; and, improved data quality by reduced manual data entry / transfer and thus enhance the premise of collecting data once and use multiple times. We will share our experiences from an ongoing effort to implement Tanzania Health Information Exchange (HIE) using Interoperability Layer to help the health system in Tanzania identify and fulfill data needs from multiple sources to support decision-making at multiple levels of the health system. Specifically, we will share the experience of how Tanzania has managed to implement Heath Information Mediator for information exchange between Different health domain such as HFR, electronic Human Resource System, eLMIS, DHIS2, VIMS, Epicor and so; the role of standards in achieving interoperability across multiple healthcare systems and domains; the use of user-centered design with consideration for user needs and other preferences; and the need for ongoing capacity building to improve and sustain systems."
+ },
+ {
+  "number": 16,
+  "title": "Predicting Childhood Routine Immunization Status in Ethiopia Using Ensemble Machine Learning Algorithms",
+  "authors": "Alexander Takele Mengesha, Muhamed Alkader and Assefa, Chekole",
+  "affiliation": "University of Gondar",
+  "country": "Ethiopia",
+  "keywords": [
+   "Childhood",
+   "Immunization",
+   "Ensemble-Machine-Learning",
+   "Explainable-AI",
+   "Predictive Model",
+   "Vaccination"
+  ],
+  "abstract": "Introduction: Childhood immunization is one of the most cost-effective public health interventions. Basic immunizations are estimated to prevent more than 2.5 million annual child deaths globally, primarily due to the prevention of measles, pertussis, and tetanus. Parents’ lack of awareness and low educational level contributed to a high number of unvaccinated children in the country. Objective: This study aims to develop a predictive model for assessing childhood immunization status in Ethiopia using ensemble machine learning techniques. By identifying key influencing factors, the study provides evidence-based insights for policymakers to enhance vaccination programs. Study Design: The research follows an experimental approach, utilizing data from the Ethiopian Demographic and Health Survey (EDHS), which is collected at five-year intervals. The dataset underwent preprocessing to ensure quality and reliability. Methods: Several ensemble machine learning algorithms were employed, including Extreme Gradient Boosting (XGBoost), CatBoost, Random Forest (RF), and Gradient Boosting, with a One-Versus-Rest class decomposition method. The dataset consisted of 35,512 instances with 18 features, divided into an 80/20 training/testing split. Model performance was assessed based on accuracy, and SHAP (Shapley Additive Explanations) values were used to interpret feature importance. Decision rules were extracted using XGBoost and SHAP values to uncover patterns associated with immunization status. Results: Among the models tested, XGBoost demonstrated the highest accuracy (88.30%), followed by RF (87.17%), CatBoost (86.92%), and Gradient Boosting (84.16%). The most influential factors affecting childhood immunization status included the child’s age, region, mother’s occupation, current parity, and mother’s age. These findings highlight specific patterns that influence immunization coverage. Conclusions: XGBoost was identified as the most effective predictive model for childhood immunization status in Ethiopia. The study underscores the importance of maternal characteristics and early immunization in improving vaccination coverage. The extracted decision rules provide actionable insights for policymakers to enhance targeted vaccination programs and scheduling."
+ },
+ {
+  "number": 19,
+  "title": "Health Data Analytics: Working With DHIS2 Data Using Python",
+  "authors": "Abdallah Ally",
+  "affiliation": "TechTrain Academy",
+  "country": "Tanzania",
+  "keywords": [
+   "Health",
+   "Data",
+   "Analytics",
+   "Python",
+   "requests",
+   "DHIS2",
+   "pandas",
+   "matplotlib"
+  ],
+  "abstract": "Health Data Analytics: Working With DHIS2 Data Using Python Introduction In the realm of public health, effective data management is crucial for informed decision-making and policy formulation. The District Health Information Software 2 (DHIS2) stands as a prominent open-source platform utilized globally for health data collection, management, and analysis. To harness the full potential of DHIS2, integrating it with robust data analysis tools is essential. Python, renowned for its extensive libraries and ease of use, offers a powerful environment for health data analytics. This pre-conference workshop aims to equip participants with the skills to interact with DHIS2 using Python, focusing on data retrieval, submission, manipulation, and visualization. Workshop Objectives The primary goal of this workshop is to provide participants with hands-on experience in: 1. Retrieving Data from DHIS2: Utilizing Python's requests library to authenticate and fetch data from DHIS2 instances. 2. Submitting Data to DHIS2: Posting data back to DHIS2 using the requests library, ensuring data integrity and adherence to DHIS2's API specifications. 3. Data Management and Manipulation: Employing the pandas library to clean, transform, and analyze DHIS2 data effectively. 4.Data Visualization: Creating insightful visual representations of health data using the matplotlib library to aid in data-driven decision-making. Target Audience This workshop is designed for health informatics professionals, data analysts, researchers, and software developers who are engaged in health data management and analysis. A basic understanding of Python programming is recommended to maximize the benefits of the workshop. Workshop Structure The workshop will be structured into four interactive sessions: 1. Session 1: Introduction to DHIS2 and Python Integration o Overview of DHIS2 and its significance in health data management. o Introduction to RESTful APIs and their role in DHIS2. o Setting up the Python environment for DHIS2 interaction. 2. Session 2: Data Retrieval from DHIS2 o Authenticating with DHIS2 using the requests library. o Fetching data elements, data sets, and indicators. o Handling JSON responses and error management. 3. Session 3: Data Submission to DHIS2 o Structuring data for submission in compliance with DHIS2 standards. o Posting new data and updating existing records. o Ensuring data validation and integrity during submission. 4. Session 4: Data Management, Manipulation, and Visualization o Loading DHIS2 data into pandas DataFrames. o Data cleaning, transformation, and aggregation techniques. o Visualizing data trends and patterns using matplotlib. Methodology The workshop will adopt a hands-on approach, with participants engaging in practical exercises and real-world scenarios. Sample datasets will be provided, and participants are encouraged to bring their own datasets for personalized guidance. Code snippets and templates will be shared to facilitate learning and future application. Expected Outcomes By the end of the workshop, participants will be proficient in: • Establishing a connection between Python and DHIS2 for seamless data exchange. • Retrieving and interpreting data from DHIS2 using Python scripts. • Submitting data to DHIS2, ensuring compliance with API requirements. • Applying data manipulation techniques to prepare data for analysis. • Creating visualizations that effectively communicate health data insights. Prerequisites Participants should have: • A laptop with Python (version 3.12 or higher) installed. • Pre-installed requests, pandas, and matplotlib libraries. • Basic knowledge of Python programming. •Access to a DHIS2 instance (credentials will be provided for a demo instance if needed). Conclusion Integrating DHIS2 with Python empowers health professionals to perform advanced data analytics, leading to more informed decisions and improved health outcomes. This workshop offers a comprehensive pathway to mastering the tools and techniques necessary for effective health data analytics in the DHIS2 ecosystem."
+ },
+ {
+  "number": 20,
+  "title": "Ensemble learning to predict short birth interval among reproductive-age women in Ethiopia: Evidence from EDHS 2016-2019.",
+  "authors": "Jenberu Mekurianew, Deje Sendek Anteneh and Birku Mihret",
+  "affiliation": "Deabrk University",
+  "country": "Ethiopia",
+  "keywords": [
+   "Short birth interval",
+   "ensemble learning",
+   "women",
+   "Ethiopia"
+  ],
+  "abstract": "Background:. A birth interval of less than 33 months was considered short, and in low- income countries like Ethiopia, a short birth interval is the primary cause of approximately 822 maternal deaths every day. This study aimed to predict short birth intervals and associated factors among women (15-49) in Ethiopia using ensemble learning algorithms. Methods: A secondary data analysis of Ethiopian demographic health survey from 2016 to 2019 was performed. A total weighted sample of 12,573 women in the reproductive age group was included in this study. Data has been extracted and processed with Stata version 17. The dataset was then imported into a Jupyter notebook for further detailed analysis and visualization. An ensemble Machine Learning algorithm using different classification models were implemented. All analysis and calculation were performed using Python 3 programming language in Jupyter Notebook using imblearn, sklearn, and xgboost pakages. Results: Random forest demonstrated the best performance with an accuracy 97.84%, recall of 99.70%, F1-score of 97.81%, 98.95% precision on test data and AUC (98%). Region, residency, age of women, sex of child, respondent education, distance health facility, husband education and religion were top predicting factors of short birth interval among women in Ethiopia. Conclusion: Random forest was the best predictive model with improved performance. \"The most significant features that contribute to the accuracy of the top-performing models, notably the Random Forest should be highlighted because they outperformed the other model in the analysis.In general, ensemble learning algorithms can accurately predict short birth interval status, making them potentially useful as decision-support tools for the pertinent stakeholders."
+ },
+ {
+  "number": 22,
+  "title": "Intention to Use eLearning-based Continuing Professional Development and its Predictors among Healthcare Professionals in Amhara Region Referral Hospitals, Ethiopia, 2023: Using modified UTAUT-2 model",
+  "authors": "Jenberu Mekurianew, Kassahun Dessie and Deje Sendek",
+  "affiliation": "Deabrk University",
+  "country": "Ethiopia",
+  "keywords": [
+   "Intention to use",
+   "eLearning",
+   "CPD",
+   "UTAUT2",
+   "healthcare professionals",
+   "Ethiopia"
+  ],
+  "abstract": "Background: Continuing Professional Development (CPD) is provided through in-service programs organized based on competency development and lifelong learning for healthcare professionals to stay fit with the required knowledge and skills. But, healthcare professionals’ financial constraints and tight schedules sending them away from the workplace for CPD training is a challenge. eLearning is becoming the best solution to overcome those barriers and create accessible, efficient, flexible, and convenient professional development. However, evidence is limited on health professionals’ intention to use eLearning-based CPD and its predictors. Hence this study was aimed to assess healthcare professionals’ intention to use eLearning-based CPD and its predictors in Amhara region referral hospitals, Ethiopia 2023. Methods: A cross-sectional study was conducted from March 28 to April 28, 2023. A total of 976 healthcare professionals participated in this study. Proportional allocation and a simple random sampling were used to select participants of the study. UTAUT2 model was applied to develop a theoretical framework. A structured self-administered questionnaire was used and a 5% pretest was performed. Data were entered into Epi data 4.6 and exported to SPSS 26 for descriptive analysis. AMOS 23 SEM was also used to describe and assess the degree and significance of relationships between variables. Results: About 51.8% (506/976) (95% CI: 48.7-55.0) of participants have the intention to use the eLearning for CPD. Performance expectancy (β=0.233, p-value<0.01), effort expectancy (β=0.082, p-value<0.05), facilitating condition (β=0.102, p-value<0.05), hedonic motivation (β=0.199, P-value<0.001), habit (β=0.473, P-value<0.001), and computer literacy (β=0.116, p-value<0.001) had a positive relationship with intention to use eLearning based CPD. Age and gender were also a moderator of habit to use eLearning based on CPD. Conclusion and recommendation: Overall, healthcare professionals' intention to use eLearning-based CPD was found low. Performance expectancy, effort expectancy, facilitating condition, hedonic motivation, habit, and computer literacy had a significantly positive influence on intention to use eLearning-based CPD. The development of a user-friendly eLearning-based CPD development that meets user expectations can enhance the intention to use."
+ },
+ {
+  "number": 23,
+  "title": "Tanzania Experience in localizing and utilizing WHO Smart Guidelines and FHIR/HL7 Standards to harden, modernize and enhance digital health Interoperability: A case of Zanzibar Hackathon",
+  "authors": "Sosthenes Bagumhe, Silvanus Ilomo and Delphinius Mujuni",
+  "affiliation": "Tanzania Health Informatics Association (TAHIA) and Ministry of Health in Tanzania",
+  "country": "Tanzania",
+  "keywords": [
+   "FHIR",
+   "WHO SMART Guidelines",
+   "Interoperability",
+   "Health Information Exchange",
+   "Health Information Systems Architecture",
+   "Public Health Outcomes"
+  ],
+  "abstract": "The World Health Organization (WHO) Global Strategy on Digital Health 2020-2025 has prioritized advancing digital health transformation across all its 194 Member States by 2025. At the core of this initiative is the central role of interoperability standards to enable effective achievement of global (and local) person centered digital health systems. It recognizes the importance of an enabling environment to enable the promise and power of digital health to be realized. Key of this includes digital health leadership and governance, responsive and operationalizable architecture, enabling standards and evidence based content. Implementation effectiveness requires advanced skills and efficiencies in program management. The global strategy recognizes the importance of national digital health strategies, policies and regulations. Governments in Africa are rapidly adopting the HL7 FHIR standard and SMART guidelines approach to developing and optimizing health information systems. Public health authorities including Africa CDC and at global level now recommend adoption of HL7 FHIR and are increasingly investing and building an ecosystem around it. While the progress is impressive, capacity in SMART guidelines and FHIR to leverage the tooling, content architecture is insufficient. The digital health transformation journey that has been billed as the silver bullet for attainment of UHC, will be significantly impacted by countries’ ability to adopt and meaningfully utilize FHIR and SMART guidelines. The Ministry of Health (MOH) and PORALG in Tanzania continues with the implementation of the Health Sector Strategic Plan 2021-2026 (HSSP V) and Digital Health strategy (2019-2024). One of the key strategic objectives outlined in the strategies emphasizes leveraging on the use of Information Communication Technology (ICT) to transform the healthcare system as part of the on-going health reforms. To achieve this, the Health Sector target to realize an interoperable ICT system in place that meets international standards of communication, data storage and exchange of information, and that facilitates delivery of quality services to the population."
+ },
+ {
+  "number": 31,
+  "title": "Localizing WHO SMART Guidelines Digital Adaptation Kits for Country Impact: Implementation insights from Cameroun. Ethiopia, and Zambia",
+  "authors": "Rosemary Muliokela, Miriam Nkangu, Kuwani Banda, Binyam Tilahun, Abdulaziz Mohammed and Ngoi Kalamatila",
+  "affiliation": "World Health Organization",
+  "country": "Zambia",
+  "keywords": [
+   "Standards",
+   "Digital Governance",
+   "Interoperability"
+  ],
+  "abstract": "Abstract Introduction and panel overview: Within the rapidly evolving global health landscape, digital transformation is increasingly recognized as essential for strengthening health systems and improving patient outcomes. Recognizing this, the World Health Organization (WHO) introduced the SMART Guidelines in 2021—a comprehensive framework to integrate evidence-based clinical and public health practices into client-centered digital health systems. A key foundational component of the SMART Guidelines are the Digital Adaptation Kits (DAKs), which provide operational components such as business process workflows, data requirements, decision support algorithms, and functional requirements tailored to specific health domains. This software-agnostic package enables countries to adapt and scale WHO recommendations into their existing digital infrastructures, ensuring cost-effectiveness and streamlined implementation. As digital health continues to evolve, DAKs have emerged as essential tools in the standardization and implementation of digital health interventions at the country level. Early adopter countries of the SMART Guidelines-DAK approach are demonstrating how DAKs can be incorporated into real-world applications, bridging the gap between evidence-based health guidelines and practical service delivery. The session will bring together digital and health informatics experts, researchers, and policy makers from the World Health Organization (WHO) academic institutions, ministries of health, government agencies, and health informatics and organizations from Cameroun, Ethiopia, and Zambia. Panelists will share insights into strategies for translating global standards into context-specific digital interventions to enhance digital health platforms, interoperability, governance, and cross-sector collaboration to promote the standards-based digital transformation needed to scale and sustain digital interventions. The session will emphasize lessons learned, with a particular focus on strategies for leveraging this approach to drive digital system adoption and scale digital solutions within national systems."
+ },
+ {
+  "number": 32,
+  "title": "The Transformation of Virtual Nursing and Its Impact on Nursing Regulation and the Nursing Profession: A Comprehensive Narrative Review.",
+  "authors": "Prof Kholofelo Matlhaba",
+  "affiliation": "University of South Africa",
+  "country": "South Africa",
+  "keywords": [
+   "Nursing profession",
+   "Nursing regulation",
+   "Narrative review",
+   "Transformation",
+   "Virtual Nursing"
+  ],
+  "abstract": "Introduction: The advent of digital health technologies has heralded a transformative era in healthcare delivery, particularly within the nursing profession. Virtual nursing encompasses a range of practices that leverage technology to provide patient care remotely, which presents unique challenges and opportunities for nursing regulation. This article presents a comprehensive narrative review on the transformation of virtual nursing and its impacts on nursing regulation and the nursing profession. Purpose: This comprehensive narrative review aims to explore the evolution of virtual nursing, assess its implications for nursing regulation, and examine its broader impact on the nursing profession. Methodology: Existing literature was searched in the following databases: CINAHL and Medline (through EBSCOhost), BioMed Central, ScienceDirect and Scopus (Elsevier), followed by a manual search in Google Scholar, and regulatory bodies websites. To answer the review questions, this study followed the narrative literature review process by Juntunen and Lehenkari (2021). The process consists of three phases and nine steps, and the phases include planning, conducting, and reporting. The inclusion criteria encompassed peer-reviewed articles, position papers, and regulatory guidelines that discuss the advancements and challenges associated with virtual nursing practices which were published in the last decade. The findings were synthesized thematically to provide a holistic understanding of the subject. Results: The review identified several key trends in virtual nursing under the three themes and twelve sub-themes as follows: 1) Impact of virtual nursing on nursing regulation and licensing; 2) Impact of virtual nursing on nursing profession; and 3) Impact of virtual nursing on patient outcomes. The findings suggest that while virtual nursing enhances patient access to care, it also necessitates the re-evaluation of existing regulatory frameworks to ensure patient safety and nursing accountability. Conclusion: The transformation to virtual nursing presents both considerable opportunities and challenges for the nursing profession. Regulatory bodies must respond proactively to these changes by establishing clear guidelines that support safe and effective nursing practice in a digital context. To foster the successful integration of virtual nursing into the healthcare system, it is recommended that nursing regulatory bodies collaborate with technology experts to develop comprehensive legislation tailored to telehealth practices. Furthermore, there is a need for ongoing education and training programs for nurses to enhance their skills in technology and virtual care. Finally, research should continue to monitor the impact of virtual nursing on patient outcomes and nursing practice to ensure continuous improvement in care delivery."
+ },
+ {
+  "number": 34,
+  "title": "Methods for Developing a Data-Driven Mobile Application to Combat Antimicrobial Resistance in Botswana",
+  "authors": "Badisa Mosesane, Tshiamo Zankere and Jonathan Strysko",
+  "affiliation": "Children's Hospital of Philadelphia (CHOP)",
+  "country": "Botswana",
+  "keywords": [
+   "Antimicrobial Resistance (AMR)",
+   "Mobile Health (mHealth)",
+   "Data Analytics",
+   "Antibiotic Stewardship",
+   "Botswana"
+  ],
+  "abstract": "Antimicrobial resistance (AMR) is a critical public health threat, particularly in resource-limited settings like Botswana, where gaps in surveillance, education, and antibiotic stewardship exacerbate the problem (World Health Organization, 2021). This study outlines the methods for developing a data-driven mobile application (in Flutter, a framework for developing both Android and iOS apps using a single codebase) with a data analytics dashboard designed to visualize and track the progression of AMR in Botswana. The app integrates real-time AMR surveillance, digitizes data collection, creates visualizations of key patterns, and provides decision-support tools for healthcare providers in Botswana’s health labs and infection control units (O’Neill, 2016). Development follows a user-centered design approach, incorporating input from local healthcare professionals, microbiologists, and public health experts to ensure relevance and usability. Advanced data analytics and machine learning algorithms are employed to analyze AMR trends and provide actionable insights for health practitioners and policymakers. Additionally, the app includes offline functionality to address connectivity challenges in remote areas. By leveraging mobile technology and data-driven solutions, this innovation aims to enhance AMR prevention, improve antibiotic stewardship, and strengthen healthcare systems in Botswana, while prioritizing data protection. The methodology emphasizes scalability, sustainability, and adaptability to similar contexts, offering a model for addressing AMR in low-resource settings globally (Chowdhury et al., 2020). This work represents a significant step forward in the fight against AMR, combining technology and public health for impactful outcomes."
+ },
+ {
+  "number": 36,
+  "title": "Leveraging Large Language Models (LLMs) for Personalized Patient Education in Low-Resource Settings",
+  "authors": "Terry Mochire, Christine Gichuki and Steven Wanyee",
+  "affiliation": "IntellISOFT Consulting Limited",
+  "country": "Kenya",
+  "keywords": [
+   "Large Language Models (LLMs)",
+   "Health Literacy",
+   "AI in Low Resource Settings"
+  ],
+  "abstract": "Health literacy has been defined as the “degree to which individuals can obtain, process and understand basic health information and services needed to make appropriate health decisions” (Nielsen-Bohlman et al., 2004). Low health literacy is associated with more hospitalisations, greater use of emergency care, decreased use of preventive services, poorer ability to interpret labels and health messages, poorer health status, higher mortality, and higher health care costs (Berkman et al., 2011). Despite the understanding that health literacy is a critical determinant of health outcomes and the fact that clinical consultations are intended to be key opportunities for patients to receive clear explanations from physicians, it is paradoxical that many patients(particularly in low-resource settings)leave these visits with poor understanding of their diagnosis, treatment plan, and follow-up instructions. This ironic gap stems from multiple factors, including constrained consultation times, high patient volumes, language barriers, and the mismatch between medical jargon and patients’ levels of health literacy. This gap contributes to low treatment adherence and undermines the effectiveness of care. In response, we are implementing a novel intervention using a Large Language Model (LLM) to generate personalised, easy-to-understand summaries of patient encounters. This is being integrated into the clinical workflow of a public outpatient facility in Nairobi, Kenya. The system requires physical patient consent, automatically extracts encounter data from the Electronic Health Record (EHR), and delivers tailored educational messages through SMS. Although the pilot is still ongoing, we anticipate high patient consent rates, positive feedback on message clarity and usefulness, and clinician endorsement of the tool as a time-saving enhancement to patient education. This paper outlines the intervention and presents our early implementation experience, highlighting feasibility, potential for scalability, and contextual considerations necessary for success in low-resource settings."
+ },
+ {
+  "number": 37,
+  "title": "Embracing Digital Health: Factors Influencing Electronic Medical Records Adoption Among Healthcare Workers in Northwest Ethiopia",
+  "authors": "Asmamaw Ketemaw Tsehay and Prof. Kholofelo A Matlhaba",
+  "affiliation": "Bahir Dar University",
+  "country": "Ethiopia",
+  "keywords": [
+   "Acceptance of Electronic Medical Records",
+   "Healthcare Workers",
+   "Implementation",
+   "Scale up strategy",
+   "Northwest Ethiopia"
+  ],
+  "abstract": "Background: Although Electronic Medical Records (EMRs) play a vital role in strengthening the healthcare system by improving efficiency, data management, and patient care, their development in Ethiopia is still in its early stages. This slow progress is attributed to multiple challenges, including limited digital literacy and resistance to change among healthcare workers, alongside organizational factors.\n\nObjectives: The aim of the study is to determine the level of acceptance of the Electronic Medical Records system and describe contributing factors. Methods: A cross-sectional study was conducted at Healthcare Facilities in Bahir City, Northwestern Ethiopia.The study units were health workers in health facilities that have implemented the EMRs. The data entry and analysis were done with SPSS software. Descriptive statistics and Bivariate and multivariate binary logistic regression were done to determine factors associated with EMRs acceptance. Results: The study found that 73% of healthcare workers had good acceptance of electronic medical records (EMRs), with acceptance significantly associated with factors such as years of work experience, satisfaction with monthly income, ownership of personal computers, attendance in EMR training, participation in basic eHMIS/DHIS2 training, and perceived system usability. The majority of respondents were younger adults, with a notable gap in EMR training, as almost 50% had not received any formal training on the system. The mean acceptance score for EMRs was 4.87 on a 7-point scale, indicating a moderate level of acceptance compared to other studies. Overall, the findings highlight the importance of targeted training and support to enhance EMR acceptance. Conclusion: The finding indicated that while acceptance is above average, it is lower than in other studies. Factors influencing EMR acceptance include perceived usefulness, ease of use, years of work experience, income satisfaction, personal computer ownership, training on EMR, and system usability. To enhance acceptance, it is essential to develop context-specific strategies before implementing EMR systems."
+ },
+ {
+  "number": 38,
+  "title": "Implementation of OpenIMIS for Community-Based Health Insurance Programs in South and North Kivu, DRC: Challenges and Opportunities",
+  "authors": "El Pacific Miyisa Binagha, Sylvia Mwelu, Brigitte Danzagba, Dragos Dobre and Serge Ndjadi",
+  "affiliation": "openIMIS Initiative Community",
+  "country": "Congo Democratic Republic",
+  "keywords": [
+   "OpenIMIS",
+   "Community-Based Health Insurance",
+   "Democratic Republic of Congo",
+   "Digital Health Systems",
+   "Health Financing",
+   "Digital Health Implementation"
+  ],
+  "abstract": "The Democratic Republic of Congo (DRC) faces persistent challenges in healthcare financing, with most citizens relying on out-of-pocket payments that lead to financial hardship and restricted access to essential health services. Community-based health insurance (CBHI) programs have been introduced to improve affordability, supported by tools such as OpenIMIS, an open-source health insurance management system intended to streamline administration, claims processing, and financial tracking. This paper examines the phased introduction of OpenIMIS in South and North Kivu provinces, focusing on the pilot phase (2017–2020) and the transitory phase (2022–2024), guided by findings from a 2021 feasibility study. The pilot phase implemented by SwissTPH demonstrated the feasibility of OpenIMIS in fragile health systems but faced barriers such as weak ICT infrastructure, unreliable internet, limited system customization, and insufficient local technical capacity. The 2021 feasibility study confirmed these gaps and informed the design of the transitory phase. Key actions included engaging Global IT Network Solutions, a local IT firm to provide technical support, user training, and system maintenance. Early results show improved local ownership and system performance but highlight remaining challenges in mobile access, offline functionality, and system adaptation to local needs. Lessons from the first two phases indicate that strengthening local capacity, enhancing system flexibility, and developing robust mobile and offline features are essential to support CBHI schemes in the DRC’s fragile health systems. These findings provide a roadmap for the planned full-scale implementation from 2025 onward and offer insights for similar contexts aiming to improve access to affordable healthcare through digital insurance solutions."
+ },
+ {
+  "number": 39,
+  "title": "Case Study: Continuous hybrid pregnancy care enabled by open-source FHIR enabled components in Nairobi - Kenya",
+  "authors": "Femke Heddema, Chris Ihure, Sophie van Mens, Irni Gemzon and Julie Fleischer",
+  "affiliation": "PharmAccess",
+  "country": "Netherlands",
+  "keywords": [
+   "Maternal healthcare",
+   "Hybrid care",
+   "Interoperability",
+   "HL7 FHIR",
+   "Value-based care",
+   "Kenya"
+  ],
+  "abstract": "Access to quality maternal healthcare remains limited across Kenya, due to a combination of structural and systemic barriers. Many women lack adequate health insurance coverage, while public sector facilities often face shortages in staff, equipment, and service availability. As a result, patients are frequently forced to seek fragmented care from multiple sources, incurring out-of-pocket costs that create additional financial strain and further restrict access. Even in the urban environment of Nairobi, reported care utilization for expecting mothers falls far below the recommended care guidelines. Hybrid care—integrating face-to-face consultations with telehealth—offers promise in overcoming these barriers by expanding care accessibility at lower cost. However, its success critically depends on effective coordination between healthcare providers to provide care continuity and quality across the patient’s journey. This case study describes a hybrid care pilot implemented within MomCare, a value-based maternal health program, connecting two distinct private providers in Nairobi. It details how enabling real-time, standards-based data sharing between these providers contributes to care coordination and continuous support throughout patient pregnancy journeys. The study thereby evaluates how the use of an Open Health Information Exchange (OpenHIE) architecture contributes to the implementation of hybrid care models. The pilot intervention centered on the use of HL7 FHIR’s International Patient Summary (IPS) profile within a shared health record, supported by an interoperability layer. These components facilitated primary data exchange between digital service platforms used for data collection across in-person and remote maternal care. By enabling data exchange, care providers could access and update essential patient information—such as antenatal histories, lab results, and care management plans—continuously throughout the maternal care journey. This technology-enabled continuity was perceived as positive by both care providers and patients. Preliminary findings suggest increased antenatal contacts, earlier detection of complications, and increased patient satisfaction. However, these results are limited by the small scale and short duration of the pilot, digital tool usability challenges and the absence of quantitative evaluations. Additional research is needed to assess effectiveness, cost-efficiency, and user experience at scale. While the pilot was limited to two providers in Nairobi, the model is designed for scalability, and its benefits are expected to be generalizable—pending further testing in diverse settings. Our experience underscores the critical role of FHIR-based interoperability in enabling hybrid care models that drive continuous, high-quality, and equitable care."
+ },
+ {
+  "number": 40,
+  "title": "Bridging the Skills Gap in Medicine Supply Chains Through Health Informatics Education: A Framework for Low-Resource Countries",
+  "authors": "Patience Amanya, Precious Tanyanyiwa, Lakshmi Srirangam and Tshephang Simon",
+  "affiliation": "Gaborone University College of Law and Professional studies",
+  "country": "Botswana",
+  "keywords": [
+   "Medicine stock outs",
+   "Medicine Distribution",
+   "Stock Management",
+   "Health Informatics Training",
+   "Drug Shortages",
+   "Manual health Record Keeping"
+  ],
+  "abstract": "Access to essential medicines is a cornerstone of equitable healthcare delivery, yet public healthcare facilities in low-resource countries face persistent challenges in medicine distribution and stock management. These challenges are worsened by inadequate digital tools and workforce capacity, leading to frequent stock-outs that compromise patient care. This study developed a Medicine Distribution and Stock Management (MDSM) framework to address inefficiencies in Uganda’s public healthcare system. Using a design science research methodology, the study analyzed three years of manual stock records at Bwizibwera Health Centre IV to identify gaps. The results showed that there are major deficiencies in human resource skills required for health informatics. Therefore, special training programs are necessary because it is very difficult to apply information technology tools used by healthcare workers with such poor computer skills. By integrating health informatics education into national curricula, we can provide health workers with the basic knowledge on which to build sustainable medicine supply chain systems."
+ },
+ {
+  "number": 41,
+  "title": "Gap Analysis for Building a Sustainable & Resilient Client-Centred Community Health Information System (CHIS) in Botswana.",
+  "authors": "Dr Rosemond Opare Kumi, Sridevi Gangadharan, Pamela Sakala Moono and Dr Judith Atuhaire",
+  "affiliation": "Gaborone University College of Law and Professional studies",
+  "country": "Botswana",
+  "keywords": [
+   "Community Health Information System (CHIS)",
+   "Digital Health",
+   "Health Information Systems",
+   "Sustainable Healthcare",
+   "Health Data Management",
+   "Digital Infrastructure",
+   "Patient-Centered Care",
+   "Health System Resilience",
+   "Interoperability",
+   "Data Governance",
+   "Public Health Informatics",
+   "Policy Alignment",
+   "Health Workforce Capacity",
+   "Evidence-Based Decision Making",
+   "Healthcare Technology"
+  ],
+  "abstract": "A resilient and long-lasting Community Health Information system (CHIS) is unavoidable to upgrade the accessibility, efficiency, and responsiveness of Botswana healthcare. Fragmented health information systems, inadequate digital infrastructure, inefficient data collection methods, insufficient patient-centric strategies, personnel constraints, and governance issues are the main challenges to reaching its full potential. The difference between the planned and present states of CHIS implementation is analyzed in this gap analysis, and it also focuses on tactical suggestions to build this gap (this research is ongoing and still under development). Systematic sharing of health information, implementation of better digital infrastructure in rural areas, improved data compliance, strategic process of developing a skilled and knowledgeable workforce, and a more patient-centered approach are significant, according to the latest research. Coordinated efforts of different sectors, policy enforcement, and investment in digital health technology are mandatory to resolve these issues. Botswana can construct a strong CHIS that ensures harmonious blending of health data, with improved patient/customer involvement, and promote evidence-based healthcare decision-making by implementing these principles into practice."
+ },
+ {
+  "number": 42,
+  "title": "The Personalisation Paradigm: Leveraging Clinical Decision Support tools to Redefine Non-Communicable Disease (NCD) Care.",
+  "authors": "Mercy Kipngeny, Jacob Masai and Oren Ombiro",
+  "affiliation": "Medtronic Labs",
+  "country": "Kenya",
+  "keywords": [
+   "digital",
+   "patient centered",
+   "decision support"
+  ],
+  "abstract": "Introduction The personalization paradigm puts emphasis on tailoring healthcare interventions to meet the unique needs of individuals or specific groups. Digital-enabled clinical decision support (CDS) systems put this paradigm into practice by leveraging patient data and clinical guidelines to deliver evidence-based, personalized guidance to healthcare workers during patient care. Such systems that integrate real-time data and evidence-based protocols enhance the diagnostic precision of healthcare professionals to optimize treatment pathways for enhanced patient outcomes. This study assesses utilization of the CDS nudges, patient outcomes following integration of CDS tools in the management of diabetes, and health workers’ perspective of CDS on patient management. Methods This process employed a mixed-methods approach to assess CDS tools in managing diabetes in Ghana, Kenya, Tanzania, and Sierra Leone. Quantitative data was collected on SPICE, a comprehensive digital public good for integrated and longitudinal patient care based on CDS-driven interventions. The system integrated WHO evidence-based algorithms for risk stratification and decision-making. Real-time nudges and reminders were analysed for their role in treatment intensification and adherence to routine lab assessments. Qualitative insights were gathered through interviews with healthcare providers to assess usability and feasibility. A retrospective analysis of routine clinical data collected between June 2024 and March 2025 was analysed for changes in patient outcomes, particularly, changes in blood glucose levels and changes in control. Results Of the 2,449 treatment intensification nudges triggered, 1,417 (58%) had a medical review, and 831 patients (59%) of them had their treatment adjusted. Among those whose treatment was adjusted, 661 (80%) received blood glucose follow-up within 3–6 months, with 308 (47%) showing a reduction in blood glucose and 226 (34%) achieving glycemic control. In contrast, among the 586 (41%) patients without treatment adjustment, 409 (70%) had a follow-up and 182 (44%) of them showed reduced blood glucose while 49 (12%) achieved glycemic control. The proportion of patients achieving control after treatment nudges was three times those without treatment adjustment (34% vs 12%). Of the 1,193 lab investigation nudges triggered, 911 (76%) resulted in a medical review, of whom 322 patients (35%) were referred for lab investigations, and 56 (17%) had documented lab tests completed. Healthcare workers reported that the integration of CDS tools standardized care by consistent application of best practices and reduced variability in treatment. Clinicians also reported that CDS has promoted adherence to clinical guidelines and optimized resource allocation through prioritizing high-risk patients in care. The nudges offered data-driven insights to support clinical judgement and support decision-making. Conclusion Beyond immediate outcomes, CDS nudges can enhance patient monitoring and contribute to patient-centered and proactive care. As these systems continue to evolve, there is potential for further integration and refinement, ensuring an even greater impact on patient outcomes and healthcare efficiency."
+ },
+ {
+  "number": 45,
+  "title": "Utilizing Health Informatics for Early Detection of Nosocomial Outbreaks: A Data-Driven Approach Using R",
+  "authors": "Tshiamo Zankere, Badisa Mosesane, Jonathan Strysko and Grey Faulkenberry",
+  "affiliation": "Botswana University of Pennsylvania Partnership",
+  "country": "Botswana",
+  "keywords": [
+   "Healthcare-Associated Infections (HAIs)",
+   "Nosocomial Outbreaks",
+   "Infection Prevention and Control (IPC)",
+   "Multidrug-Resistant Organisms (MDROs)",
+   "Health Informatics",
+   "Automated Alert System",
+   "Microbiology Data Analysis",
+   "Early Detection",
+   "Antimicrobial Stewardship"
+  ],
+  "abstract": "Abstract: Healthcare-associated infections (HAIs) are a persistent challenge in healthcare settings, particularly in resource-limited environments where timely detection and response are often constrained. Early identification of nosocomial outbreaks is critical for effective infection prevention and control (IPC) measures. Establishing outbreak thresholds tailored to specific hospital units enables proactive management of multidrug-resistant organisms (MDROs) and other high-consequence pathogens. To address these challenges, this study presents a health informatics-driven surveillance system that integrates real-time microbiology data analysis with automated alerting for hospital-acquired infections, enabling timely and targeted IPC interventions. We developed a data-driven outbreak alert system using R, focusing on real-time detection of MDROs and public health pathogens. The system categorizes alerts into immediate and threshold-based notifications. Immediate alerts are triggered when a single isolate of high-risk pathogens, including MRSA, CRE, Candida auris, Salmonella typhi, Vibrio cholerae, and others, is identified. For nosocomial pathogens commonly associated with healthcare settings, such as ESKAPE pathogens (Enterococcus faecalis, Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa, Staphylococcus aureus and Enterococcus spp), outbreak thresholds were defined based on unit-specific risk profiles. A dynamic approach was adopted, combining statistical analysis and expert input to establish clinically relevant outbreak thresholds. The implemented system successfully identified clusters of ESKAPE pathogens, enabling timely IPC interventions. Automated alerts reduced response times, improving outbreak containment. By leveraging advanced digital technologies and innovative data solutions, this case study highlights how integrated health informatics systems can be used for surveillance, early detection, and outbreak management. Future work will explore AI-driven predictive analytics to further enhance outbreak detection. References: Ali, H. & Alexander, D. (2023) 'Health Informatics for Disease Surveillance and Outbreak Prediction. Seitio-Kgokgwe, O., Gauld, R.D., Hill, P.C. & Barnett, P. (2015) 'Development of the National Health Information Systems in Botswana: Pitfalls, prospects and lessons', Online Journal of Public Health Informatics, 7(2), p. e210. doi: 10.5210/ojphi.v7i2.5630. Shenoy, E.S. & Branch-Elliman, W. (2023) 'Automating surveillance for healthcare-associated infections: Rationale and current realities (Part I/III)', Antimicrobial Stewardship & Healthcare Epidemiology, 3(1), p. e25. doi: 10.1017/ash.2022.312."
+ },
+ {
+  "number": 47,
+  "title": "TWAIL’s Response to Healthcare AI Use in Sub-Saharan Africa",
+  "authors": "Muriuki Wahome",
+  "affiliation": "IntellISOFT Consulting Limited",
+  "country": "Kenya",
+  "keywords": [
+   "Artificial Intelligence",
+   "Healthcare",
+   "Sub-Saharan Africa",
+   "TWAIL",
+   "Data Sovereignty"
+  ],
+  "abstract": "The Third World Approaches to International Law movement helps us understand the effects of artificial intelligence in healthcare delivery across sub-Saharan African nations. According to TWAIL experts, AI technology offers better medical results but creates unfair domination from rich countries and reclaims personal healthcare information. International healthcare solutions using AI technology come from outside companies and create ethical problems about who owns the technology and controls its effects. AI systems require data from European populations, which leads them to produce biased medical decisions that disadvantage African populations. TWAIL suggests we develop healthcare AI regulations that include local experts while safeguarding patient information and making AI benefits available to all. The document supports TWAIL's demand for healthcare AI technology built for African experts in local government and medical settings to serve community requirements. Under TWAIL standards, AI advancements in healthcare must allow local control over technology while setting ethical guidelines and sharing results fairly between worldwide communities"
+ },
+ {
+  "number": 48,
+  "title": "EHR Interoperability: Enhancing Healthcare through Seamless Data Exchange",
+  "authors": "Peter Moses",
+  "affiliation": "Aga Khan University Hospital",
+  "country": "Kenya",
+  "keywords": [
+   "EHR",
+   "Enteroperability",
+   "AKUHN"
+  ],
+  "abstract": "Electronic Health Record (EHR) interoperability is essential for ensuring seamless and timely data exchange among healthcare applications, devices, and systems. This presentation explores how interoperability optimizes patient care by enabling real-time, coordinated access to critical health data. By leveraging structured health data exchange, early disease detection and high-quality treatment become more efficient, improving overall patient outcomes. Additionally, robust security frameworks, such as Role-Based Access Control (RBAC), enhance data protection and streamline service delivery. The session will also examine the Healthcare Information and Management Systems Society (HIMSS) interoperability framework, addressing key levels of integration, benefits, and common barriers in achieving fully interoperable EHR systems. Through real-world insights and case studies from AKUHN, attendees will gain a comprehensive understanding of the challenges and solutions in advancing EHR interoperability."
+ },
+ {
+  "number": 49,
+  "title": "mHealth innovations in school-based eye care: Findings from a cross-sectional equity analysis among students enrolled in the ‘Pono Yame’ national eye health programme in Botswana",
+  "authors": "Malebogo Tlhajoane, Luke Allen, David Macleod, Keneilwe Motlhatlhedi, Oathokwa Nkomazana, Bakgaki Ratshaa, Ari Ho-Foster, Galebutswe Ikanyeng, Kgotlaetsile Sewawa, Matthew Burton and Andrew Bastawrous",
+  "affiliation": "London School of Hygiene & Tropical Medicine",
+  "country": "United Kingdom",
+  "keywords": [
+   "mobile technology",
+   "primary eye care",
+   "school health",
+   "health equity",
+   "child eye care"
+  ],
+  "abstract": "Background and Objectives Poor and inequitable access to health services is a pervasive problem that exists in many low- and middle income settings. The World Health Organization (WHO) and World Bank (WB) have estimated that approximately half of people in the world lack access to essential health services [1]. Although the universal health coverage (UHC) index has increased in recent times, progress seen between 2000 and 2021 has begun to stagnate compared to the improvements seen before 2015 [2]. This stagnation is a cause for concern given that advancing equitable access to health services is a global health priority and makes up a key component of the United Nations Sustainable Development Goals [3]. Mobile health (m-Health) innovations have been developed through the years in an attempt to increase access to services. This rise in m-Health technologies is seen in-part due to the increasing penetration of mobile phones in LMICs and the new opportunity that this has provided, not just for health service delivery but rapid survey data collection as well [4-6]. One way in which mobile technologies have been used in healthcare is through the embedded use of mobile phones in health screening, including eye-health assessments delivered through the use of low-cost smartphone-based vision screening applications [7]."
+ },
+ {
+  "number": 50,
+  "title": "PRACTICES AND CHALLENGES OF DATA USE FOR HEALTH MANAGEMENT DECISIONS AT HEALTH FACILITIES IN DODOMA CITY AND BAHI DISTRICT COUNCILS IN TANZANIA.",
+  "authors": "Merina Marcelino Luambano, Masoud Mahundi, Wilfred Senyoni, Jorn Braa and Ismail Koleleni",
+  "affiliation": "Department of informatics, University of Oslo and Health Information Systems Programme (HISP) - Tanzania",
+  "country": "Norway",
+  "keywords": [
+   "Data use",
+   "decision making",
+   "health facilities",
+   "practices",
+   "challenges",
+   "DHIS2",
+   "paper-based",
+   "HIS"
+  ],
+  "abstract": "Several low and middle-income countries have managed to create a guaranteed mechanism of collecting data from the points of service provision. This, ideally, has the potential to inform management decisions. Recent developments, however, have emphasized the decentralization of decisions to lower levels, especially health facilities. This study aimed to understand practices and challenges of using data at the level of health facilities. The study employed a qualitative approach with key informant interviews, observations and workshops’ attendance to learn from the experiences of those who are mandated to collect data and make informed decisions. The setting of the study is in Dodoma region in Tanzania, in the Dodoma City and Bahi District Councils, the two districts designated as Districts of Excellence. The study found several practices related to the use of data including observational use where managers do not perform advanced analysis but learn from the trends. Others include paper-based visual performance monitoring, data discussion meetings, and facility-based planning. Further, the study also found several challenges including lack of standards in practice, limitation of analysis tools, limited skills for data analysis, limited access to the DHIS2 platform and others. In addition to that, the study identifies three key attributes that automatically facilitate data driven decision making, which are data contextualization for relevance, timeliness of getting data, and authority tied up with resources to help data users make decisions and take actions. Generally, the study encourages authorities to institutionalize the data use practices and implement some proposed strategies to strengthen the data for decision making at the level of health facilities."
+ },
+ {
+  "number": 51,
+  "title": "Scoping the Approaches of Frugal Innovation, Micro frontends, and Microservices to Provide Recommendations for the Design and Development of a South African Electronic Health Record System",
+  "authors": "Laing Lourens, Keneilwe Maremi and Melanie van der Westhuizen",
+  "affiliation": "Council for Scientific and Industrial Research (CSIR)",
+  "country": "South Africa",
+  "keywords": [
+   "EHR",
+   "Micro frontends",
+   "Microservices",
+   "Frugal Innovation",
+   "UAT"
+  ],
+  "abstract": "This study provides a set of recommendations informed by the socio-economic context and existing literature to guide the design and development of an Electronic Health Record (EHR) system in South Africa. A comprehensive scoping review was conducted to identify critical recommendations essential for ensuring the effectiveness and efficiency of the EHR system's design. The review utilized academic databases, including SpringerLink, IEEE Xplore, ScienceDirect, and the CSIRIS library. Additionally, supplementary searches were conducted using the Google search engine to identify relevant literature aligned with the study's objectives. The findings indicate that adopting a system architecture based on micro frontends and microservices enhances development efficiency, reduces download times, and improves overall system performance. Moreover, the study emphasizes the importance of frugal innovation, advocating for the strategic use of minimal resources during the design and development phases of the EHR system. Consequently, this paper recommends the integration of micro frontends and microservices as a fundamental approach to the design and development of an EHR system tailored to the South African context."
+ },
+ {
+  "number": 54,
+  "title": "From Passive to Participatory: Structuring Engaging Workshops for Continued Community Impact",
+  "authors": "Taliya Weinstein, Laing Lourens, Chinonyelum Rosemary Igwe, Comfort Adesina, Marvellous Ajala, Faith Hunja, Francis Agamah, Rolanda Julius and Keneilwe Maremi",
+  "affiliation": "Imperial College London and SisonkeBiotik",
+  "country": "United Kingdom",
+  "keywords": [
+   "Grassroots communities",
+   "Healthcare",
+   "Capacity building",
+   "Participatory workshops"
+  ],
+  "abstract": "Participatory workshops offer a powerful mechanism for grassroots engagement in healthcare AI, enabling skill-building, knowledge exchange, and long-term community growth. This paper presents lessons from previous workshops run by SisonkeBiotik, an African AI-for-healthcare initiative, across conferences such as the Deep Learning Indaba and IndabaX. Through activities like the Design Dash, Ideathon, and Unconference, the workshops promote active participation and collaboration. Feedback collected from attendees shows high engagement, demand for deeper interaction, and continued involvement post-event. We outline a flexible workshop framework that supports interdisciplinary learning and community building, with recommendations for broader application across sectors. Our findings support the shift from passive to participatory models as a strategy for strengthening grassroots capacity in global health."
+ },
+ {
+  "number": 55,
+  "title": "eHealth Enterprise Architecture for Botswana: A Model for National Digital Health Transformation",
+  "authors": "Audrey N. Masizana, Mwariri Mwangi, Rugo Kisanga, Kagiso Ndlovu, Badisa Mosesane, Michelle Moghadassi, Fitti Weissglas, Sinka Matengu and Tony Chebani",
+  "affiliation": "University of Botswana",
+  "country": "Botswana",
+  "keywords": [
+   "eHealth",
+   "Interoperability",
+   "Enterprise Architecture",
+   "TOGAF",
+   "OpenHIE",
+   "Botswana"
+  ],
+  "abstract": "Introduction: Digital transformation in healthcare is increasingly crucial for improving service delivery, resource allocation, and improvement of patient outcomes. In Botswana, like other low- and middle-income countries (LMICs), the health sector faces challenges of non-interoperable information systems . Numerous siloed systems exist with duplicative data repositories, and inconsistent information, thus hindering seamless data sharing resulting in operational inefficiencies. For example, many healthcare facilities rely on paper-based registers alongside standalone health information systems for various disease programs, forcing health personnel to perform repetitive data entry. Moreover, private sector data is seldom integrated into national health information systems, making it difficult to build a unified patient health record. Historically, Botswana has established a guiding policy environment, encompassing its National Health Policy, Integrated Health Service Plan, and a comprehensive national eHealth Strategy (2019-2024). While these documents articulate broad objectives, they lack specific technical directives for coordinating digital investments or achieving seamless eHealth interoperability. The Botswana eHealth Enterprise Architecture was conceived to address these gaps, serving as a comprehensive blueprint that unifies health services, IT infrastructure, and operational processes under national goals. It also meets the priorities identified in the Botswana national eHealth Strategy to create an Enterprise Architecture. Previous attempts to design a national digital health architecture highlighted the importance of in-depth stakeholder engagement, which underpins the approach followed while developing the Botswana eHealth Enterprise Architecture. By prioritising governance, standard-based interoperability, and sustained collaboration, Botswana aims to achieve a coherent and future-proof digital ecosystem. Methods: Stakeholder Engagement and Initial Scoping The Botswana eHealth Enterprise Architecture project began with a stakeholder mapping exercise, identifying key entities across the health sector including the Ministry of Health, academic partners, international organizations and private sector stakeholders. Local developers, frontline health workers, and informatics specialists were also integral to shaping the enterprise architecture, ensuring that the architecture blueprint aligns with on-the-ground requirements. A project kickoff meeting established a shared enterprise architecture vision, clear objectives, and project scope, ensuring alignment with strategic priorities from the onset. Subsequently, the project team held workshops to gather domain knowledge on existing health systems’ bottlenecks and potential improvements. Persistent themes were identified and informed follow up interview sessions with key informants. The Open Group Architecture Framework informed the development of the Botswana eHealth Enterprise Architecture. This framework provided a structured, multi-phase development process spanning business, data, application, and technology layers. Its adaptability made it suitable for Botswana’s varied use cases. Moreover, the Open Health Information Exchange framework was also leveraged due to its proven use as a reference architecture focused on standardized, open-source tools. The OpenHIE framework addresses the pressing need for interoperability."
+ },
+ {
+  "number": 57,
+  "title": "Enhancing integrated laboratory data management and reporting through establishment of a Laboratory Information System and sample tracking in The Gambia.",
+  "authors": "Alhagie Papa Sey, Alieu Faal and Sheriffo Jagne",
+  "affiliation": "National Health Laboratory Services, Ministry of Health",
+  "country": "Gambia",
+  "keywords": [
+   "LIS",
+   "RESTRACK Laboratory data",
+   "Sample tracking"
+  ],
+  "abstract": "Background: All hospitals (District, General, Teaching) and health centres (Minor, Major) have laboratories that can do a variety of diagnostic tests expected at their levels; however, for some key tests, it would be more cost-effective to strategically locate them in some facilities to optimize testing capacities. To harness these capacities, a sample referral network is the best approach. There existed some networks for priority diseases such as HIV & TB and other reportable diseases albeit not integrated and centralized. A formalized, funded and integrated sample referral network that ensures all samples are safely transported and tested and results/feedback sent in the shortest possible time has been established by the Ministry of Health through financial and technical support by The Global Fund. To create equitable access to laboratory services, 11 hubs were identified. Methodology Assessment of sample movement within the country and establishment of need for SRN; develop a costed implementation plan To create equitable access to laboratory services, the hub selection process put into consideration geographical location, proximity of spokes to hubs (maximum distance ~50KM) and ensure the fair distribution of workload through an even assignment of spokes to hubs. Development and use of validated and standardized tools such as The National SRN Guideline & SRN Operational Handbook for training of health officials on SRN and sensitization of regional authorities. Feedback, reporting and scoring (performance evaluation) tools Training of health staff and launching of SRN in the hubs witnessed by religious, traditional and political leaders. Continuous monitoring and measuring of the performance of SRN through supervisory visits, quarterly hub meetings (standardized reporting tools) and use of computer-based systems for real time tracking of samples. Optimization of the use of SRN through demand creation workshops, stakeholder meetings and providing services for health-related research and surveys Training of key personnel on laboratory information system (A-LIS), tracker App. Interfacing of Genexperts with A-LIS Bench marking visit to NHLS, Uganda and APHL & NPHLS of Kenya to get first hand experience of a fully operating SRN Results The Laboratory Information System is now enabling; visualization of data on web-based dashboards, generation of electronic laboratory test result report, patient laboratory history, data for HMIS reports, order for supplies, and laboratory information for referral samples using the ALIS reports. 11 hubs identified: 4 piloted. Standardization tools available. Understanding of the SRN by key stakeholders achieved and commitment of relevant authorities assured. Quarterly visits and computer-based system (SRS), in compliment, allows for direct feedback and real-time tracking of sample movement and data generated. Key information and experience needed for successful expansion of the network obtained Program targets established, KPIs developed, challenges discussed and way forward charted. Ability of key players to use A-LIS and sample tracker App; Genexpert interfaced with A-LIS. After Bench marking visit, SRN at its best: Sample movement and tracking, lab Data management (Data Centre), sample storage/banking the consensus is to maintain the Uganda model Conclusion SRN established with key samples transported with a progressive increase in sample types and volumes. Effective monitoring ongoing and availability of data for planning and decision making and to guide in the scale-up. Access to laboratory services at a reduced cost to patients. It plays a role in the control of spread of diseases. Patient management and monitoring of response to treatment enhances robust laboratory networking and has potential to raise the state of the laboratory in terms of capacity and quality. The resulting improvements in laboratory service delivery will justify continuous support of both government and The Global Fund and equally encourage potential partners to to participate in funding the SRN The Laboratory Information System has enhanced laboratory data management in The Gambia in the five major testing laboratories and hubs, with sample tracking and visualization of program data on web-based dashboards. Efforts are underway to deploy the developed LIS to all the major hubs in The Gambia. This stepwise establishment of A-LIS in The Gambia can be bench-marked by other countries to improve laboratory data management."
+ },
+ {
+  "number": 58,
+  "title": "Digitizing health insurance claims management in Ghana: A Pre-Post Evaluation",
+  "authors": "Frances da-Costa Vroom, Shivani Pandya, Anthony Godi, Yoko Shimada, Melinda Munos, Samuel Dery, Chris Guure, Seth Afagbedzi and Smisha Agarwal",
+  "affiliation": "University of Ghana",
+  "country": "Ghana",
+  "keywords": [
+   "Evaluation",
+   "Electronic Claims Management System",
+   "Digital Transformation",
+   "Health Insurance",
+   "Pre-Post"
+  ],
+  "abstract": "Globally, countries have turned to national health insurance schemes to support population health financing needs. Most claims processing is largely paper-intensive and is fraught with challenges such as inadequate staffing and results in cumbersome processing, error and fraud-prone claims, and administrative bottlenecks. Ghana implemented Claim-It, an electronic claims management system in 2016 for both providers and scheme managers of the National Health Insurance Authority (NHIA). The study assessed the impact of Claim-It on health insurance claims management in Ghana. A pre-post mixed method study design was adopted for this study. Secondary claims data from 2019-2024 was obtained, representing manual claims and electronic claims. In-depth interviews with key NHIA managers and health facility claim officers were also conducted to gain understanding of contextual factors impacting the implementation of the intervention. There was an overall reduction in claim adjustment rate compared to the manual claims processing (1.31%, p<0.001). There was a decrease in the average number of days for both time to submission (19 days, p<0.001) and time to process claims for payment requests (63 days, p<0.001). Findings indicate that Claim-It has likely improved the efficiency and responsiveness of Ghana’s national health insurance claims management system."
+ },
+ {
+  "number": 61,
+  "title": "Data-driven machine learning algorithm model for pneumonia prediction and determinant factors stratification among children aged 6-23 months in Ethiopia",
+  "authors": "Addisalem Workie Demsash, Gemed Wakgari Kitil and Mohammedamin Hajure Jarso",
+  "affiliation": "Debre Berhan University, Health Informatics Department",
+  "country": "Ethiopia",
+  "keywords": [
+   "Data-driven",
+   "Prediction Model",
+   "Pneumonia",
+   "Children",
+   "Machine learning"
+  ],
+  "abstract": "Pneumonia is the leading cause of child morbidity and mortality, and accounts for 5.6 million under-five child deaths. Pneumonia has a significant impact on the quality of life, and the survival of children. Therefore, this study aimed to develop a data-driven predictive model using machine learning algorithms to predict pneumonia and stratify its determinants among children aged 6-23 months in Ethiopia. A total of 2035 children were used from the 2016 EDHS dataset. The Jupyter Notebook from Anaconda Navigators was used for data management and analysis. Important libraries such as Pandas, Seaborn, and Numpy were imported from Python. 80% and 20% of dataset was allocated to training and testing dataset respectively, and 10-fold cross-validation was used. Six machine learning algorithms were used for model building and comparison, and confusion matrix elements were used for model performance evaluation. Heatmap was used for correlation analysis. Feature importance score was used to stratify the most important predictors of pneumonia. From 2035 total samples, 16.6%, 20.1%, and 24.2% of children had short rapid breath, fever, and cough respectively. The overall magnitude of pneumonia among children aged 6-23 months was 31.3% based on the 2016 EDHS report. A random forest algorithm is the best performance model to predict pneumonia and stratify its determinants with 91.3% accuracy. Health facility visits, child sex, initiation of breastfeeding, birth interval, birth weight, husbands’ education, women’s age, and region are the top eight important predictors of pneumonia among children with important scores from 5% to 20% respectively. Random forest is the best model to predict pneumonia and stratify its determinants. The implications of the findings are profound in driving advanced research methodology, tailored to promote efficient and effective health interventions for child health outcomes. The study would serve as pioneering evidence for future studies."
+ },
+ {
+  "number": 64,
+  "title": "Data Warehousing in Healthcare: Enhancing Resource Allocation and Decision-Making in Botswana",
+  "authors": "Alton Mabina, Gabofetswe Malema and Cleverence Kombe",
+  "affiliation": "University of Botswana",
+  "country": "Botswana",
+  "keywords": [
+   "Healthcare Resource Allocation",
+   "Data Warehousing Decision-Making",
+   "Kimball Lifecycle approach"
+  ],
+  "abstract": "ABSTRACT Background: Healthcare resource allocation remains a critical issue in Botswana, where inefficiencies in data management hinder equitable distribution and effective decision-making. Traditional allocation methods suffer from fragmentation, limited interoperability, and a lack of real-time analytics, leading to disparities in service delivery. While data warehousing has been successfully implemented in developed nations to enhance healthcare planning, its application in Botswana is still underexplored, thereby creating a gap in evidence-based resource allocation strategies within the local context. Method: This study aims to design and validate a data warehouse methodology tailored specifically for Botswana’s healthcare sector. The research adopts a mixed-methods approach, combining qualitative interviews with healthcare professionals and quantitative surveys of existing data systems. The methodology is grounded in the Kimball Lifecycle model, which guides the development of a structured, scalable framework for integrating fragmented healthcare data into a unified decision-support system. Results: Key findings from the study reveal that current data management practices are inadequate in meeting the urgent and dynamic needs of healthcare resource planning. Participants highlighted critical gaps in data accuracy, timeliness, and accessibility. The implementation of a tailored data warehouse showed significant improvements in data accuracy, real-time access, and interoperability, contributing to faster and more transparent decision-making processes. Conclusion: The study offers a robust and adaptable model that addresses the systemic challenges facing healthcare resource allocation in Botswana. It provides actionable insights for policymakers, demonstrating the cost-effectiveness, scalability, and practical impact of data warehousing in improving healthcare planning. By bridging a key research and implementation gap, this work contributes a valuable framework that can be extended to other developing nations facing similar challenges."
+ },
+ {
+  "number": 65,
+  "title": "Implementation of Unique Person Identifiers (UPI) Using Government Issued Documents to Uniquely Identify Antiretroviral Therapy Clients in Kenya",
+  "authors": "Otieno Benard, Gideon Kikuvi, Kennedy Muthoka, Kimanga Davies, Lilly Nyaga, Too Diana, Mumo Nobert and Joshua Muriithi",
+  "affiliation": "Palladium Kenya",
+  "country": "Kenya",
+  "keywords": [
+   "client registry",
+   "identification document",
+   "National Identification number",
+   "integrated population registration system",
+   "national unique person identifier",
+   "electronic medical record",
+   "national data warehouse",
+   "data warehouse application interface"
+  ],
+  "abstract": "Background: Unique identification of Antiretroviral Therapy (ART) clients is essential for tracking treatment continuity and ensuring quality care. In Kenya, the process of authenticating PLHIV patients involved patients physically presenting their identification document (ID) to the facility for verification. This information was validated against patient information in the national Client Registry (CR) and the National Integrated Population Registration System (IPRS) - a government’s central database managed by the department of Immigration and Citizen services in Kenya. Where the information on patient’s ID was consistent with their IPRS data, a unique patient identification (UPI) number was electronically generated and issued to patients. In this paper, we present the effectiveness of ART client confirmation process through implementation of Unique Patient Identifier (UPI). Methods: UPI issuance required ART clients to present a government-issued identification document (ID) (National ID or Birth Certificate for Kenyans, Passport or Alien ID for foreigners) for physical verification at health facilities. Copies of the documents together with a minimum clinical dataset were uploaded to the Ministry of Health's (MOH) Client Registry, a government-owned database with registration details of individuals in Kenya. The clients’ details were electronically validated against the National Integrated Population Registration System (IPRS) for consistency. Upon successful validation, a UPI number was generated and transmitted to a facility's EMR system through a secure endpoint (Figure 1). To account for clients who had no UPI, a survey was conducted using a mobile application tool (pSurvey) to determine reason(s). The number of confirmed clients was defined as those with either a UPI number or those reached through the survey irrespective of reason for non-verification. Results: Compared to the reported 1,320,268 ART clients in December 2022, Kenya verified 1,297,787 ART clients (98.3%), with 1,096,122 (84.5%) having a UPI. Among 201,655 clients without a UPI, 32.1% of them had never applied for identification documents, 22.3% had lost theirs, while 12.6% were awaiting issuance of documents. Additionally, 2.3% of those surveyed declined verification, 12.0% were unreachable, and 3.8% failed verification due to technical errors in the system. Conclusion: The verification exercise helped in successfully providing an accurate account of ART clients in Kenya. Unique identification of individuals for treatment continuity, planning, and resource allocation using UPI among ART clients is achievable through use of government issued documents. Kenya's experience with UPI implementation exercise offers valuable learning points for other countries that face similar challenges."
+ },
+ {
+  "number": 67,
+  "title": "Assessing the response rate to a phone-based web survey to elicit barriers to accessing community-based eye care in Botswana: a pilot study",
+  "authors": "Luke Allen, Malebogo Tlhajoane, Keneilwe Motlhatlhedi, Bakgaki Ratshaa, John Tlhakanelo, Galebutswe Ikanyeng, Ari Ho-Foster, Kgotlaetsile Sewawa, Oathokwa Nkomazana, David Macleod, Benjamin Pook and Andrew Bastawrous",
+  "affiliation": "London School of Hygiene & Tropical Medicine",
+  "country": "United Kingdom",
+  "keywords": [
+   "mHealth",
+   "barriers to care",
+   "health services",
+   "digital health surveys"
+  ],
+  "abstract": "Background: The increasing penetration of mobile phones in low- and middle-income countries provides an opportunity for innovative methods of survey data collection. In this pilot study, we sought to (i) quantify the response rate for a short online survey sent to parents of children who were not able to access care in a national eye health programme in Botswana, (ii) better understand the barriers that impede their ability to access services, and (iii) collect information on suggested service modifications that could improve attendance rates for eye care services overall. Methods: Our study was nested in the ’Pono Yame’ school-based eye screening programme which has been running in Botswana since July 2022. We sent an SMS hyperlink for a web-based survey to 376 mobile phone numbers belonging to parents and guardians of students who had been referred for further treatment but had not attended their appointments. The online survey response rate was estimated as the proportion of people who had opened the SMS hyperlink and either fully or partially completed the online survey. A sub-group analysis was conducted to evaluate whether participation rates differed by gender, ethnicity, location, and wealth. Chi-squared analyses were used to evaluate the difference in proportions among the groups. Findings: Of the 376 individuals who received the SMS hyperlink, 30 (8.0%) clicked on the link, and 16 people completed the survey, at an average of 2.7 days after receiving the hyperlink. A significantly lower percentage of parents/guardians of female students engaged in the survey (5.1% among guardians of female students vs 11.7% of guardians of male students; p=0.02). No significant differences were observed by school location, ethnicity, or concrete flooring (used as a proxy measure for wealth). Barriers to care were identified as: (i) sub-optimal counselling, (ii) conflicting engagements, (iii) seeking services elsewhere, and (iv) staff communication failure. Proposed solutions to improve access included: (i) improved counselling at the point of referral; (ii) providing contact information for staff; and (iii) improving the timing of appointments. Conclusions: The overall response rate to our web-survey, shared via SMS-based hyperlink was very low in Botswana, at <5%. Parents/guardians of male children were twice as likely to complete the survey compared to parents/guardians of female children."
+ },
+ {
+  "number": 69,
+  "title": "Leveraging zoom technology for monitoring HIV program implementation- A case of AMPATH Kenya",
+  "authors": "Christopher Komen, Daniel Maritim, Daniel Kiptum, Nicholas Sewe and Sylvester Kimaiyo",
+  "affiliation": "USAID AMPATH Uzima",
+  "country": "Kenya",
+  "keywords": [
+   "ZOOM",
+   "HIV Program",
+   "Monitoring"
+  ],
+  "abstract": "Title: Leveraging zoom technology for monitoring HIV program implementation- A case of AMPATH Kenya Abstract Background: Effective monitoring is vital for successful HIV program implementation, but AMPATH Kenya faced challenges due to the vast geographic spread and limited resources. Traditionally, AMPATH conducted quarterly physical review meetings with over 200 participants. However, with program expansion from 412 facilities and 95,708 clients on ART in 2018 to 832 facilities and 170,032 clients in 2019, in-person oversight became unsustainable. To address this, AMPATH adopted Zoom technology to facilitate real-time remote monitoring, mentorship, and improved coordination. Objective: To evaluate the effectiveness of Zoom as a remote monitoring tool in enhancing oversight, collaboration, and data-driven decision-making within geographically dispersed HIV programs. Methods: A six-month mixed-methods study was conducted across 50 AMPATH-affiliated facilities in six counties. Key activities—such as virtual site visits, data validation, and review meetings—were held via Zoom. Quantitative data included session logs, attendance records, and post-meeting surveys, while qualitative insights were gathered through focus groups and key informant interviews. Results: The use of Zoom resulted in a 45% reduction in travel-related monitoring costs and a 30% increase in meeting frequency. Participation rates rose to 90% for virtual meetings, compared to 65% for in-person sessions. Health workers reported timely access to support and mentorship, with over 80% (n=40) affirming better access to guidance and data use. One facility-in-charge noted, “With Zoom, we no longer wait weeks for support—issues are addressed immediately.” Program leads observed enhanced engagement: “Zoom created a platform where even remote sites could participate equally in performance reviews.”. These findings underscore the potential of virtual platforms to strengthen routine program monitoring and support. Conclusion: The integration of Zoom into AMPATH’s HIV program monitoring has proven effective in overcoming logistical barriers and enhancing program responsiveness. This case demonstrates how digital tools like Zoom can be leveraged to strengthen health system resilience and improve the quality of care across widespread regions."
+ },
+ {
+  "number": 71,
+  "title": "Toward Equity and Precision Public Health in Africa: Harnessing Genomic Data and Artificial Intelligence (AI) for Personalized Care – A Commentary",
+  "authors": "Naheemah Adediji, Rokibat Abdulmalik, Abdulbasit Alaran and Mubarak Ahmad",
+  "affiliation": "CYTOBIZ Medical and Innovation Hub, Nigeria",
+  "country": "Nigeria",
+  "keywords": [
+   "Genomics in Africa”",
+   "AI in healthcare",
+   "Precision medicine",
+   "Personalized health care",
+   "Health equity"
+  ],
+  "abstract": "INTRODUCTION: Advances in genomic science and artificial intelligence (AI) are reshaping healthcare globally, offering new opportunities for personalized medicine. In Africa, where vast genetic diversity is predominant, this diversity is often underrepresented in research – only about 2% of global genome-wide association study (GWAS) data is derived from African populations, compared to nearly 96% from European descents [1]. However, harnessing AI-driven genomic data presents a transformative opportunity to address the existing health disparities. For instance, AI used at Mbawara Hospital in Uganda to monitor postpartum recovery of mothers who underwent cesarean sections, highlights its potential in lowering maternal-child mortality. However, harnessing this potential requires overcoming barriers such as ethical concerns and infrastructural limitations. This paper explores the potential and barriers to harnessing AI-driven genomics to build a fair, precise, and inclusive healthcare system in Africa. METHOD: A strategic keyword search was carried out on databases such as PubMed and Google Scholar using the keywords : “genomics in Africa,” “AI in healthcare,” “precision medicine,” \"personalized health care\" and “health equity.” Afterwards, academic and policy papers relevant to the study (published between 2015 and 2024) were comprehensively reviewed to assess the current state of AI-driven genomic research in Africa. METHOD: A strategic keyword search was conducted across PubMed, Google Scholar, Scopus, and African Journals Online (AJOL) using terms like “genomics in Africa,” “AI in healthcare,” “precision medicine,” \"personalized health care\", and “health equity.” Relevant academic and policy literature – published between 2015 and 2024– was reviewed to inform this commentary on the current state of AI-driven genomic research in Africa. RESULTS: Despite the promising potential of AI and genomic sciences in Africa, unethical data exploitation and the continued exclusion of African populations from genomic databases impedes progress of personalized healthcare [2]. Historical injustices like 1996 Pfizer's clinical trial in Kano, Nigeria, and the 1900s forced sterilization of Herero women of Namibia during German colonial rule, fueled Africans’ mistrust of Western-led health innovations [3]. Also, foreign-led \"helicopter research\" often involves the exportation of bio specimens and collated data from African populations, benefiting richer nations than African countries. [3,4]. The digital divide existing in rural regions, also hampers the integration of AI-powered services in primary healthcare settings [2]. Furthermore, the lack of robust,African-centered genomic datasets limits local scientists’ capacity to develop African-tailored solutions, thus increasing dependence on external models that may not reflect the true genetic diversity of the African population [2,3]. DISCUSSION: The reluctance of many Africans to adopt emerging developments in healthcare majorly stems from past ethical violations, which have fostered distrust in western piloted programs.Also, inadequate infrastructure to host sophisticated programs like advanced genomic and AI-driven health solutions, delay these technological advancements in Africa. Addressing these challenges requires inclusive community engagement, involvement of local researchers, process transparency, investment in sustainable infrastructure and capacity building. CONCLUSION : Conclusively, aligning genomics data and AI with Africans' unique needs and genetic diversity is necessary for fostering a more equitable and inclusive healthcare system across the continent. References: 1. Amin, R. (2021, February 2). Why is our genome data so White? A discussion on the lack of representation in genome-wide association studies. Yale Global Health Review. https://yaleglobalhealthreview.com/2021/02/02/why-is-our-genome-data-so-white-a-discussion-on-the-lac k-of-representation-in-genome-wide-association-studies/ 2. Olono, A. (2024). Building genomic capacity for precision health in Africa. Nature Review. https://pubmed.ncbi.nlm.nih.gov/38961224/ 3. Atutornu, J., Milne, R., Costa, A., Patch, C., & Middleton, A. (2022). Towards equitable and trustworthy genomics research. EBioMedicine, 76, 103879. https://doi.org/10.1016/j.ebiom.2022.103879 4. Grancia, M.K. Decolonizing AI ethics in Africa’s healthcare: An ethical perspective. AI Ethics (2024). https://doi.org/10.1007/s43681-024-00650-z"
+ },
+ {
+  "number": 74,
+  "title": "The Impact of Programming, Machine Learning and Business Intelligence tools in Analysing and Predicting HIV infection trends in Botswana amid the suspension of USAID and PEPFAR.",
+  "authors": "Alfred Motladiile and Katlego Kabotho",
+  "affiliation": "Health Data Matrics",
+  "country": "Botswana",
+  "keywords": [
+   "Business Intelligence (BI) tools",
+   "Machine Learning (ML)",
+   "Data Science",
+   "Evidence based decision support"
+  ],
+  "abstract": "Abstract Background;The health data analytics market is currently valued at over $30 billion and it is expected to grow to nearly $100 billion by the year 2030. This growth and massive complexity of health data has increased the demand for evidence-based decision support, to draw meaningful information from data driven solutions. This paper studies the importance and impact that business intelligence tools and programming languages have in advancing how data is collected, processed, cleaned, analysed, and visualized to support informed decision-making. Method; The study employed a mixed-methods approach, integrating qualitative and quantitative data to develop predictive models utilizing logistic regression and LSTMs for public health interventions in the absence of USAID and PEPFAR funding. Secondary data was collected from publicly available sources, including statistics Botswana and historical HIV/AIDS reports, applying advanced analytical processes such as ETL process, feature engineering, logistic regression, and data integration. Descriptive statistics was done using Microsoft Power BI and Python for visualization of HIV/AIDS trends. Results; Among the 100,000 individuals included in the dataset, 70,064 had easy access to healthcare, which accounts for 70% of the population. 50,084 (50%) individuals tested positive for HIV/AIDS. Mochudi was identified as the area with the highest number of individuals (1329) with a CD4 count below 500. The highest peaks of HIV infections were identified around ages 24-35 and followed by a gradual decline after 40. Since the age group of 24-35 is identified as the child bearing age, we observed that the probability of a child being born to HIV positive parents is 16.65%, meaning that out of 6 children being born, at least 1 child is expected to be born to HIV positive parents. The prediction model indicated a 0.06% steady increase of HIV/AIDS cases from the year 2025 – 2029. Conclusion; This study highlights the growing significance of health data analytics in supporting medical decision-making, in the context of limited external funding. Through the integration of business intelligence tools and advanced analytical methods, such as logistic regression, meaningful insights were derived from complex HIV/AIDS data. The results revealed high prevalence of HIV among individuals aged 24–35 and the substantial risk of vertical transmission during childbirth. The identification of high-risk areas such as Mochudi demonstrates the potential of data-driven approaches to guide targeted public health interventions. Although the projected 0.06% annual increase in HIV/AIDS cases appears minimal, it signals a persistent challenge that requires sustained, data-informed responses, underscoring the transformative role of data analytics and visualization tools in enhancing public health outcomes, even in resource-constrained settings."
+ },
+ {
+  "number": 75,
+  "title": "Building Capacity in Nursing Informatics: A Training of Trainers Approach for IT and Data Analysis Short Courses in Zambia.",
+  "authors": "Moses Mutabwa, Andrew Kashoka, Innocent Choboma, Beenzu Muleya, Yasa Bwalya, Mukuka Yenga, Jacob Mutale, Monde Kabemba and Mukelabai Mukelabai",
+  "affiliation": "Zambia",
+  "country": "PATH",
+  "keywords": [
+   "Nursing Informatics Training of Trainers",
+   "Health Informatics",
+   "Digital Health",
+   "Capacity Building",
+   "Information Technology",
+   "Data Analysis",
+   "Smartcare",
+   "Data Visualisation",
+   "Excel"
+  ],
+  "abstract": "Building Capacity in Nursing Informatics: A Training of Trainers Approach for IT and Data Analysis Short Courses in Zambia. Moses Mutabwa1 ,Yasa Bwalya2, Mukuka Yenga2, Beenzu C Muleya3 ,Innocent Chiboma3, Andrew Kashoka3, Mukelabai Mukelabai4 , Monde Kabemba4 1. PATH 2.Centre for Infectious Disease Research in Zambia 3. Ministry of Health Zambia Background Health informatics is essential for strengthening healthcare delivery, especially in low-resource settings. However, in Zambia, a significant digital skills gap persists among frontline health workers, particularly nurses. Despite increasing reliance on electronic health records and digital tools, most nursing professionals lack formal training in information technology and data analysis. To address this gap, short courses in IT in Nursing Practice and Data Analysis were developed to build foundational skills and support professional development in health informatics. Methods: A ten-day Training of Trainers (ToT) workshop was conducted from 9th to 18th September 2024 with twenty (20) nursing educators from the Nursing and Midwifery council of Zambia (NMCZ). The training employed adult learning principles, group work, lectures, and hands-on practice sessions. Participants received instruction on digital health systems such as SmartCare Pro, Microsoft Office, data management tools, and basic statistics. Visualization tools like Excel, R, Power BI, and Tableau were used. The training also incorporated ethics in digital health and teaching practice sessions to enhance pedagogical skills. Trainers collaborated to develop implementation roadmaps for the rollout of these short courses. Results The ToT workshop successfully equipped nursing educators with both technical and instructional competencies in health informatics. Participants demonstrated improved understanding and application of digital tools, data quality assessment, and statistical analysis. By the end of the training, participants had conducted peer-led teaching sessions and co-developed a rollout plan for course implementation in January 2025. Feedback indicated increased confidence among trainers to deliver the new content effectively. Conclusion The Training of Trainers model provided a practical and scalable approach to address skill gaps in health informatics among nursing educators in Zambia. By strengthening both digital literacy and teaching capacity, this initiative laid the groundwork for sustainable professional development in nursing informatics. Scaling such programs nationally could significantly enhance the integration of health informatics in nursing education and practice, supporting the broader goals of digital transformation in healthcare."
+ },
+ {
+  "number": 76,
+  "title": "Building Resilience in Health Informatics: Assessing Africa’s Infrastructure, Workforce, and Digital Health Readiness for Equitable, Client-Centered Systems",
+  "authors": "Olatunji Amidat, Adeniyi David, Abubakar Ibrahim, Suhayya, Batool, Egya Idris and Adediji Naheemah",
+  "affiliation": "CYTOBIZ Medical and Innovation Hub - Nigeria",
+  "country": "Nigeria",
+  "keywords": [
+   "Health",
+   "Informatics",
+   "Resilience",
+   "Infrastructure",
+   "Workforce",
+   "Digital",
+   "Health equity",
+   "Africa"
+  ],
+  "abstract": "INTRODUCTION: The interdisciplinary field of health informatics combines computer science, information technology, and healthcare to enhance the collection, archiving, retrieval, and utilisation of health-related data. Its primary aim is to boost healthcare delivery and results by utilising technology in patient care, data administration, and decision making processes. Across Sub‑Saharan Africa, internet users increased by 115% between 2016 and 2021, and over 160 million Africans gained broadband access from 2019 to 2022, thus creating a digital foundation for expanding health services(1). Yet, certain difficulties faced by healthcare systems in Africa, restrict the full potential of health informatics. This abstract aims to offer suggestions for enhancing resilience in health informatics in Africa as well as evaluate infrastructure, workforce, and digital health readiness for equitable, client-centered systems. METHOD : A strategic search was conducted on the Google Scholar, Pubmed, African Journals Online (AJOL), World Health Organization Institutional Repository for Information Sharing (IRIS), and the Digital Health Atlas databases using the following keywords: \"health informatics\", \"client-centred care\", \"infrastructure\", \"Workforce\", \"digital health readiness\", \"equity\" and \"Africa\". Academic papers that fit into the scope of the study were assessed for intellectual contents and a narrative review was written. The parameters for the study include: adoption and implementation of digital tools, ICT equipment, funding and investment, leadership and government support and health manpower. RESULTS The study revealed that digital health readiness in Africa is generally low due to inadequate infrastructure, technical skills, and insufficient leadership. WHO statistics show that over 40 African countries have adopted the digital health strategies with 60% implementation.(2) However, lack of robust institutional support limit the implementation of health informatics. South Africa demonstrates high telemedicine adoption and leveraging mobile applications to enhance health delivery with internet penetration rate of 74% in January 2024. (3) Nevertheless, organizations that leveraged innovation and learning environment showcased digital readiness and adaptability to digital tools. DISCUSSION: : To address the problems highlighted earlier, there is a need to build a resilient, client-centered system, strengthen leadership, invest in personnel training and support innovative ideas. Also, fostering an environment suitable for continuous learning and equitable institutional support are key strategies to enhance health informatics application across the landscapes of healthcare in Africa. Moreover, resilience in health informatics should not be a neglected process, rather it should be embraced as a dynamic process of innovation, adaptation, and equity-driven reform across Africa’s healthcare systems. REFERENCES 1. World Bank (2024) Digital transformation drives development in Africa. eTrade for All. Available at: https://etradeforall.unctad.org/news/digital-transformation-drives-development-in-africa (Accessed: 7 July 2025). 2. World Health Organization 2024. Health Data Digitalization in Africa. https://iris.who.int/handle/10665/379807 3. Obi-Jeff C., Garcia C., Adewumi F., Bamiduro T., David W., Labrique A., Wonodi C. Implementing SMS reminders for routine immunization in Northern Nigeria: A qualitative evaluation using the RE-AIM framework. BMC Public Health. 2022;22:2370. doi: 10.1186/s12889-022-14822-1"
+ },
+ {
+  "number": 77,
+  "title": "Development of a descriptive and normative framework to assess country digital health strategies",
+  "authors": "Rosemary Foster",
+  "affiliation": "School of Public Health and Family Medicine, University of Cape Town - South Africa",
+  "country": "South Africa",
+  "keywords": [
+   "Digital health",
+   "eHealth",
+   "digital health strategy",
+   "eHealth strategy",
+   "digital health policy",
+   "strategy assessment",
+   "assessment framework"
+  ],
+  "abstract": "This paper describes the development of a descriptive and normative framework to characterize the content of country digital health strategies. The framework was developed through the following steps: review of features of an ideal information and communications technology (ICT) or digital health strategy; development of the assessment tool; pilot assessment and refinement of the tool and scoring method. In 2015 the tool was used to assess 26 current country digital health strategies. In 2025 the tool was used to assess 21 current country digital health strategies. The 2015 results showed substantial variation between countries in each category. This variation was reduced in 2025 with improved scores in all categories. In both 2015 and 2025, the categories most thoroughly addressed were Description; Foundations; and Services and Applications. In 2015 the categories least thoroughly addressed were Context; Planning, Financing and Investment; and Legal and Regulatory Framework. In 2025 an additional category, Gender and Equity, was least comprehensively addressed, followed by Planning, Financing and Investment; and Workforce. It was concluded that the assessment tool was successfully developed and enabled the objective evaluation of country digital health strategies. Objective assessments of national digital health strategies have the potential to identify the factors that are predictors of successful implementation and realization of country strategies."
+ },
+ {
+  "number": 78,
+  "title": "The impact of open-source digital tools on health equity in Africa: The case of openIMIS",
+  "authors": "George Atohmbom Yuh, Jean Camille Mballa Ndeng and Roger Chiakung Ndifor",
+  "affiliation": "openIMIS Initiative Community",
+  "country": "Cameroon",
+  "keywords": [
+   "Universal Health Coverage",
+   "Health Equity",
+   "Health Systems",
+   "Health Financing",
+   "Health Insurance schemes",
+   "Social Health Protection scheme",
+   "primary healthcare",
+   "opensource software",
+   "openIMIS",
+   "Digital Tools"
+  ],
+  "abstract": "Universal Health Coverage (UHC) is a global priority, with the goal of ensuring that everyone has access to high quality healthcare without suffering financial hardship. In Africa, most governments have prioritized UHC over the last 2 decades. Despite this, the transition to UHC in Africa is seen to be slow with certain countries facing an inertia. An article on a study carried out by Global Health on the challenges and opportunities of Universal Health Coverage in Africa has as evidence that the UHC approaches implemented in Africa has mostly taken 2 forms; that is, (i) the establishment of social health protection schemes (social health insurance and community based health insurance) and (ii) the strengthening of primary healthcare systems with a few addressing both. This paper examines how the putting in place digital tools for the digitalization of health systems can influence the establishment of social health protection schemes and the strengthening of primary healthcare systems in Africa. Governments could be highly motivated to put in place UHC and take good decisions with the adoption of good policies for UHC but still fail to achieve its objectives of UHC if adequate digital health financing tools are not used which can guarantee efficiency, transparency, equity and support in data analysis and decision making"
+ },
+ {
+  "number": 79,
+  "title": "Electronic Medical Records Utilization Among Healthcare Workers In Selected Private Hospitals In Kampala, Uganda: A Cross-Sectional Study",
+  "authors": "Ruth Mary Kemigisha",
+  "affiliation": "Clarke International University",
+  "country": "Uganda",
+  "keywords": [
+   "Electronic Medical Record",
+   "Open Medical Records Systems",
+   "Healthcare workers"
+  ],
+  "abstract": "Background: Despite government efforts to implement OpenMRS in over 425 health facilities, improve internet connectivity, and train health professionals, EMR adoption remains limited. This study assessed factors influencing EMR utilization among healthcare workers in selected private hospitals in Kampala, Uganda. Methodology This descriptive cross-sectional study involved 413 participants (401 healthcare workers and 12 administrators) from Nsambya Hospital, C-Care-IHK, and Kibuli Muslim Hospital, selected via purposive and random sampling. Quantitative data were analyzed using chi-square tests and multivariate logistic regression, with significance at P < 0.05. Qualitative data underwent thematic analysis. Results Of the 401 respondents, the majority (309, 77%) used EMR, while 92 (23%) did not. Non-utilization of EMR was significantly associated with the following factors: older age (41–50 years) (AOR: 0.25, 95% CI: 0.10–0.67, P=0.006), lack of EMR training (AOR: 0.32, 95% CI: 0.12–0.84, P=0.021), dislike for EMR use (AOR: 0.21, 95% CI: 0.09–0.46, P=0.001), computer illiteracy (AOR: 0.47, 95% CI: 0.08–0.61, P=0.032), inadequate computers (AOR: 0.13, 95% CI: 0.24–0.92, P=0.016), lack of regular EMR training by administration (AOR: 0.12, 95% CI: 0.04–0.27, P=0.001), and extra payment for EMR implementation and maintenance (AOR: 0.42, 95% CI: 0.21–0.86, P=0.018). Qualitative findings revealed that all hospitals had institutional policies for EMR based on the National Policy of OpenMRS, provided regular EMR training to staff, maintained unlimited internet connectivity, and hosted external EMR experts."
+ },
+ {
+  "number": 80,
+  "title": "Health Informatics Education and Capacity Development in Africa: A Strategic Approach to Building Sustainable, Resilient, and Client-Centered Digital Health Systems",
+  "authors": "Monica Amponsah, Jennifer Shivers, Sean Blaschke, Ezgi Erdogan and Tessa Lennemann",
+  "affiliation": "GIZ",
+  "country": "Ghana",
+  "keywords": [
+   "#capacitystrengthening",
+   "#digitalhealth",
+   "#healthinformatics",
+   "#training",
+   "#STICH"
+  ],
+  "abstract": "Introduction: Digital Health as a Driver of Health Equity Digital health presents transformative potential for addressing persistent challenges in Africa’s healthcare systems, including inefficiencies, inaccessibility, inequity, and fragmentation. From mobile health interventions to health data platforms, digital solutions have proven their value in advancing universal health coverage and emergency response, particularly during the COVID-19 pandemic. Yet, the realization of these solutions depends on one often-overlooked enabler: human capacity. Health informatics professionals, digital health practitioners, and hybrid cadres who can bridge clinical, public health, and IT domains are urgently needed. However, Africa faces critical gaps in this workforce—gaps that reflect broader systemic issues, including limited training opportunities, fragmented educational ecosystems, and unequal access to upskilling. Building sustainable, resilient, and client-centered digital health systems thus begins with an intentional, inclusive, and standardized approach to education and capacity development. This abstract presents a synthesized model rooted in the Strategic Alliance for ICT Competency in Health (STICH) framework, which brings together diverse stakeholders to co-create scalable, interoperable, and equity-focused solutions for building digital health capacity in Africa. 2. The Case for Strategic Capacity Development in Health Informatics The strategic need for workforce development in digital health goes beyond addressing immediate technical gaps. A robust capacity development ecosystem supports long-term goals of: • Strengthening health systems to be data-driven, responsive, and integrated. • Achieving health equity, especially for underserved communities. •Reducing dependency on external technical assistance by nurturing local expertise. • Retaining digital talent, particularly among youth and marginalized populations. • Institutionalizing digital health within national health strategies, regulatory bodies, and professional pathways. Despite the growing demand for digital skills, African countries face barriers such as: • Disjointed curricula that are misaligned with real-world health system needs. • A lack of nationally recognized competency frameworks and career ladders. • Inadequate funding and limited collaboration between academia, governments, and development partners. • Siloed efforts that lead to duplication of training materials and missed opportunities for scale. The STICH model provides a collaborative, systems-level response to these challenges. 3. STICH as a Platform for Sustainable Health Informatics Education STICH (Strategic Alliance for ICT Competency in Health) is a community-driven, multi-stakeholder alliance designed to coordinate and strengthen digital health capacity development efforts across Africa and beyond. It serves as both a governance model and a shared infrastructure for digital health education, leveraging key pillars: 3.1 Competency Frameworks: Standardizing and Aligning Skills Across Contexts A central feature of STICH is the development and adoption of competency frameworks that define roles, skills, and levels of expertise across the digital health ecosystem. These frameworks provide a reference architecture for: • Aligning training programs with national digital health strategies. • Mapping competencies to user personas (e.g., policymakers, health workers, technologists). • Creating personalized learning pathways and job descriptions. • Enabling countries to adapt the WHO Global Digital Health Competency Framework to local needs. Competency frameworks also help embed digital health into professional development systems, including personnel evaluation, promotion, and certification structures. The process of developing an evaluation plan will be discussed during the panel as the pillars of the STICH."
+ },
+ {
+  "number": 81,
+  "title": "Harnessing Explainable Machine Learning for Equitable Health Outcomes in Botswana.",
+  "authors": "Boago Seropola, George Anderson and Katleho Makatjane",
+  "affiliation": "University of Botswana",
+  "country": "Botswana",
+  "keywords": [
+   "Machine learning",
+   "Explainable Artificial Intelligence",
+   "HealthCare",
+   "Botswana"
+  ],
+  "abstract": "The rising utilisation of machine learning (ML) models for the analysis of healthcare data requires the development of robust methodologies to reveal their complex decision-making frameworks. Particularly within the realm of healthcare, the emergence of opaque models creates significant fears related to trust and safety, thereby underscoring the imperative for model explainability, a concern frequently addressed through Explainable AI (XAI). This study investigates the union of ML and XAI in the domain of healthcare analytics in Botswana, with an emphasis on augmenting transparency, accountability, and user trust. A comprehensive literature review was performed, leveraging academic databases such as Google Scholar and integrating data from pertinent organisational reports, including those published by the World Health Organisation, to synthesise research on healthcare data analysis relevant to Botswana. The findings reveal that XAI methodologies, particularly SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnostic Explanations), adeptly explain complex model behaviours, thereby enhancing the interpretability and reliability of predictive healthcare instruments. By demonstrating the application of these techniques to health scenarios prevalent in Botswana, such as diabetes and HIV risk assessment, this research illustrates the practicality and advantages of XAI in settings characterised by resource constraints. Additionally, the review highlights the vital importance of improving data quality and coverage to fully exploit the capabilities of ML in the healthcare domain. In conclusion, this study contends that XAI represents not merely a technical enhancement but a vital prerequisite for the ethical, transparent, and sustainable implementation of artificial intelligence within the healthcare sector."
+ },
+ {
+  "number": 82,
+  "title": "Enhancing Rational Prescribing Practices Through Electronic Health Records (EHR) -Integrated Clinical Decision Support Systems in Low-Resource African Settings",
+  "authors": "Naheemah Adediji, Abubakar Ibrahim, Maryam Sharafadeen and Hauwa Diakite",
+  "affiliation": "CYTOBIZ Medical and Innovative Hub - Nigeria",
+  "country": "Nigeria",
+  "keywords": [
+   "Clinical Decision Support Systems",
+   "Electronic Health Records",
+   "Rational prescribing",
+   "Medication errors",
+   "Low-resource settings",
+   "Digital health",
+   "Clinical",
+   "Decision-making",
+   "Africa"
+  ],
+  "abstract": "INTRODUCTION: In 2022 , the World Health Organization (WHO) reported that over 3 million patients die annually from preventable medication errors. The prevalence is exacerbated in the African region due to irrational prescribing, short-staffed healthcare workers and limited availability of up-to-date clinical guidelines. To encourage rational prescribing practices, the incorporation of Clinical Decision Support Systems (CDSS) into Electronic Health Records (EHR) offers a glimpse of hope. However, existing challenges such as the digital divide threaten its progress. This abstract aims to address these challenges and proffer recommendations that can help to sustain EHR-integrated CDSS as a digital health transformative tool in Africa. METHOD: A search strategy was conducted on the PubMED and Google Scholar databases using the keywords: “Clinical Decision Support Systems”, ” Electronic Health Records”, “rational prescribing”, “medication errors”, “ low-resource settings” , “digital health”, “Clinical decision-making” and “Africa”. Academic papers that fit into the scope of study were included and a narrative review was written. RESULTS: Findings revealed that EHR-integrated CDSS can significantly reduce prescribing errors , medication-related adverse effects,and improve patient outcomes and adherence to treatment regimens in low-resource African settings. Health workers also reported increased confidence in clinical decision-making with its use. Yet, some constraints like limited digital infrastructure, training gaps, data privacy concerns, user resistance, and maintenance costs limit implementation of this digital tool. DISCUSSION:. EHR- integrated Clinical Decision Support Systems(CDSS) should be improved by addressing their current limitations, including efficient resource allocation and policy development, while multicenter studies should be conducted to gather diverse data for system improvement. Patient confidentiality can be maintained through encryption, access control, audit trails, and privacy training in order to address privacy concerns. CONCLUSION: Therefore, EHR- integrated CDSS can promote rational prescribing decisions amongst healthcare providers. However,strategies like favourable policies, efficient resource allocation and system improvements are desirable for sustainability in the low-resource African settings."
+ },
+ {
+  "number": 83,
+  "title": "Improving Viral Load Test Result Turnaround through SmartCare EHR: A Pilot Evaluation of Electronic Laboratory Transmission Tool in Zambia",
+  "authors": "Shem Kabesha, Callistus Kaayunga, Morgan Sakala, Owen Hang'Umba, Griffin Mbindo, Caleb Milambo, Andrew Chanshika, Lukwesa Chilundu and Paul Toloka",
+  "affiliation": "Ministry of Health- Southern Provincial Health Office",
+  "country": "Zambia",
+  "keywords": [
+   "Viral Load",
+   "Laboratory Transmission",
+   "Integration",
+   "SmartCare",
+   "Electronic Health Records",
+   "DISA-Laboratory Information System",
+   "Turnaround Time",
+   "Laboratory Information System",
+   "Results",
+   "Automating",
+   "Real-time"
+  ],
+  "abstract": "Achieving the UNAIDS 95-95-95 HIV/AIDS targets requires accurate and timely monitoring of treatment, particularly viral load results. In Zambia’s Southern Province, a pilot project integrating the SmartCare electronic health record system with the DISA Laboratory Information System aims to improve efficiency by automating lab result transmission, reducing errors, and enabling real-time monitoring. This initiative supports progress toward the third 95 target—viral suppression—while enhancing patient care and contributing to the global goal of ending the HIV epidemic by 2030. Methodology A study conducted in Southern Province, Zambia (October 2023–September 2024) assessed the integration of the Laboratory Information System (LIS) with the SmartCare Electronic Health Record (EHR) system across 82 health facilities. Supporting 62% of HIV patient records, the integration aimed to improve lab result transmission, data accuracy, turnaround times (TAT), and decision support for healthcare providers. Using system logs, patient records, and facility reports, the study evaluated operational efficiency and TAT improvements. The findings highlighted progress toward the UNAIDS 95-95-95 goals, optimized HIV care outcomes, and provided insights for scaling up the integration. Results: The integration of the Laboratory Information System (LIS) with the SmartCare Electronic Health Record (EHR) system has improved healthcare delivery by streamlining lab workflows, reducing errors, and enhancing data accuracy. It has also shortened lab result turnaround times, enabled timely clinical decisions and improved patient experiences with faster services. For healthcare providers, the integration supports better decision-making and personalized care, contributing to improved health outcomes. Conclusion: The integration of the Laboratory Information System (LIS) with the SmartCare Electronic Health Record (EHR) system in Southern Province, Zambia, improved HIV care by streamlining workflows, reducing errors, and enhancing data accuracy. It shortened lab result turnaround times, enabling timely decisions and better patient care, while providing healthcare providers with advanced decision support tools. This scalable solution supports progress toward the UNAIDS 95-95-95 goals and better health outcomes for people living with HIV."
+ },
+ {
+  "number": 85,
+  "title": "Predictive Modeling of ART Adherence: A Quantitative Approach to Enhance Digital Health Interventions in Africa",
+  "authors": "Muscline Ganda and Prettimore Mafirakureva",
+  "affiliation": "Scientific and Industrial Research and Development Centre",
+  "country": "Zimbabwe",
+  "keywords": [
+   "Predictive model",
+   "Logistic regression",
+   "Anti Retroviral Therapy",
+   "Adherence"
+  ],
+  "abstract": "Adherence to antiretroviral therapy (ART) is a critical challenge in managing HIV/AIDS across Africa. Current strategies for monitoring and intervention do not adequately identify individuals who are most likely to struggle with adherence, resulting in missed opportunities to provide targeted support and improve health outcomes. This lack of precision in addressing adherence challenges exacerbates the public health crisis associated with HIV/AIDS in the region. The aim of this study was to develop a predictive model for adherence to antiretroviral therapy (ART) among patients enabling targeted interventions for patients at high risk of non-adherence. The analysis employed logistic regression, augmented with machine learning techniques, to identify clinical and behavioral factors associated with adherence, aiming to inform healthcare providers about at-risk populations. The model achieved an accuracy of approximately 96%, with a balanced classification report indicating strong performance in both adherence and non-adherence categories. Key predictors were identified, higher educational levels were strongly associated with increased odds of adherence. Similarly, being married or in a stable relationship positively impacted adherence, highlighting the significance of social support. The model revealed that higher baseline CD4 counts and positive treatment responses correlated with increased adherence. However, the phenomenon of \"treatment complacency\" was noted, where improved health status led to decreased adherence. Negative coefficients for occupational status and drug abuse indicated substantial barriers to adherence, particularly among young males in precarious employment and those struggling with substance use. These findings emphasize the complexity of ART adherence and the need for integrated interventions that address educational, social, and behavioral dimensions. The findings are expected to inform policy and practice, underscoring the transformative potential of digital health in improving healthcare delivery across the continent."
+ },
+ {
+  "number": 86,
+  "title": "Surviving Institutional Contradictions: Data Use Practices at the Subnational Levels of Tanzanian Health System",
+  "authors": "Bigten Kikoba, Merina Marcelino Luambano, Masoud Mahundi and Wilfred Senyoni",
+  "affiliation": "Department of Computer Science and Engineering of the University of Dar es Salaam, Dar es Salaam, Tanzania",
+  "country": "Tanzania",
+  "keywords": [
+   "Routine health data",
+   "Data use practices",
+   "Institutional work",
+   "Institutional Contradictions",
+   "Health Information Systems"
+  ],
+  "abstract": "Introduction: Effective data use is crucial for evidence-based decision-making in healthcare. However, their contradictory institutional logics pose significant challenges to data use practices. This study aimed to investigate the routine data use practices at subnational healthcare levels, focusing on identifying the institutional contradictions that shape these practices and the adaptive strategies employed by local actors. Method: Employing a qualitative research design, the study conducted key informant interviews with healthcare workers and data managers at two selected districts representing subnational levels of the Tanzanian health system. The thematic analysis approach was used, drawing themes from institutional theory, specifically the institutional contradictions and the institutional work concepts. Supported by the PRISM framework, highlighting the context (organizational, individual, and technical contradictions) in which data use practices are constrained by various institutional logics and coping mechanisms by actors to navigate the contradictory logics. Results & discussion: The findings revealed several key contradictions across organizational, institutional, individual, and technical domains. Organizationally, a lack of dedicated data budgets contrasts with accountability pressures. Institutionally, data use requirements existed without standardized procedures or assessments. Individually, primary healthcare roles often conflicted with secondary data responsibilities, compounded by skill gaps. Technically, system deployment outpaced user training, data collection tools were incomplete, and data quality demands lacked digital assessment guidelines. Local actors employed various institutional works, such as integrating data review into existing meetings and adopting donor-supported initiatives, to navigate these contradictions. Conclusion: Routine data use at subnational levels is significantly shaped by a complex interplay of contradictory institutional logics. Healthcare workers and data managers employ adaptive strategies to navigate these tensions. Understanding these contradictions and the associated institutional works is essential for designing effective interventions to strengthen data utilization for improved healthcare outcomes."
+ },
+ {
+  "number": 87,
+  "title": "Five Steps Towards an Integration of Health Financing and Insurance Systems",
+  "authors": "Uwe Wahser and Dragos Dobre",
+  "affiliation": "openIMIS Initiative Community",
+  "country": "Germany",
+  "keywords": [
+   "health financing",
+   "health insurance",
+   "interoperability",
+   "digital health architecture",
+   "FHIR",
+   "OpenHIE",
+   "openIMIS"
+  ],
+  "abstract": "Digital Health Financing and Insurance Systems (FIS) play a central role in national digital health architectures. Due to their critical function in managing data flows to finance medical services, FIS can significantly enhance digital health interoperability, thereby improving the efficiency of business processes and service delivery. However, decision-makers in low-resource settings often lack clear guidance on how to navigate the complexities associated with integrating these systems. Drawing on practical implementation experiences from multiple countries across the Global South, the FIS sub-community of the Open Health Information Exchange Initiative (OpenHIE) has identified five essential data exchange workflows for FIS. These workflows are based on FHIR resources and have been incorporated into the OpenHIE architectural specifications. They were later formalized into an IHE IT Infrastructure profile for finance and insurance services (IHE-ITI-FAIS). In this session, the group will present five straightforward steps for implementing these workflows in practice: 1 - Define the necessary business processes 2 - Identify integration touchpoints with other system components 3 - Design data exchange workflows 4 - Specify data exchange standards 5 - Develop a digital implementation project Each step will be illustrated with selected resources and practical examples to support real-world application."
+ },
+ {
+  "number": 88,
+  "title": "Supporting the Kenya National Digital Health Superhighway: Kenya’s National Health Terminology Service",
+  "authors": "Francis Njiri, Mwariri Mwangi, Fitti Weissglas, Kevin Ngari, Gloriah Tundi, Jeremiah Mumo, Wamathaga Kamau and Michelle Moghadassi",
+  "affiliation": "University of Nairobi",
+  "country": "Kenya",
+  "keywords": [
+   "health information exchange",
+   "terminology service",
+   "interoperability",
+   "digital public goods",
+   "global goods"
+  ],
+  "abstract": "Background In recent years, the Government of Kenya (GoK), through the Ministry of Health (MoH), has embarked on an ambitious agenda to digitize all health services. As part of this effort, MoH rolled out the Kenya National Digital Health Superhighway, a Health Information Exchange (HIE) framework that outlines the necessary components for a successful, patient-centered digital health ecosystem. MoH envisions a digitized health system where technology enhances service delivery, expands healthcare access, and facilitates data-driven decision-making at all levels. This initiative aligns with the Digital Health Act, 2023, which mandates the development and maintenance of a comprehensive, integrated health information system. Key components of this ecosystem include certified Electronic Medical Records (EMR) systems, a Client Registry, Health Terminology Services (HTS), and National Data Repositories. For the system to function effectively, all components must be interoperable, seamlessly exchanging data through the HIE. A Health Terminology Service (HTS) is a centralized source for a health system’s data standards and definitions. It provides a common language for health information exchange, ensuring uniformity in clinical data aggregation and reporting. HTS consists of three core components: software, content, and a governance framework. The HTS software enables standardized terminology transactions within the health data exchange and provides tools for terminology management. The content includes standardized codes, value sets, mappings, and metadata tailored to Kenya’s healthcare system. The governance framework defines policies and leadership structures to enforce adoption and ensure sustainability. Development of the Kenya National Terminology Service Under the CDC-funded Technical Assistance Platform (TAP) mechanism, the University of Nairobi (UoN) and the University of California San Francisco (UCSF) have provided technical assistance to MoH in establishing a reliable and sustainable National Health Information Exchange (NHIE). Through this collaboration, the Kenya National Health Terminology Service (KNHTS) was developed. Between 2022 and 2024, the UoN-UCSF team facilitated several strategy meetings, hackathons, and workshops. These sessions have sensitized MoH leadership to the role and functionality of KNHTS and helped assess implementation maturity, software selection, concept management, governance, and sustainability. The hackathons have focused on customizing the software to meet MoH’s needs, configuring concepts, and refining the user interface to enhance usability. By May 2023, Kenya had successfully established the Kenya National Terminology Service (KNHTS) (https://knhts.health.go.ke) using the Open Concept Lab (OCL) platform, a Global Good. The system has been configured with international standards such as International Classification of Diseases 11th Revision (ICD-11), International Classification of Health Interventions (ICHI), International Classification of Functioning, Disability and Health (ICF), and Logical Observation Identifiers Names and Codes (LOINC®). Additionally, locally sourced concepts have been integrated from the Pharmacy and Poisons Board (PPB), Social Health Insurance Act of 2024, Kenya Medical Supplies Authority (KEMSA), and the Digital Health Agency. Utilization of the Kenya National Health Terminology Service Several health solutions have already begun consuming the KNHTS."
+ },
+ {
+  "number": 89,
+  "title": "AI-Driven Outbreak Forecasting and Early Detection through DHIS2 and External Dataset Integration: A Case Study from Ethiopia",
+  "authors": "Alemu Setargew",
+  "affiliation": "University of Gondar",
+  "country": "Ethiopia",
+  "keywords": [
+   "AI-driven",
+   "forecasting outbreak",
+   "detection DHIS2"
+  ],
+  "abstract": "This case study presents a detailed examination of the integration of artificial intelligence (AI) methodologies into Ethiopia's existing District Health Information Software 2 (DHIS2) infrastructure. The primary goal of this integration was to significantly enhance the nation's disease surveillance capabilities and transition from a reactive to a proactive approach in public health management, aligning with the HELINA 2025 theme of building sustainable and resilient client-centered health informatics systems for health equity in Africa. The enhanced system leverages several AI techniques, including time-series forecasting with Prophet, anomaly detection using Isolation Forest, and clustering with KMeans. These techniques enable the system to predict future disease trends, identify deviations from expected patterns, and group regions with similar disease dynamics. A key aspect of this initiative is the incorporation of external datasets, such as climate and environmental data, which significantly improves the accuracy and reliability of the AI-driven predictions. To facilitate the use of these advanced analytical tools, interactive dashboards were developed using Plotly, providing health officials with intuitive visualizations for real-time monitoring and informed decision-making. Furthermore, the application of SHAP (SHapley Additive exPlanations) values ensures model transparency, fostering trust among stakeholders. This initiative underscores the transformative potential of AI-enhanced DHIS2 systems in revolutionizing public health responses, with a focus on building a more resilient and equitable health informatics system in a resource-limited setting."
+ }
+]

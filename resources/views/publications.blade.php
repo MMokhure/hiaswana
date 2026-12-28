@@ -18,6 +18,16 @@
   <div class="container">
     <h2>{{ setting('page_pubs_heading','Featured Publications') }}</h2>
 
+    <a href="{{ route('helina.index') }}" class="d-flex flex-wrap align-items-center gap-3 mt-4 p-3 p-md-4 text-decoration-none"
+       style="border-radius:14px; background:linear-gradient(120deg,#264A9D,#3b6fd8); color:#fff">
+      <i class="bi bi-journal-richtext" style="font-size:2rem"></i>
+      <div class="flex-grow-1">
+        <div class="fw-semibold" style="font-size:1.1rem">HELINA 2025 accepted abstracts</div>
+        <div style="opacity:.85">Search all 58 abstracts from the conference HIASWANA co-hosted in Gaborone, by topic, author or country.</div>
+      </div>
+      <span class="btn btn-light btn-sm fw-semibold">Browse abstracts <i class="bi bi-arrow-right"></i></span>
+    </a>
+
     <div class="list-group mt-4">
       @forelse($publications as $pub)
       <a href="{{ $pub->link() ?? '#' }}"
