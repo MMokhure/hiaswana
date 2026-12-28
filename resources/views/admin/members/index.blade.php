@@ -142,7 +142,7 @@
               <small class="text-muted d-block">until {{ $m->membership_expires_at->format('M d, Y') }}</small>
             @endif
           </td>
-          <td>{{ $m->created_at->format('M d, Y') }}</td>
+          <td class="text-nowrap">{{ $m->created_at->format('M d, Y') }}</td>
           <td>
             <div class="d-flex gap-1">
               <a href="{{ route('admin.members.show', $m) }}" class="btn btn-sm btn-outline-secondary" title="View">

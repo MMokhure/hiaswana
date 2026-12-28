@@ -27,7 +27,7 @@
         <tr>
           <td class="ps-3 fw-medium">{{ $event->title }}</td>
           <td><span class="badge bg-secondary">{{ ucfirst($event->category) }}</span></td>
-          <td>{{ $event->event_date ? $event->event_date->format('M d, Y') : '—' }}</td>
+          <td class="text-nowrap">{{ $event->event_date ? $event->event_date->format('M d, Y') : '—' }}</td>
           <td>{{ $event->location ?: '—' }}</td>
           <td>
             @if($event->status === 'published')

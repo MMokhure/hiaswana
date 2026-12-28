@@ -21,7 +21,7 @@
             <a href="{{ route('admin.meetings.show', $m) }}" class="fw-semibold text-decoration-none">{{ $m->title }}</a>
             <div class="small text-muted">{{ $m->typeLabel() }}@if($m->venue) &middot; {{ $m->venue }}@endif</div>
           </td>
-          <td>{{ $m->starts_at->format('M d, Y H:i') }}</td>
+          <td class="text-nowrap">{{ $m->starts_at->format('M d, Y H:i') }}</td>
           <td>
             @php $cls = ['open'=>'bg-success','draft'=>'bg-secondary','closed'=>'bg-dark'][$m->status] ?? 'bg-secondary'; @endphp
             <span class="badge {{ $cls }}">{{ ucfirst($m->status) }}</span>

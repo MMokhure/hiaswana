@@ -32,19 +32,20 @@
   window.addEventListener('load', toggleScrolled);
   
   /**
-   * Animate nav menu items on page load
+   * Links such as /membership#payment: line the target up again once images and
+   * fonts have loaded, because they push the page down after the first jump.
    */
   window.addEventListener('load', () => {
-    const navItems = document.querySelectorAll('.navmenu > ul > li');
-    navItems.forEach((item, index) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(-10px)';
-      setTimeout(() => {
-        item.style.transition = 'all 0.6s ease-out';
-        item.style.opacity = '1';
-        item.style.transform = 'translateY(0)';
-      }, 100 + (index * 100));
-    });
+    const target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    // The scroll-in animation starts blocks lower down, so drop it around the target.
+    for (let el = target; el; el = el.parentElement) {
+      el.style.transition = 'none';
+      el.removeAttribute('data-aos');
+    }
+    setTimeout(() => {
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      document.documentElement.classList.add('smooth-scroll');
+    }, 150);
   });
 
   /**

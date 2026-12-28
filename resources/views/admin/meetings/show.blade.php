@@ -98,7 +98,7 @@
             <code>{{ $mem->membership_number ?? '—' }}</code>
             <div>@if($mem->isInGoodStanding())<span class="badge bg-success">Good standing</span>@else<span class="badge bg-danger">Not current</span>@endif</div>
           </td>
-          <td class="small">{{ $inv->invited_at?->format('M d, H:i') ?? 'Not emailed' }}</td>
+          <td class="text-nowrap small">{{ $inv->invited_at?->format('M d, H:i') ?? 'Not emailed' }}</td>
           <td>
             <form method="POST" action="{{ route('admin.meetings.rsvp', [$meeting, $inv]) }}">
               @csrf

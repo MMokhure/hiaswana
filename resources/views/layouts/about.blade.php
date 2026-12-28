@@ -24,9 +24,16 @@
                   <div class="about-slide" data-bg="{{ asset('assets/img/bgimg.jpeg') }}" style="background-image: url('{{ asset('assets/img/bgimg.jpeg') }}')"></div>
                   <div class="about-slide" data-bg="{{ asset('assets/img/about2.jpeg') }}" style="background-image: url('{{ asset('assets/img/about2.jpeg') }}')"></div>
                 @endif
+                <!-- Slideshow Indicators -->
+                <div class="slideshow-indicators">
+                  @php $slideCount = $aboutSlides->isNotEmpty() ? $aboutSlides->count() : 4; @endphp
+                  @for($i = 0; $i < $slideCount; $i++)
+                    <span class="indicator {{ $i === 0 ? 'active' : '' }}" data-slide="{{ $i }}"></span>
+                  @endfor
+                </div>
               </div>
               
-              <!-- Statistics Overlay -->
+              <!-- Statistics -->
               <div class="statistics-overlay">
                 <div class="stat-item">
                   <div class="stat-number">{{ setting('about_stat1_number','10+') }}</div>
@@ -44,14 +51,6 @@
                   <div class="stat-number">{{ setting('about_stat4_number','53+') }}</div>
                   <div class="stat-label">{{ setting('about_stat4_label','EVENTS') }}</div>
                 </div>
-              </div>
-
-              <!-- Slideshow Indicators -->
-              <div class="slideshow-indicators">
-                @php $slideCount = $aboutSlides->isNotEmpty() ? $aboutSlides->count() : 4; @endphp
-                @for($i = 0; $i < $slideCount; $i++)
-                  <span class="indicator {{ $i === 0 ? 'active' : '' }}" data-slide="{{ $i }}"></span>
-                @endfor
               </div>
             </div>
           </div>
