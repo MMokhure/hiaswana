@@ -62,7 +62,7 @@ class PublicationController extends Controller
         ]);
 
         if ($request->hasFile('file')) {
-            if ($publication->file_url && !str_starts_with($publication->file_url, 'http')) {
+            if ($publication->isUploadedFile()) {
                 Storage::disk('public')->delete($publication->file_url);
             }
             $data['file_url'] = $request->file('file')->store('publications', 'public');
@@ -83,7 +83,7 @@ class PublicationController extends Controller
 
     public function destroy(Publication $publication)
     {
-        if ($publication->file_url && !str_starts_with($publication->file_url, 'http')) {
+        if ($publication->isUploadedFile()) {
             Storage::disk('public')->delete($publication->file_url);
         }
         $publication->delete();

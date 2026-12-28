@@ -20,7 +20,7 @@
 
     <div class="list-group mt-4">
       @forelse($publications as $pub)
-      <a href="{{ $pub->file_url ? (str_starts_with($pub->file_url, 'http') ? $pub->file_url : Storage::url($pub->file_url)) : '#' }}"
+      <a href="{{ $pub->link() ?? '#' }}"
          target="_blank"
          class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
         <div class="ms-0 me-3">
