@@ -172,6 +172,9 @@
     <a href="{{ route('admin.events.index') }}" class="nav-link {{ request()->routeIs('admin.events*') ? 'active' : '' }}">
       <i class="bi bi-calendar-event"></i> Events
     </a>
+    <a href="{{ route('admin.partners.index') }}" class="nav-link {{ request()->routeIs('admin.partners*') ? 'active' : '' }}">
+      <i class="bi bi-building"></i> Partners
+    </a>
     <a href="{{ route('admin.team.index') }}" class="nav-link {{ request()->routeIs('admin.team*') ? 'active' : '' }}">
       <i class="bi bi-people"></i> Team Members
     </a>

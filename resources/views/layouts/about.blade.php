@@ -5,34 +5,8 @@
           <!-- Image Column with Statistics Overlay -->
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
             <div class="about-image-wrapper-new">
-              <div class="about-image-frame-new about-slideshow">
-                @if($aboutSlides->isNotEmpty())
-                  @foreach($aboutSlides as $i => $slide)
-                    @if($slide->type === 'video')
-                      <div class="about-slide {{ $i === 0 ? 'active' : '' }}" data-type="video">
-                        <video autoplay muted loop playsinline preload="metadata" poster="{{ $slide->image_path ? Storage::url($slide->image_path) : asset('assets/img/bg-img.jpeg') }}">
-                          <source src="{{ Storage::url($slide->video_path) }}" type="video/mp4">
-                        </video>
-                      </div>
-                    @else
-                      <div class="about-slide {{ $i === 0 ? 'active' : '' }}" data-bg="{{ $slide->media_url }}" style="background-image: url('{{ $slide->media_url }}')"></div>
-                    @endif
-                  @endforeach
-                @else
-                  <div class="about-slide active" data-bg="{{ asset('assets/img/about3.jpeg') }}" style="background-image: url('{{ asset('assets/img/about3.jpeg') }}')"></div>
-                  <div class="about-slide" data-bg="{{ asset('assets/img/bg-img.jpeg') }}" style="background-image: url('{{ asset('assets/img/bg-img.jpeg') }}')"></div>
-                  <div class="about-slide" data-bg="{{ asset('assets/img/bgimg.jpeg') }}" style="background-image: url('{{ asset('assets/img/bgimg.jpeg') }}')"></div>
-                  <div class="about-slide" data-bg="{{ asset('assets/img/about2.jpeg') }}" style="background-image: url('{{ asset('assets/img/about2.jpeg') }}')"></div>
-                @endif
-                <!-- Slideshow Indicators -->
-                <div class="slideshow-indicators">
-                  @php $slideCount = $aboutSlides->isNotEmpty() ? $aboutSlides->count() : 4; @endphp
-                  @for($i = 0; $i < $slideCount; $i++)
-                    <span class="indicator {{ $i === 0 ? 'active' : '' }}" data-slide="{{ $i }}"></span>
-                  @endfor
-                </div>
-              </div>
-              
+              @include('partials.slideshow', ['slides' => $aboutSlides, 'fallback' => ['about3.jpeg', 'bg-img.jpeg', 'bgimg.jpeg'], 'label' => 'About HIASWANA in pictures', 'eager' => false])
+
               <!-- Statistics -->
               <div class="statistics-overlay">
                 <div class="stat-item">

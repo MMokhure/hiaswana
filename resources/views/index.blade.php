@@ -12,6 +12,9 @@
 <!-- ======= Past Events ======= -->
 @include('layouts.past_events')
 
+<!-- ======= Partners ======= -->
+@include('layouts.partners')
+
 <!-- ======= Services Section ======= -->
 @include('layouts.services')
 
