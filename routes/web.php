@@ -39,7 +39,9 @@ Route::get('/', function () {
         $heroSlides = \App\Models\Slide::where('location', 'hero')->orderBy('sort_order')->get();
         $aboutSlides = \App\Models\Slide::where('location', 'about')->orderBy('sort_order')->get();
     }
-    return view('index', compact('heroSlides', 'aboutSlides'));
+    $whatsOn = \App\Support\WhatsOn::forHome();
+
+    return view('index', compact('heroSlides', 'aboutSlides', 'whatsOn'));
 });
 Route::view('/about', 'about');
 Route::view('/contact', 'contact');
@@ -55,7 +57,9 @@ Route::get('/events', function () {
         $events = collect();
     }
 
-    return view('events', compact('events'));
+    $meetings = \App\Support\WhatsOn::meetings();
+
+    return view('events', compact('events', 'meetings'));
 });
 
 Route::get('/team', function () {
