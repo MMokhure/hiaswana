@@ -12,6 +12,7 @@
     .login-header { background: #1a2e4a; color: #fff; border-radius: 12px 12px 0 0; padding: 2rem; text-align: center; }
     .code-input { font-size: 1.6rem; letter-spacing: .5rem; text-align: center; font-family: ui-monospace, monospace; }
   </style>
+  <link href="{{ asset('assets/css/admin.css') }}?v={{ @filemtime(public_path('assets/css/admin.css')) }}" rel="stylesheet">
 </head>
 <body>
   <div class="login-card card">

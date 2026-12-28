@@ -149,7 +149,7 @@
   .modal-header { padding: .75rem 1.1rem .85rem; }
   .modal-body { padding: 1.1rem; }
   .modal-footer { padding: .8rem 1.1rem calc(.8rem + env(safe-area-inset-bottom)); flex-wrap: nowrap; }
-  .modal-footer .btn { flex: 1 1 0; min-width: 0; padding: .65rem .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .modal-footer .btn { flex: 1 1 0; min-width: 0; padding: .65rem .75rem; white-space: normal; }
   .modal-footer .btn .bi { display: none; }
   .modal-kbd-hint { display: none; }
   .modal.fade .modal-dialog { transform: translateY(100%); opacity: 1; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }

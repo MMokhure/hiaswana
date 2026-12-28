@@ -149,6 +149,7 @@
     }
   </style>
   <link href="{{ asset('assets/css/modals.css') }}?v={{ @filemtime(public_path('assets/css/modals.css')) }}" rel="stylesheet">
+  <link href="{{ asset('assets/css/admin.css') }}?v={{ @filemtime(public_path('assets/css/admin.css')) }}" rel="stylesheet">
   @stack('styles')
 </head>
 <body>
@@ -182,7 +183,7 @@
     </a>
 
     <div class="nav-section">Membership</div>
-    <a href="{{ route('admin.members.index') }}" class="nav-link {{ request()->routeIs('admin.members*') ? 'active' : '' }}">
+    <a href="{{ route('admin.members.index') }}" class="nav-link {{ request()->routeIs('admin.members.*') ? 'active' : '' }}">
       <i class="bi bi-person-check"></i> Applications
     </a>
     <a href="{{ route('admin.membershiplist.index') }}" class="nav-link {{ request()->routeIs('admin.membershiplist*') ? 'active' : '' }}">

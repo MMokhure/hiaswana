@@ -4,7 +4,7 @@
 @section('content')
 <div class="d-flex align-items-center gap-2 mb-4">
   <a href="{{ route('admin.members.index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
-  <h5 class="mb-0 fw-semibold text-break">{{ Str::limit($member->name, 80) }}</h5>
+  <h5 class="mb-0 fw-semibold text-break">{{ Str::limit(trim($member->name . ' ' . $member->surname), 80) }}</h5>
   @if($member->membership_number)
     <code class="text-success ms-2">{{ $member->membership_number }}</code>
   @endif
@@ -188,7 +188,7 @@
       <tbody>
         @forelse($member->payments as $p)
         <tr>
-          <td class="ps-3">{{ $p->paid_on?->format('M d, Y') ?? '—' }}</td>
+          <td class="text-nowrap ps-3">{{ $p->paid_on?->format('M d, Y') ?? '—' }}</td>
           <td>{{ $p->currency }} {{ number_format($p->amount, 2) }}</td>
           <td>{{ $p->methodLabel() }}</td>
           <td>{{ $p->reference ?: '—' }}</td>

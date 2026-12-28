@@ -55,8 +55,11 @@
   --contrast-color: #ffffff;
 }
 
-/* Smooth scroll */
-:root {
+/* Smooth scroll, switched on by main.js once the page has loaded */
+:root:not(.smooth-scroll) {
+  scroll-behavior: auto; /* Bootstrap turns it on by default */
+}
+:root.smooth-scroll {
   scroll-behavior: smooth;
 }
 
@@ -339,7 +342,7 @@ h6 {
   box-shadow: none;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1199px) {
   .header {
     padding-top: 0;
   }
@@ -1969,10 +1972,6 @@ section,
 @media (max-width: 768px) {
   .hero .hero-wrapper {
     min-height: 500px;
-  }
-
-  .hero .hero-image::after {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.7) 100%);
   }
 
   .hero .hero-content .content-box h1 {
@@ -7234,11 +7233,6 @@ section,
 /*--------------------------------------------------------------
 # Contact Section
 --------------------------------------------------------------*/
-.contact .container {
-  max-width: 1280px;
-  margin-top:60px;
-}
-
 .contact .contact-wrapper {
   display: grid;
   grid-template-columns: 1fr;
