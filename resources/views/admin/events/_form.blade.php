@@ -9,6 +9,13 @@
 </div>
 
 <div class="mb-3">
+  <label class="form-label fw-semibold" for="event_theme">Theme</label>
+  <input type="text" id="event_theme" name="theme" maxlength="255" class="form-control @error('theme') is-invalid @enderror" value="{{ old('theme', $event?->theme) }}">
+  <div class="form-text">Optional. The conference theme or tagline.</div>
+  @error('theme')<div class="invalid-feedback">{{ $message }}</div>@enderror
+</div>
+
+<div class="mb-3">
   <label class="form-label fw-semibold">Description</label>
   <textarea name="description" rows="4" class="form-control @error('description') is-invalid @enderror">{{ old('description', $event?->description) }}</textarea>
   @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -35,10 +42,17 @@
 
 <div class="row g-3 mt-1">
   <div class="col-md-6">
-    <label class="form-label fw-semibold">Event Date</label>
+    <label class="form-label fw-semibold">Start date</label>
     <input type="date" name="event_date" class="form-control @error('event_date') is-invalid @enderror"
            value="{{ old('event_date', $event?->event_date?->format('Y-m-d')) }}">
     @error('event_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+  </div>
+  <div class="col-md-6">
+    <label class="form-label fw-semibold" for="event_end_date">End date</label>
+    <input type="date" id="event_end_date" name="end_date" class="form-control @error('end_date') is-invalid @enderror"
+           value="{{ old('end_date', $event?->end_date?->format('Y-m-d')) }}">
+    <div class="form-text">Leave empty for a one-day event.</div>
+    @error('end_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
   <div class="col-md-6">
     <label class="form-label fw-semibold">Location</label>
@@ -46,13 +60,26 @@
            value="{{ old('location', $event?->location) }}">
     @error('location')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
+  <div class="col-md-6">
+    <label class="form-label fw-semibold" for="event_link">Web link</label>
+    <input type="url" id="event_link" name="link_url" maxlength="500" placeholder="https://" class="form-control @error('link_url') is-invalid @enderror"
+           value="{{ old('link_url', $event?->link_url) }}">
+    <div class="form-text">Registration or conference page.</div>
+    @error('link_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+  </div>
+</div>
+
+<div class="form-check mt-3">
+  <input class="form-check-input" type="checkbox" name="show_on_home" id="show_on_home" value="1" {{ old('show_on_home', $event?->show_on_home) ? 'checked' : '' }}>
+  <label class="form-check-label fw-semibold" for="show_on_home">Show on the home page</label>
+  <div class="form-text mt-0">It appears under "Coming up", then moves to the past events by itself once it is over.</div>
 </div>
 
 <div class="mt-3">
   <label class="form-label fw-semibold">Image</label>
   @if($event?->image)
     <div class="mb-2">
-      <img src="{{ Storage::url($event->image) }}" alt="Current image" style="height:80px;object-fit:cover;border-radius:6px;">
+      <img src="{{ $event->imageUrl() }}" alt="Current image" style="height:80px;object-fit:cover;border-radius:6px;">
       <small class="text-muted ms-2">Current image</small>
     </div>
   @endif

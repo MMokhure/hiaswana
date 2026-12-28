@@ -54,6 +54,13 @@
         <textarea id="description" name="description" rows="7" class="form-control">{{ old('description', $meeting->description) }}</textarea>
       </div>
       <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="show_on_site" id="show_on_site" value="1" {{ old('show_on_site', $meeting->show_on_site) ? 'checked' : '' }}>
+          <label class="form-check-label fw-semibold" for="show_on_site">Announce on the website</label>
+          <div class="form-text mt-0">Shows the title, date, venue and reply deadline to everyone on the home and events pages until the day has passed. The agenda and details stay private. If the venue is an online meeting link, leave this off or keep the link in the details instead.</div>
+        </div>
+      </div>
+      <div class="col-12">
         <button class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
       </div>
     </form>

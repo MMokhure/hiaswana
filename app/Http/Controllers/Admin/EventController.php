@@ -26,11 +26,15 @@ class EventController extends Controller
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category'    => ['required', 'in:workshops,conference,webinars,forums'],
-            'event_date'  => ['nullable', 'date'],
+            'theme'       => ['nullable', 'string', 'max:255'],
+            'event_date'  => ['nullable', 'required_with:end_date', 'date'],
+            'end_date'    => ['nullable', 'date', 'after_or_equal:event_date'],
+            'link_url'    => ['nullable', 'url:http,https', 'max:500'],
             'location'    => ['nullable', 'string', 'max:255'],
             'image'       => ['nullable', 'image', 'max:2048'],
             'status'      => ['required', 'in:draft,published'],
         ]);
+        $data['show_on_home'] = $request->boolean('show_on_home');
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('events', 'public');
@@ -52,11 +56,15 @@ class EventController extends Controller
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category'    => ['required', 'in:workshops,conference,webinars,forums'],
-            'event_date'  => ['nullable', 'date'],
+            'theme'       => ['nullable', 'string', 'max:255'],
+            'event_date'  => ['nullable', 'required_with:end_date', 'date'],
+            'end_date'    => ['nullable', 'date', 'after_or_equal:event_date'],
+            'link_url'    => ['nullable', 'url:http,https', 'max:500'],
             'location'    => ['nullable', 'string', 'max:255'],
             'image'       => ['nullable', 'image', 'max:2048'],
             'status'      => ['required', 'in:draft,published'],
         ]);
+        $data['show_on_home'] = $request->boolean('show_on_home');
 
         if ($request->hasFile('image')) {
             if ($event->image) {

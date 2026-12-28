@@ -266,3 +266,45 @@ main .list-group-item-action:hover { background: var(--soft); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   :root.smooth-scroll { scroll-behavior: auto; }
 }
+
+/* ── Coming up / past events ─────────────────────────────────────────── */
+.on-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 24px; }
+.on-head h2 { margin: 0; }
+.on-head a { color: var(--sky-ink); font-weight: 600; }
+.whats-on { background: var(--soft); padding: 56px 0; }
+.on-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.on-card { display: flex; gap: 22px; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.on-date { flex: 0 0 84px; align-self: flex-start; padding: 14px 6px; text-align: center; border-radius: 12px; background: #e6effb; color: var(--brand); }
+.on-date-day { display: block; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+.on-date-month { display: block; margin-top: 4px; font-size: .8rem; font-weight: 600; }
+.on-body { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.on-label { font-size: .85rem; font-weight: 600; color: var(--sky-ink); }
+.on-body h3, .past-body h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; margin: 2px 0 10px; overflow-wrap: anywhere; }
+.on-theme { font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
+.on-meta { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+.on-meta li { display: flex; gap: 10px; }
+.on-meta i { color: var(--sky-ink); }
+.on-note { color: var(--muted); margin-bottom: 18px; line-height: 1.65; }
+.on-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.on-card-meeting { background: linear-gradient(130deg, var(--brand-dark), var(--brand)); border: 0; color: #fff; }
+.on-card-meeting h3 { color: #fff; }
+.on-card-meeting .on-label, .on-card-meeting .on-meta i { color: #9fe0fa; }
+.on-card-meeting .on-note { color: rgba(255, 255, 255, .85); }
+.on-card-meeting .on-date { background: var(--sky); color: var(--brand-dark); }
+.past-card { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.past-card + .past-card { margin-top: 24px; }
+.past-card-plain { grid-template-columns: 1fr; }
+.past-photo { min-height: 320px; position: relative; }
+.past-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.past-body { padding: clamp(22px, 3.5vw, 44px); align-self: center; }
+.past-body h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+@media (max-width: 767.98px) {
+  .past-card { grid-template-columns: 1fr; }
+  .past-photo { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 575.98px) {
+  .on-card { flex-direction: column; gap: 16px; padding: 20px; }
+  .on-date { flex: none; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; }
+  .on-date-day { font-size: 1.4rem; }
+  .on-date-month { margin: 0; }
+}

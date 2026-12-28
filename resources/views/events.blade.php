@@ -26,6 +26,14 @@
       $firstActive = collect($categories)->keys()->first(fn($k) => ($events[$k] ?? collect())->isNotEmpty()) ?? 'workshops';
     @endphp
 
+    @if($meetings->isNotEmpty())
+    <div class="on-grid mb-5">
+      @foreach($meetings as $meeting)
+        @include('partials.meeting-notice')
+      @endforeach
+    </div>
+    @endif
+
     <!-- Category Navigation Tabs -->
     <div class="events-category-tabs mb-5" data-aos="fade-up">
       <div class="row">
@@ -60,10 +68,10 @@
             <div class="event-card-modern">
               @if($event->image)
               <div class="event-card-image">
-                <img src="{{ Storage::url($event->image) }}" alt="{{ $event->title }}" class="img-fluid">
+                <img src="{{ $event->imageUrl() }}" alt="{{ $event->title }}" class="img-fluid">
                 @if($event->event_date)
-                  <div class="event-card-badge {{ $event->event_date->isPast() ? 'badge-past' : '' }}">
-                    @if($event->event_date->isPast())
+                  <div class="event-card-badge {{ $event->isOver() ? 'badge-past' : '' }}">
+                    @if($event->isOver())
                       <i class="bi bi-check-circle"></i> Past
                     @else
                       <i class="bi bi-calendar3"></i> Upcoming
@@ -75,18 +83,22 @@
               <div class="event-card-content">
                 <div class="event-card-category">{{ ucfirst($key) }}</div>
                 <h3 class="event-card-title">{{ $event->title }}</h3>
+                @if($event->theme)<p class="on-theme">{{ $event->theme }}</p>@endif
                 @if($event->description)
                 <p class="event-card-description">{{ Str::limit($event->description, 140) }}</p>
                 @endif
                 <div class="event-card-meta">
                   <span>
                     <i class="bi bi-calendar-event"></i>
-                    {{ $event->event_date ? $event->event_date->format('M d, Y') : 'TBA' }}
+                    {{ $event->dateLabel() }}
                   </span>
                   @if($event->location)
                   <span><i class="bi bi-geo-alt"></i> {{ $event->location }}</span>
                   @endif
                 </div>
+                @if($event->link_url)
+                <a href="{{ $event->link_url }}" target="_blank" rel="noopener" class="event-card-link">{{ $event->isOver() ? 'Visit event page' : 'Details and registration' }} <i class="bi bi-box-arrow-up-right ms-2"></i></a>
+                @endif
               </div>
             </div>
           </div>

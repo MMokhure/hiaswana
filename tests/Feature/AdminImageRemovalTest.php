@@ -28,6 +28,7 @@ class AdminImageRemovalTest extends TestCase
                 $table->string('location')->nullable();
                 $table->string('image')->nullable();
                 $table->string('status')->default('draft');
+                $table->boolean('show_on_home')->default(false);
                 $table->timestamps();
             });
         }

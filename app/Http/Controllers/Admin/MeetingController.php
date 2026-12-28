@@ -277,6 +277,6 @@ class MeetingController extends Controller
             'starts_at'     => ['required', 'date'],
             'rsvp_deadline' => ['nullable', 'date', 'before_or_equal:starts_at'],
             'status'        => ['required', 'in:draft,open,closed'],
-        ]);
+        ]) + ['show_on_site' => $request->boolean('show_on_site')];
     }
 }

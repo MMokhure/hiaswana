@@ -16,13 +16,14 @@ class Meeting extends Model
 
     protected $fillable = [
         'title', 'type', 'description', 'venue', 'starts_at', 'rsvp_deadline', 'status',
-        'agenda', 'minutes', 'minutes_status', 'minutes_approved_at', 'max_proxies',
+        'agenda', 'minutes', 'minutes_status', 'minutes_approved_at', 'max_proxies', 'show_on_site',
     ];
 
     protected $casts = [
         'starts_at'           => 'datetime',
         'rsvp_deadline'       => 'datetime',
         'minutes_approved_at' => 'datetime',
+        'show_on_site'        => 'boolean',
     ];
 
     /** @return array<int,string> agenda items, one per non-empty line, without any leading numbering */
