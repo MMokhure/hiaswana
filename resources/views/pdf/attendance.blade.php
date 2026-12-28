@@ -6,7 +6,7 @@
 <table class="brand-bar" width="100%"><tr>
   <td width="105">@if($logo)<img src="{{ $logo }}" height="38">@endif</td>
   <td style="padding-left:6px"><h2 style="font-size:13pt">{{ $meeting->title }}</h2>
-    <div class="muted">{{ $meeting->typeLabel() }} &middot; {{ $meeting->starts_at->format('l, d F Y H:i') }}@if($meeting->venue) &middot; {{ $meeting->venue }}@endif</div></td>
+    <div class="muted">{{ $meeting->typeLabel() }} &middot; {{ $meeting->whenLabel() }}@if($meeting->venue) &middot; {{ $meeting->venue }}@endif @if($meeting->participationLabel()) &middot; {{ $meeting->participationLabel() }}@endif</div></td>
   <td align="right" class="muted" style="font-size:8pt;width:120px;white-space:nowrap">
     Invited: {{ $stats['invited'] }}<br>
     Attending: {{ $stats['attending'] }} &middot; Declined: {{ $stats['declined'] }}<br>

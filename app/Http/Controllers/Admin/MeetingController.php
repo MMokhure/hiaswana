@@ -274,6 +274,13 @@ class MeetingController extends Controller
             'description'   => ['nullable', 'string', 'max:5000'],
             'agenda'        => ['nullable', 'string', 'max:5000'],
             'venue'         => ['nullable', 'string', 'max:255'],
+            'participation' => ['nullable', 'in:' . implode(',', array_keys(Meeting::PARTICIPATION))],
+            'contacts'      => ['nullable', 'string', 'max:1000', function ($attribute, $value, $fail) {
+                $lines = array_filter(array_map('trim', preg_split('/\r?\n/', $value)));
+                if (count((new Meeting(['contacts' => $value]))->contactList()) !== count($lines)) {
+                    $fail('Write each contact on its own line as: Name; email address');
+                }
+            }],
             'starts_at'     => ['required', 'date'],
             'rsvp_deadline' => ['nullable', 'date', 'before_or_equal:starts_at'],
             'status'        => ['required', 'in:draft,open,closed'],

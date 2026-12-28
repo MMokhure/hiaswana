@@ -22,9 +22,10 @@ class SlideshowTest extends TestCase
         $this->slide(['title' => 'Switched off', 'is_active' => false]);
 
         $this->get('/')->assertOk()
-            ->assertSeeInOrder(['First <b>slide</b>', 'About the first', 'Second slide', 'Show slide 2 of 2'])
+            ->assertSeeInOrder(['Show slide 1 of 2: First <b>slide</b>', 'Show slide 2 of 2: Second slide'])
             ->assertDontSee('First <b>slide</b>', false)
-            ->assertDontSee('Switched off');
+            ->assertDontSee('Switched off')
+            ->assertDontSee('We bring together clinicians');
     }
 
     public function test_home_page_works_with_no_slides_or_an_untitled_one(): void
