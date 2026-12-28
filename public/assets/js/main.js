@@ -251,180 +251,72 @@
 })();
 
 /**
- * Hero Section Slideshow - JavaScript-driven (supports any number of slides)
+ * Photo slideshows (partials/slideshow.blade.php).
+ * The progress bar's CSS animation is the timer: when it ends, the next slide
+ * shows, so pausing the bar pauses the show.
  */
-(function() {
-  'use strict';
+document.querySelectorAll('[data-slideshow]').forEach((show) => {
+  const slides = [...show.querySelectorAll('.show-slide')];
+  const captions = [...show.querySelectorAll('.show-caption')];
+  const bars = [...show.querySelectorAll('.show-bar')];
+  const toggle = show.querySelector('[data-show="toggle"]');
+  let index = 0;
 
-  const heroSlideshow = document.querySelector('#heroSlideshow');
-  if (!heroSlideshow) return;
-
-  const slides = heroSlideshow.querySelectorAll('.slide');
-  if (slides.length === 0) return;
-
-  // Fallback: apply backgrounds from data-bg when not set inline
-  slides.forEach((slide) => {
-    if (slide.style.backgroundImage) return;
-    const bg = slide.getAttribute('data-bg');
-    if (bg) slide.style.backgroundImage = 'url("' + bg + '")';
+  const syncVideos = () => slides.forEach((slide, i) => {
+    const video = slide.querySelector('video');
+    if (!video) return;
+    if (i === index && !show.classList.contains('is-paused')) video.play().catch(() => {});
+    else video.pause();
   });
 
-  if (slides.length < 2) {
-    slides[0].classList.add('active');
-    return;
-  }
-
-  let currentSlide = 0;
-  let slideInterval;
-
-  function showSlide(index) {
-    slides.forEach((slide) => {
-      slide.classList.remove('active');
-      slide.classList.remove('leave');
-    });
-
-    const current = slides[index];
-    const prev = slides[(index - 1 + slides.length) % slides.length];
-
-    if (current) {
-      current.classList.add('active');
+  const setPaused = (paused) => {
+    show.classList.toggle('is-paused', paused);
+    if (toggle) {
+      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      toggle.firstElementChild.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
     }
-    if (prev) {
-      prev.classList.add('leave');
-      // Remove leave class after transition
-      setTimeout(function() {
-        prev.classList.remove('leave');
-      }, 1200);
-    }
+    syncVideos();
+  };
 
-    currentSlide = index;
-  }
+  const go = (to) => {
+    index = (to + slides.length) % slides.length;
+    [slides, captions, bars].forEach((group) => group.forEach((el, i) => {
+      el.classList.toggle('is-active', i === index);
+      el.classList.toggle('is-done', i < index);
+    }));
+    bars.forEach((bar, i) => i === index ? bar.setAttribute('aria-current', 'true') : bar.removeAttribute('aria-current'));
+    // Fetch the next photo early so it never fades in blank.
+    const next = slides[(index + 1) % slides.length].querySelector('img');
+    if (next) next.loading = 'eager';
+    syncVideos();
+  };
 
-  function nextSlide() {
-    const next = (currentSlide + 1) % slides.length;
-    showSlide(next);
-  }
+  // Visitors who ask for less motion get a still slideshow they can start.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setPaused(calm);
+  if (slides.length < 2) return;
 
-  function startSlideshow() {
-    if (slideInterval) clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 6000); // Change slide every 6 seconds
-  }
-
-  function stopSlideshow() {
-    if (slideInterval) {
-      clearInterval(slideInterval);
-      slideInterval = null;
-    }
-  }
-
-  // Initialize
-  showSlide(0);
-  startSlideshow();
-
-  // Pause on hover
-  heroSlideshow.addEventListener('mouseenter', stopSlideshow);
-  heroSlideshow.addEventListener('mouseleave', startSlideshow);
-})();
-
-/* Ensure hero background video auto-plays and loops reliably */
-(function() {
-  try {
-    const heroVideo = document.querySelector('.hero .hero-image video');
-    if (!heroVideo) return;
-    // Ensure muted so autoplay is allowed
-    heroVideo.muted = true;
-    heroVideo.playsInline = true;
-    heroVideo.loop = true;
-
-    const safePlay = () => {
-      // Some browsers may reject autoplay; catch to avoid uncaught promise
-      const p = heroVideo.play();
-      if (p && p.then) p.catch(() => {});
-    };
-
-    // Try to play on load and when visibility changes
-    window.addEventListener('load', safePlay);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) safePlay();
-    });
-
-    // Fallback: if 'ended' fires, restart
-    heroVideo.addEventListener('ended', () => {
-      try { heroVideo.currentTime = 0; heroVideo.play(); } catch (e) {}
-    });
-  } catch (e) {
-    // ignore errors
-  }
-})();
-
-/**
- * About Section Slideshow
- */
-(function() {
-  'use strict';
-
-  const aboutSlideshow = document.querySelector('.about-slideshow');
-  if (!aboutSlideshow) return;
-
-  const slides = aboutSlideshow.querySelectorAll('.about-slide');
-  const indicators = document.querySelectorAll('.slideshow-indicators .indicator');
-  let currentSlide = 0;
-  let slideInterval;
-
-  // Fallback: apply backgrounds from data-bg when not set inline
-  slides.forEach((slide) => {
-    if (slide.style.backgroundImage) return;
-    const bg = slide.getAttribute('data-bg');
-    if (bg) slide.style.backgroundImage = 'url("' + bg + '")';
+  go(0);
+  show.classList.add('is-ready');
+  bars.forEach((bar, i) => {
+    bar.addEventListener('click', () => go(i));
+    bar.addEventListener('animationend', () => go(index + 1));
   });
+  show.querySelector('[data-show="prev"]').addEventListener('click', () => go(index - 1));
+  show.querySelector('[data-show="next"]').addEventListener('click', () => go(index + 1));
+  toggle.addEventListener('click', () => setPaused(!show.classList.contains('is-paused')));
 
-  function showSlide(index) {
-    // Remove active class from all slides and indicators
-    slides.forEach((slide) => slide.classList.remove('active'));
-    indicators.forEach((indicator) => indicator.classList.remove('active'));
-
-    // Add active class to current slide and indicator
-    if (slides[index]) {
-      slides[index].classList.add('active');
-    }
-    if (indicators[index]) {
-      indicators[index].classList.add('active');
-    }
-
-    currentSlide = index;
-  }
-
-  function nextSlide() {
-    const next = (currentSlide + 1) % slides.length;
-    showSlide(next);
-  }
-
-  function startSlideshow() {
-    slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
-  }
-
-  function stopSlideshow() {
-    if (slideInterval) {
-      clearInterval(slideInterval);
-    }
-  }
-
-  // Initialize slideshow
-  if (slides.length > 0) {
-    showSlide(0);
-    startSlideshow();
-
-    // Pause on hover
-    aboutSlideshow.addEventListener('mouseenter', stopSlideshow);
-    aboutSlideshow.addEventListener('mouseleave', startSlideshow);
-
-    // Indicator click handlers
-    indicators.forEach((indicator, index) => {
-      indicator.addEventListener('click', () => {
-        stopSlideshow();
-        showSlide(index);
-        setTimeout(startSlideshow, 3000); // Resume after 3 seconds
-      });
-    });
-  }
-})();
+  // Swipe on touch screens
+  const frame = show.querySelector('.show-frame');
+  let startX = 0;
+  let startY = 0;
+  frame.addEventListener('touchstart', (e) => {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  frame.addEventListener('touchend', (e) => {
+    const x = e.changedTouches[0].clientX - startX;
+    const y = e.changedTouches[0].clientY - startY;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) go(index + (x < 0 ? 1 : -1));
+  }, { passive: true });
+});
