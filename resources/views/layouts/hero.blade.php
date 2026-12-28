@@ -1,7 +1,7 @@
 <section id="hero" class="hero section">
-  {{-- For search engines and screen readers; the banner itself is photos only --}}
+  {{-- For search engines and screen readers; the slides carry the visible wording --}}
   <h1 class="visually-hidden">{{ setting('hero_title','Building a Connected, Data-Driven Health System') }}</h1>
-  @include('partials.slideshow', ['slides' => $heroSlides, 'fallback' => ['bg-img.jpeg', 'P1.jpg', 'about.jpeg'], 'label' => 'HIASWANA in pictures', 'eager' => true, 'captions' => false])
+  @include('partials.slideshow', ['slides' => $heroSlides, 'fallback' => ['bg-img.jpeg', 'P1.jpg', 'about.jpeg'], 'label' => 'HIASWANA in pictures', 'eager' => true, 'stage' => true])
   <nav class="quick-links" aria-label="Quick links">
     <div class="container">
       <a href="{{ url('/contact') }}">
