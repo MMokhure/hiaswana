@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Partner;
+use App\Support\SiteImage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class PartnerController extends Controller
 {
@@ -72,8 +72,6 @@ class PartnerController extends Controller
 
     private function deleteImage(Partner $partner): void
     {
-        if ($partner->image) {
-            Storage::disk('public')->delete($partner->image);
-        }
+        SiteImage::delete($partner->image);
     }
 }

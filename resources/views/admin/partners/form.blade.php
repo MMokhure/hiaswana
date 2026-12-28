@@ -45,7 +45,7 @@
       <div class="col-12">
         <label class="form-label fw-semibold" for="image">Photo</label>
         @if($partner->image)
-          <div class="mb-2"><img src="{{ Storage::disk('public')->url($partner->image) }}" alt="Current photo" style="height:80px;border-radius:6px"></div>
+          <div class="mb-2"><img src="{{ $partner->imageUrl() }}" alt="Current photo" style="height:80px;border-radius:6px"></div>
           <div class="form-check mb-2">
             <input class="form-check-input" type="checkbox" name="remove_image" id="remove_image" value="1">
             <label class="form-check-label" for="remove_image">Remove current photo</label>

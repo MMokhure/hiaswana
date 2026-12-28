@@ -96,9 +96,7 @@
                   <span><i class="bi bi-geo-alt"></i> {{ $event->location }}</span>
                   @endif
                 </div>
-                @if($event->link_url)
-                <a href="{{ $event->link_url }}" target="_blank" rel="noopener" class="event-card-link">{{ $event->isOver() ? 'Visit event page' : 'Details and registration' }} <i class="bi bi-box-arrow-up-right ms-2"></i></a>
-                @endif
+                <a href="{{ route('events.show', $event) }}" class="event-card-link">{{ $event->isOver() ? 'Read more' : 'Details' }} <i class="bi bi-arrow-right ms-2"></i></a>
               </div>
             </div>
           </div>
