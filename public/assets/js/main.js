@@ -262,13 +262,40 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
   const toggle = show.querySelector('[data-show="toggle"]');
   let index = 0;
 
-  // Wide photos and videos are laid out differently from square posters (theme.css)
-  slides.forEach((slide) => {
-    const img = slide.querySelector('img');
-    if (!img) { slide.classList.add('is-wide'); return; }
-    const check = () => slide.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight * 1.2);
-    if (img.complete) check();
-    img.addEventListener('load', check);
+  // The banner is wider than most photos. Fill the rest from the photo itself:
+  // a plain light edge (posters) is stretched across and the wording turns dark;
+  // anything else gets a soft blur of the photo, with white wording.
+  const hero = show.closest('.hero');
+  const setTone = () => hero && hero.classList.toggle('is-light', slides[index].classList.contains('is-plain'));
+  if (hero) slides.forEach((slide) => {
+    const media = slide.querySelector('img, video');
+    const paint = () => {
+      const w = media.naturalWidth || media.videoWidth;
+      const h = media.naturalHeight || media.videoHeight;
+      if (!w) return;
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const draw = (cols, rows, srcWidth) => {
+          canvas.width = cols;
+          canvas.height = rows;
+          ctx.drawImage(media, 0, 0, srcWidth, h, 0, 0, cols, rows);
+        };
+        draw(1, 64, Math.max(1, w * 0.01));
+        const px = ctx.getImageData(0, 0, 1, 40).data; // the part behind the wording
+        let darkest = 255;
+        for (let i = 0; i < px.length; i += 4) darkest = Math.min(darkest, px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11);
+        const plain = media.tagName === 'IMG' && darkest > 205;
+        if (!plain) draw(12, 8, w);
+        slide.style.backgroundImage = 'url(' + canvas.toDataURL() + ')';
+        slide.classList.toggle('is-plain', plain);
+        setTone();
+      } catch (e) {
+        // Photo served from another address: keep the plain dark background.
+      }
+    };
+    if (media.complete || media.readyState >= 2) paint();
+    media.addEventListener(media.tagName === 'IMG' ? 'load' : 'loadeddata', paint);
   });
 
   const syncVideos = () => slides.forEach((slide, i) => {
@@ -298,6 +325,7 @@ document.querySelectorAll('[data-slideshow]').forEach((show) => {
     const next = slides[(index + 1) % slides.length].querySelector('img');
     if (next) next.loading = 'eager';
     syncVideos();
+    setTone();
   };
 
   // Visitors who ask for less motion get a still slideshow they can start.

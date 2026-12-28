@@ -2,10 +2,13 @@
      Expects $slides (Slide models), $fallback (image names in assets/img, used
      when there are no slides), $label and $eager (load the first photo at once). --}}
 @php
+  // Uploaded files: use the address the visitor is on, so main.js may read their colours.
+  $uploads = rtrim((string) config('filesystems.disks.public.url'), '/');
+  $local = fn (string $url) => str_starts_with($url, $uploads . '/') ? asset('storage' . substr($url, strlen($uploads))) : $url;
   $items = $slides->isNotEmpty()
       ? $slides->values()->map(fn ($s) => [
-          'video' => $s->type === 'video' ? $s->media_url : null,
-          'image' => $s->image_url, 'title' => $s->title, 'text' => $s->subtitle,
+          'video' => $s->type === 'video' ? $local($s->media_url) : null,
+          'image' => $local($s->image_url), 'title' => $s->title, 'text' => $s->subtitle,
       ])
       : collect($fallback)->map(fn ($f) => ['video' => null, 'image' => asset('assets/img/' . $f), 'title' => null, 'text' => null]);
   $hasCaptions = $items->contains(fn ($i) => $i['title'] || $i['text']);

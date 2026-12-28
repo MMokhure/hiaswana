@@ -107,36 +107,44 @@ main .form-control:focus, main .form-select:focus { border-color: var(--sky); bo
 }
 
 /* ── Home: hero ──────────────────────────────────────────────────────── */
-/* The photo fills the banner from below the menu bar. It only darkens where
-   words sit on it, which also hides text printed on the left of slide images. */
-section.hero { --navy: 20, 40, 92; padding: var(--header-h) 0 0; background: rgb(var(--navy)); }
-.hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: 1fr 1fr; column-gap: clamp(32px, 5vw, 80px); min-height: clamp(600px, 82vh, 760px); padding-top: 44px; padding-bottom: 44px; }
+/* The whole photo shows on the right, untinted. main.js fills the rest of the
+   banner from the photo's own colours and picks dark wording for light posters. */
+section.hero { --shade: 8, 12, 24; padding: var(--header-h) 0 0; background: var(--brand-dark); }
+.hero-split { display: grid; grid-template-columns: min(540px, 50vw - 160px) minmax(0, 420px); justify-content: space-between; grid-template-rows: 1fr 1fr; min-height: 680px; padding-top: 32px; padding-bottom: 32px; }
 .hero-show, .hero .show { display: contents; }
 .hero-copy, .hero-cta-cards, .hero .show-foot { position: relative; z-index: 2; }
 .hero-copy { align-self: end; }
-.hero .hero-cta-cards { align-self: start; }
+.hero .hero-cta-cards { align-self: start; margin-top: 1.6rem; }
 .hero .show-foot { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
-.hero-copy h1 { color: #fff; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem); font-weight: 700; line-height: 1.13; margin-bottom: 1.1rem; text-wrap: balance; }
-.hero-lead { color: rgba(255, 255, 255, .92); font-size: clamp(1rem, .95rem + .3vw, 1.2rem); line-height: 1.7; max-width: 560px; margin: 0; }
-.hero .show-frame { position: absolute; top: var(--header-h); right: 0; bottom: 0; width: min(82%, 1500px); }
-.hero .show-slide::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg, rgba(var(--navy), .94) 0, rgba(var(--navy), .8) 130px, rgba(var(--navy), 0) 320px), var(--side);
-  /* Square and tall images are usually posters with a name printed on the left: cover that half */
-  --side: linear-gradient(90deg, rgb(var(--navy)) 52.5%, rgba(var(--navy), .9) 55%, rgba(var(--navy), .5) 60%, rgba(var(--navy), .15) 66%, rgba(var(--navy), 0) 73%);
+.hero-copy h1 { color: #fff; font-size: clamp(2rem, 1.3rem + 2.2vw, 3.1rem); font-weight: 700; line-height: 1.13; margin-bottom: 1rem; text-wrap: balance; transition: color .6s; }
+.hero-lead { color: #fff; font-size: clamp(1rem, .95rem + .25vw, 1.15rem); line-height: 1.65; max-width: 560px; margin: 0; transition: color .6s; }
+.hero .show-slide { background: var(--brand-dark) 0 0 / 100% 100%; }
+@media (min-width: 1200px) {
+  .hero .show-frame { position: absolute; inset: var(--header-h) 0 0; }
+  .hero .show-slide img, .hero .show-slide video { position: absolute; right: 0; top: 0; width: auto; max-width: none; height: 100%; }
+  .hero .show-slide:not(.is-plain) img, .hero .show-slide video { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .hero .show-slide::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(62% 62% at 84% 104%, rgba(var(--shade), .88), rgba(var(--shade), .66) 45%, rgba(var(--shade), 0)),
+      linear-gradient(90deg, rgba(var(--shade), .72) 24%, rgba(var(--shade), .5) 40%, rgba(var(--shade), 0) 58%);
+  }
+  .hero .show-slide.is-plain::after { background: linear-gradient(0deg, rgba(var(--shade), .7) 0, rgba(var(--shade), .5) 120px, rgba(var(--shade), 0) 210px),
+    linear-gradient(90deg, rgba(255, 255, 255, .8) 24%, rgba(255, 255, 255, .6) 34%, rgba(255, 255, 255, 0) 44%); }
+  .hero.is-light .hero-copy h1 { color: var(--brand-dark); }
+  .hero.is-light .hero-lead { color: var(--ink); }
 }
-@media (min-width: 992px) {
-  /* Wide photos (class set in main.js) have no text to hide, so show more of them */
-  .hero .show-slide.is-wide img, .hero .show-slide.is-wide video { width: 78%; margin-left: 22%; }
-  .hero .show-slide.is-wide::after { --side: linear-gradient(90deg, rgb(var(--navy)) 23%, rgba(var(--navy), .9) 36%, rgba(var(--navy), .35) 46%, rgba(var(--navy), 0) 56%); }
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hero-copy h1 { font-size: 2.35rem; }
+  .hero-lead { font-size: 1rem; }
+  .hero-cta-card { gap: .6rem; padding: .7rem; }
+  .hero .cta-card-arrow { display: none; }
 }
-@media (max-width: 1199.98px) { .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); } }
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   /* Photo across the top, the headline laid over its lower edge */
-  .hero-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 26px; min-height: 0; padding-top: 0; padding-bottom: 40px; }
-  .hero .show-frame { position: relative; top: auto; bottom: auto; width: 100vw; margin: 0 calc(50% - 50vw); aspect-ratio: 1; max-height: 560px; grid-row: 1; }
-  .hero .show-slide::after { background: linear-gradient(0deg, rgb(var(--navy)) 0, rgba(var(--navy), .88) 22%, rgba(var(--navy), 0) 48%); }
-  .hero-copy { grid-row: 2; margin-top: -110px; }
+  .hero-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; min-height: 0; padding-top: 0; padding-bottom: 40px; }
+  .hero .show-frame { position: relative; width: 100vw; margin: 0 calc(50% - 50vw); aspect-ratio: 1; max-height: 560px; grid-row: 1; }
+  .hero .show-frame::after { background: linear-gradient(0deg, var(--brand-dark) 0, rgba(20, 40, 92, .75) 14%, rgba(20, 40, 92, 0) 30%); }
+  .hero-copy { grid-row: 2; margin-top: -72px; }
   .hero .show-foot { grid-column: 1; grid-row: 3; width: 100%; max-width: 640px; }
   .hero .hero-cta-cards { grid-row: 4; width: 100%; margin-top: 0; }
 }
@@ -174,7 +182,7 @@ section.hero { --navy: 20, 40, 92; padding: var(--header-h) 0 0; background: rgb
 /* About: the photo fills its column, caption and controls on top */
 .home-about .show { position: relative; flex: 1; min-height: 480px; overflow: hidden; border-radius: 20px; box-shadow: var(--shadow); }
 .home-about .show-frame { position: absolute; inset: 0; }
-.home-about .show-frame::after { background: linear-gradient(0deg, rgba(20, 40, 92, .95) 0, rgba(20, 40, 92, .82) 130px, rgba(20, 40, 92, 0) 300px); }
+.home-about .show-frame::after { background: linear-gradient(0deg, rgba(8, 12, 24, .8) 0, rgba(8, 12, 24, .58) 120px, rgba(8, 12, 24, 0) 230px); }
 .home-about .show-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 18px; }
 @media (max-width: 575.98px) { .home-about .show-foot { padding: 0 16px 14px; } }
 
@@ -190,7 +198,7 @@ section.hero { --navy: 20, 40, 92; padding: var(--header-h) 0 0; background: rgb
 .cta-card-value { font-size: .98rem; }
 .cta-card-arrow { width: 30px; height: 30px; }
 .cta-card-arrow i { font-size: 15px; color: var(--brand); }
-@media (min-width: 992px) and (max-width: 1199.98px) { .hero-cta-cards { grid-template-columns: 1fr; gap: .75rem; } }
+@media (min-width: 1200px) { .hero-cta-cards { gap: .75rem; } .hero-cta-card { padding: .8rem .9rem; } }
 @media (max-width: 575.98px) { .hero-cta-cards { grid-template-columns: 1fr; gap: .75rem; } }
 
 /* ── Home: about ─────────────────────────────────────────────────────── */
